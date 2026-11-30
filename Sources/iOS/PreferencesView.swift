@@ -8,33 +8,6 @@ struct PreferencesView: View {
 
         List {
             Section {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 4) {
-                    ForEach(NimbleTheme.allCases, id: \.self) { theme in
-                        Button {
-                            state.theme = theme
-                            state.savePreferences()
-                        } label: {
-                            Circle()
-                                .fill(theme.color)
-                                .frame(width: 30, height: 30)
-                                .overlay(Circle().stroke(Color.hairline, lineWidth: 1))
-                                .overlay {
-                                    if state.theme == theme {
-                                        Circle().stroke(Color.text, lineWidth: 2).frame(width: 38, height: 38)
-                                    }
-                                }
-                                .frame(width: 44, height: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(theme.displayName)
-                        .accessibilityAddTraits(state.theme == theme ? .isSelected : [])
-                    }
-                }
-                .padding(.vertical, 4)
-            } header: { SectionHeader("Accent") }
-
-            Section {
                 HStack(spacing: 12) {
                     Picker(String(localized: "Mascot"), selection: $state.mascot) {
                         Text(verbatim: "Bulb").tag("nim")
@@ -96,6 +69,33 @@ struct PreferencesView: View {
                 LabeledContent("Version", value: Bundle.main.marketingVersion)
                     .foregroundStyle(Color.text, Color.soft)
             }
+
+            Section {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 4) {
+                    ForEach(NimbleTheme.allCases, id: \.self) { theme in
+                        Button {
+                            state.theme = theme
+                            state.savePreferences()
+                        } label: {
+                            Circle()
+                                .fill(theme.color)
+                                .frame(width: 30, height: 30)
+                                .overlay(Circle().stroke(Color.hairline, lineWidth: 1))
+                                .overlay {
+                                    if state.theme == theme {
+                                        Circle().stroke(Color.text, lineWidth: 2).frame(width: 38, height: 38)
+                                    }
+                                }
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(theme.displayName)
+                        .accessibilityAddTraits(state.theme == theme ? .isSelected : [])
+                    }
+                }
+                .padding(.vertical, 4)
+            } header: { SectionHeader("Accent") }
         }
         .navigationTitle("Settings")
     }
