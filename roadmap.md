@@ -249,3 +249,6 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
   - Can we squish the version to lower?
 - [ ] **Nimble**: Landing page needs better blending
   - Use Keyrate and plank as inspiration
+
+## Ingested 2026-11-29
+- [ ] Move accents in Settings to the bottom; simplify Settings, fewer questions for the user
