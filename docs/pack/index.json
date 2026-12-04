@@ -1,8 +1,8 @@
 {
   "version": 1,
   "file": "wikipedia-top-v1.json.gz",
-  "bytes": 3208323,
+  "bytes": 3216037,
   "count": 14000,
-  "builtAt": "2026-11-03",
-  "pageviews": "2026-10 plus 120 daily lists, vital articles first"
+  "builtAt": "2026-12-04",
+  "pageviews": "2026-11 plus 120 daily lists, vital articles first"
 }
