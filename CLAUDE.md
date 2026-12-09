@@ -15,7 +15,6 @@ Instant-answer search: macOS HUD + menu bar app, iOS app, and a web app. Query c
 ## Structure
 - `Sources/Models/QueryEngine.swift`: classification, math eval, API queries
 - `Sources/Models/AppState.swift`: state, theme, preferences
-- `Sources/Models/UpdateChecker.swift`: macOS-only GitHub Releases update check
 - `Sources/Views/SearchView.swift`: macOS search UI, `Sources/iOS/SearchView.swift`, iOS
 - `Sources/macOS/GlobalHotkey.swift`: ⌥Space summon via Carbon RegisterEventHotKey
 - `worker/worker.js`: answer proxy, `npx wrangler deploy` from `worker/`
