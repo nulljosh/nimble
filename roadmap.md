@@ -256,3 +256,6 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 ## Ingested 2026-12-07
 - [ ] Add a splash screen (3s animation).
 - [ ] Analyze the main / Home Screen UI. What can be improved? notes/attachments/2026-12-07/23786-1.png
+
+## Ingested 2026-12-14
+- [ ] (Note "Neglected") Nimble needs rename
