@@ -259,3 +259,6 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 
 ## Ingested 2026-12-14
 - [ ] (Note "Neglected") Nimble needs rename
+
+## Ingested 2026-12-17
+- [ ] (Note "Nimble") GitHub tests failing. Next steps?
