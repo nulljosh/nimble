@@ -3,8 +3,20 @@ import SwiftUI
 struct ResultView: View {
     @Environment(AppState.self) private var state
     @Environment(\.openURL) private var openURL
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
+        if state.freeAISpent, !pro.isPro {
+            VStack(alignment: .leading, spacing: 12) {
+                answer
+                FreeAISpentNote()
+            }
+        } else {
+            answer
+        }
+    }
+
+    @ViewBuilder private var answer: some View {
         switch state.result {
         case .none:
             EmptyView()

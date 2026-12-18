@@ -12160,6 +12160,671 @@
           }
         }
       }
+    },
+    "Get %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtener %@"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ਲਵੋ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ holen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obter %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ लें"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を入手"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottieni %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 받기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получить %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nemen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ edinin"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kup %@"
+          }
+        }
+      }
+    },
+    "You have %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienes %@"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已拥有 %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਕੋਲ %@ ਹੈ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके पास %@ है"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を利用中です"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 이용 중"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас есть %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sende"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz %@"
+          }
+        }
+      }
+    },
+    "AI answers with no daily limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI answers with no daily limit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponses de l'IA sans limite par jour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respuestas de IA sin límite diario"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 回答不限次数"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਏਆਈ ਜਵਾਬ, ਰੋਜ਼ ਦੀ ਕੋਈ ਹੱਦ ਨਹੀਂ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Antworten ohne Tageslimit"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respostas de IA sem limite diário"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एआई के जवाब, बिना रोज़ की सीमा के"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIの回答が1日何回でも"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risposte dell'IA senza limite giornaliero"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루 제한 없는 AI 답변"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответы ИИ без дневного лимита"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-antwoorden zonder daglimiet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük sınır olmadan yapay zekâ yanıtları"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedzi AI bez dziennego limitu"
+          }
+        }
+      }
+    },
+    "Tell me more, on every answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell me more, on every answer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« En savoir plus » sur chaque réponse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Cuéntame más» en cada respuesta"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个回答都能“详细说说”"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਰ ਜਵਾਬ 'ਤੇ ਹੋਰ ਜਾਣਕਾਰੀ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Mehr dazu“ bei jeder Antwort"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Conte mais\" em todas as respostas"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर जवाब पर और जानकारी"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての回答で「もっと詳しく」"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Dimmi di più» su ogni risposta"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 답변에서 더 자세히"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Подробнее» к каждому ответу"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Vertel meer' bij elk antwoord"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yanıtta daha fazla bilgi"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Powiedz więcej” przy każdej odpowiedzi"
+          }
+        }
+      }
+    },
+    "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do %lld AI answers a day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do %lld AI answers a day."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les maths, les unités, les graphiques, les fiches en direct, les réponses hors ligne, le mode privé et votre propre clé d'IA restent gratuits, tout comme %lld réponses de l'IA par jour."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las matemáticas, las unidades, los gráficos, las tarjetas en vivo, las respuestas sin conexión, el modo privado y tu propia clave de IA siguen siendo gratis, igual que %lld respuestas de IA al día."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数学、单位、图表、实时卡片、离线回答、私密模式和你自己的 AI 密钥一直免费，每天还有 %lld 次免费 AI 回答。"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਣਿਤ, ਇਕਾਈਆਂ, ਗ੍ਰਾਫ਼, ਲਾਈਵ ਕਾਰਡ, ਆਫ਼ਲਾਈਨ ਜਵਾਬ, ਪ੍ਰਾਈਵੇਟ ਮੋਡ ਅਤੇ ਤੁਹਾਡੀ ਆਪਣੀ ਏਆਈ ਕੁੰਜੀ ਮੁਫ਼ਤ ਰਹਿਣਗੇ, ਅਤੇ ਰੋਜ਼ %lld ਏਆਈ ਜਵਾਬ ਵੀ।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mathe, Einheiten, Graphen, Live-Karten, Offline-Antworten, der private Modus und dein eigener KI-Schlüssel bleiben kostenlos, ebenso %lld KI-Antworten am Tag."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matemática, unidades, gráficos, cartões ao vivo, respostas offline, o modo privado e a sua própria chave de IA continuam grátis, assim como %lld respostas de IA por dia."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गणित, इकाइयाँ, ग्राफ़, लाइव कार्ड, ऑफ़लाइन जवाब, प्राइवेट मोड और आपकी अपनी एआई कुंजी मुफ़्त रहेंगे, और रोज़ %lld एआई जवाब भी।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算、単位、グラフ、ライブカード、オフライン回答、プライベートモード、自分のAIキーはずっと無料です。AIの回答も1日%lld回まで無料です。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematica, unità, grafici, schede in tempo reale, risposte offline, modalità privata e la tua chiave IA restano gratis, e anche %lld risposte dell'IA al giorno."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수학, 단위, 그래프, 실시간 카드, 오프라인 답변, 비공개 모드, 내 AI 키는 계속 무료이고, AI 답변도 하루 %lld개까지 무료입니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Математика, единицы, графики, живые карточки, ответы без сети, приватный режим и ваш собственный ключ ИИ остаются бесплатными, как и %lld ответов ИИ в день."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekenen, eenheden, grafieken, live kaarten, offline antwoorden, de privémodus en je eigen AI-sleutel blijven gratis, net als %lld AI-antwoorden per dag."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematik, birimler, grafikler, canlı kartlar, çevrimdışı yanıtlar, gizli mod ve kendi yapay zekâ anahtarın ücretsiz kalır; günde %lld yapay zekâ yanıtı da öyle."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matematyka, jednostki, wykresy, karty na żywo, odpowiedzi offline, tryb prywatny i własny klucz AI pozostają bezpłatne, podobnie jak %lld odpowiedzi AI dziennie."
+          }
+        }
+      }
+    },
+    "That was today's %lld free AI answers. Everything else still works, and they start again tomorrow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That was today's %lld free AI answers. Everything else still works, and they start again tomorrow."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'étaient les %lld réponses gratuites de l'IA pour aujourd'hui. Tout le reste fonctionne encore, et elles reviennent demain."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esas fueron las %lld respuestas de IA gratis de hoy. Todo lo demás sigue funcionando, y mañana vuelven."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天的 %lld 次免费 AI 回答已用完。其他功能照常使用，明天重新开始。"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੱਜ ਦੇ %lld ਮੁਫ਼ਤ ਏਆਈ ਜਵਾਬ ਪੂਰੇ ਹੋ ਗਏ। ਬਾਕੀ ਸਭ ਕੁਝ ਚੱਲਦਾ ਹੈ, ਅਤੇ ਇਹ ਕੱਲ੍ਹ ਫਿਰ ਸ਼ੁਰੂ ਹੋਣਗੇ।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das waren die %lld kostenlosen KI-Antworten für heute. Alles andere funktioniert weiter, und morgen geht es von vorn los."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essas foram as %lld respostas grátis de IA de hoje. Todo o resto continua funcionando, e elas voltam amanhã."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज के %lld मुफ़्त एआई जवाब पूरे हो गए। बाकी सब काम करता है, और ये कल फिर शुरू होंगे।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の無料AI回答%lld回を使い切りました。ほかの機能はそのまま使えます。明日また使えるようになります。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le %lld risposte gratuite dell'IA di oggi sono finite. Tutto il resto funziona ancora, e domani ricominciano."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘의 무료 AI 답변 %lld개를 모두 썼어요. 나머지 기능은 그대로 쓸 수 있고, 내일 다시 시작돼요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это были %lld бесплатных ответов ИИ на сегодня. Всё остальное работает, а завтра они появятся снова."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat waren de %lld gratis AI-antwoorden van vandaag. Al het andere werkt nog, en morgen beginnen ze opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünün %lld ücretsiz yapay zekâ yanıtı bitti. Geri kalan her şey çalışıyor ve yarın yeniden başlıyor."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To było %lld darmowych odpowiedzi AI na dziś. Cała reszta nadal działa, a jutro zaczną się od nowa."
+          }
+        }
+      }
+    },
+    "You had this app before it had plans, so you keep everything.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You had this app before it had plans, so you keep everything."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous aviez cette app avant les abonnements, donc vous gardez tout."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenías esta app antes de que tuviera planes, así que conservas todo."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在推出订阅之前就有这个应用，所以所有功能都保留。"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਕੋਲ ਇਹ ਐਪ ਪਲਾਨਾਂ ਤੋਂ ਪਹਿਲਾਂ ਸੀ, ਇਸ ਲਈ ਸਭ ਕੁਝ ਤੁਹਾਡਾ ਰਹੇਗਾ।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hattest diese App schon vor den Abos, also behältst du alles."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já tinha este app antes dos planos, então fica com tudo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके पास यह ऐप प्लान आने से पहले था, इसलिए सब कुछ आपका रहेगा।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プランができる前からこのアプリをお使いなので、すべてそのまま使えます。"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avevi questa app prima degli abbonamenti, quindi tieni tutto."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "요금제가 생기기 전부터 쓰셨으니 모든 기능을 그대로 쓸 수 있어요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это приложение было у вас до появления подписки, поэтому всё остаётся вашим."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je had deze app al voordat er abonnementen waren, dus je houdt alles."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamaya planlardan önce sahiptin, bu yüzden her şey sende kalıyor."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz tę aplikację sprzed planów, więc zachowujesz wszystko."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

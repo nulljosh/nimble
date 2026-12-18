@@ -128,5 +128,12 @@
   "Nothing more to add": "Nothing more to add",
   "from {s}": "from {s}",
   "This is wrong": "This is wrong",
-  "Thanks, we'll check it": "Thanks, we'll check it"
+  "Thanks, we'll check it": "Thanks, we'll check it",
+  "Get {s}": "Get {s}",
+  "You have {s}": "You have {s}",
+  "AI answers with no daily limit": "AI answers with no daily limit",
+  "Tell me more, on every answer": "Tell me more, on every answer",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.",
+  "You had this app before it had plans, so you keep everything.": "You had this app before it had plans, so you keep everything."
 }

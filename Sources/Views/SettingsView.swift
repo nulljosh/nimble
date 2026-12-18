@@ -7,6 +7,22 @@ struct SettingsView: View {
         @Bindable var state = state
 
         VStack(alignment: .leading, spacing: 16) {
+            if ProStore.canSell {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("NIMBLE PRO")
+                        .font(.nimbleMicro)
+                        .foregroundStyle(.secondary)
+                        .tracking(1)
+                    ProRow().font(.nimbleSmall)
+                    ProFooter()
+                        .font(.nimbleMicro)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Divider()
+            }
+
             // Preferences
             VStack(alignment: .leading, spacing: 6) {
                 Text("PREFERENCES")

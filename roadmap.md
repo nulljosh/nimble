@@ -7,7 +7,7 @@ patch, a feature is a minor, and a major is Joshua's call when the app works in 
 major. The number can't go back down either, since Apple only accepts one higher than the last it approved.
 
 One slice per tick: web first, then Swift, then Kotlin. Tests green, push, CI green, tick the row here. The weekly exam
-holds 99%. Free or $1 only. No em dashes, no emojis, no purple or teal.
+holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emojis, no purple or teal.
 
 ## Now: what people asked for (before any step below)
 

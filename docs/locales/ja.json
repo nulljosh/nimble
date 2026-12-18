@@ -128,5 +128,12 @@
   "Nothing more to add": "これ以上はありません",
   "from {s}": "{s} より",
   "This is wrong": "これは間違っています",
-  "Thanks, we'll check it": "ありがとうございます。確認します"
+  "Thanks, we'll check it": "ありがとうございます。確認します",
+  "Get {s}": "{s}を入手",
+  "You have {s}": "{s}を利用中です",
+  "AI answers with no daily limit": "AIの回答が1日何回でも",
+  "Tell me more, on every answer": "すべての回答で「もっと詳しく」",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "計算、単位、グラフ、ライブカード、オフライン回答、プライベートモード、自分のAIキーはずっと無料です。AIの回答も1日{n}回まで無料です。",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "今日の無料AI回答{n}回を使い切りました。ほかの機能はそのまま使えます。明日また使えるようになります。",
+  "You had this app before it had plans, so you keep everything.": "プランができる前からこのアプリをお使いなので、すべてそのまま使えます。"
 }

@@ -85,6 +85,8 @@ struct TopicSummary: Decodable {
 /// Why the proxy's AI gave no answer. queryLLM fills it on a failed AI call; the caller reads it once after the query.
 final class AIFailureNote: @unchecked Sendable {
     var aiError: String?
+    /// Nimble's own service gave an AI answer, the kind FreeAI counts. Not set for a person's own key or a local model.
+    var fromHouse = false
 }
 
 /// The answer proxy's extras: the photo it adds when its page backs the sentence, and the Wikipedia pages
@@ -612,6 +614,7 @@ final class QueryEngine: Sendable {
         do {
             let (data, response) = try await session.data(for: req)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }
+            if ai.engine == .nimble, (try? JSONDecoder().decode(ProxyReply.self, from: data))?.disputed != nil || ai.parse(data) != nil { note?.fromHouse = true }
             // The house models split and no source settled it: both answers, no pick. Only the free proxy sends this.
             if ai.engine == .nimble, let reply = try? JSONDecoder().decode(ProxyReply.self, from: data), let split = reply.disputed {
                 let row = (reply.refs ?? []).compactMap { r -> AnswerSource? in

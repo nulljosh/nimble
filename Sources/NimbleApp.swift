@@ -59,6 +59,11 @@ struct NimbleApp: App {
             SettingsView().environment(appState)
         }
 
+        Window("Nimble Pro", id: "pro") {
+            ProPlansView()
+        }
+        .windowResizability(.contentSize)
+
         // A window, not a menu: ask from the menu bar without summoning the HUD.
         MenuBarExtra("Nimble", systemImage: "magnifyingglass") {
             QuickAskView(openMain: showMain)

@@ -128,5 +128,12 @@
   "Nothing more to add": "Больше нечего добавить",
   "from {s}": "из {s}",
   "This is wrong": "Это неверно",
-  "Thanks, we'll check it": "Спасибо, мы проверим"
+  "Thanks, we'll check it": "Спасибо, мы проверим",
+  "Get {s}": "Получить {s}",
+  "You have {s}": "У вас есть {s}",
+  "AI answers with no daily limit": "Ответы ИИ без дневного лимита",
+  "Tell me more, on every answer": "«Подробнее» к каждому ответу",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "Математика, единицы, графики, живые карточки, ответы без сети, приватный режим и ваш собственный ключ ИИ остаются бесплатными, как и {n} ответов ИИ в день.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "Это были {n} бесплатных ответов ИИ на сегодня. Всё остальное работает, а завтра они появятся снова.",
+  "You had this app before it had plans, so you keep everything.": "Это приложение было у вас до появления подписки, поэтому всё остаётся вашим."
 }

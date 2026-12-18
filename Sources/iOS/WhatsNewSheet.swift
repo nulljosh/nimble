@@ -4,6 +4,7 @@ import SwiftUI
 // it was pinned at "1.2.0" while the project shipped 1.0.0, a version that never existed.
 let whatsNewVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
 private let whatsNewBullets = [
+    "Nimble Pro is here for new people. You had Nimble before it, so you keep everything, free",
     "Nimble on Apple Watch, and on the lock screen",
     "Nine languages, from English to Japanese",
     "Works offline: the opening lines of 9,000 Wikipedia articles, downloaded once",
