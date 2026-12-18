@@ -95,6 +95,8 @@ final class AppState {
     var textAsOf: Freshness? = nil
     /// Why the free AI gave no answer for the current result, when its call failed. Nil otherwise.
     var aiError: String?
+    /// The day's free AI answers are used and this question would have needed one. Shows the Nimble Pro note.
+    private(set) var freeAISpent = false
     var currentPlaceholder: String = ""
     var searchURL: String = ""
     /// Bumped by newQuestion(), so the field can take focus from SwiftUI (iOS and Mac).
@@ -213,6 +215,7 @@ final class AppState {
         queryText = ""
         result = .none
         aiError = nil
+        freeAISpent = false
         askingAIConsent = false
         turns.clear()
         focusRequest += 1
@@ -232,6 +235,7 @@ final class AppState {
         queryGeneration += 1
         let generation = queryGeneration
         textAsOf = nil
+        freeAISpent = false
 
         let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
         searchURL = "https://duckduckgo.com/?q=\(encoded)"
@@ -310,20 +314,29 @@ final class AppState {
             askingAIConsent = true
             return
         }
-        let useLLM = aiConsent == true
+        let wantsLLM = aiConsent == true
+        // Only Nimble's own service has a daily limit; a person's own key or a local model never does.
+        let house = ai.engine == .nimble
 
         result = .loading
         aiError = nil
+        freeAISpent = false
         let engine = queryEngine
         let ai = self.ai
         let turns = self.turns
         Task { @MainActor [weak self] in
+            var spent = false
+            if wantsLLM, house, FreeAI.isSpent(), !ProStore.shared.isPro {
+                await ProStore.shared.refresh()
+                spent = !ProStore.shared.isPro
+            }
+            let useLLM = wantsLLM && !spent
             let note = AIFailureNote()
             var answer = await engine.query(text, ai: ai, useLLM: useLLM, turns: turns, note: note)
-            // The free AI is resting: Apple's on-device model answers instead of the Wikipedia fallback, so a paid app
-            // never says "out of answers". Not for fresh facts ("who is the", "latest"): its training is out of date
+            // The free AI is resting or used up: Apple's on-device model answers instead of the Wikipedia fallback, so the app
+            // never just says "out of answers". Not for fresh facts ("who is the", "latest"): its training is out of date
             // there (it named Biden and Trudeau on the exam) and Wikipedia is current.
-            if useLLM, note.aiError != nil, OnDeviceAnswers.isAvailable, !QueryEngine.isTimeSensitive(text),
+            if spent || (useLLM && note.aiError != nil), OnDeviceAnswers.isAvailable, !QueryEngine.isTimeSensitive(text),
                let local = await OnDeviceAnswers.answer(text, turns: turns) {
                 answer = .text(heading: nil, body: local, source: "On device", sourceURL: nil, imageURL: nil)
             }
@@ -331,6 +344,8 @@ final class AppState {
             self.result = answer
             if case .text = answer, QueryEngine.isTimeSensitive(text) { self.textAsOf = Freshness(date: Date(), isDay: false) }
             self.aiError = note.aiError
+            self.freeAISpent = spent
+            if note.fromHouse { FreeAI.countOne() }
             switch answer {
             case .error, .none, .loading: break
             default: self.remember(text)
@@ -359,10 +374,13 @@ final class AppState {
     func tellMore() {
         guard case .text(let heading, _, let source, let sourceURL, let imageURL, let grounding, let sources, let photo, let background) = result,
               !answeredQuery.isEmpty, !tellingMore, !toldMore, !privateMode else { return }
+        // Always Nimble's own service, so it counts as one of the day's free answers.
+        if FreeAI.isSpent(), !ProStore.shared.isPro { freeAISpent = true; return }
         let q = answeredQuery, generation = queryGeneration
         tellingMore = true
         Task { @MainActor [weak self] in
             let more = await QueryEngine.tellMore(q)
+            if more != nil { FreeAI.countOne() }
             guard let self, generation == self.queryGeneration else { return }
             self.tellingMore = false
             self.toldMore = true

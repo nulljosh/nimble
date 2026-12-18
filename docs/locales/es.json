@@ -128,5 +128,12 @@
   "Nothing more to add": "Nada más que añadir",
   "from {s}": "de {s}",
   "This is wrong": "Esto está mal",
-  "Thanks, we'll check it": "Gracias, lo revisaremos"
+  "Thanks, we'll check it": "Gracias, lo revisaremos",
+  "Get {s}": "Obtener {s}",
+  "You have {s}": "Tienes {s}",
+  "AI answers with no daily limit": "Respuestas de IA sin límite diario",
+  "Tell me more, on every answer": "«Cuéntame más» en cada respuesta",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "Las matemáticas, las unidades, los gráficos, las tarjetas en vivo, las respuestas sin conexión, el modo privado y tu propia clave de IA siguen siendo gratis, igual que {n} respuestas de IA al día.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "Esas fueron las {n} respuestas de IA gratis de hoy. Todo lo demás sigue funcionando, y mañana vuelven.",
+  "You had this app before it had plans, so you keep everything.": "Tenías esta app antes de que tuviera planes, así que conservas todo."
 }

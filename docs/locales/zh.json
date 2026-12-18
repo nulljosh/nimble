@@ -128,5 +128,12 @@
   "Nothing more to add": "没有更多内容",
   "from {s}": "来自 {s}",
   "This is wrong": "这是错的",
-  "Thanks, we'll check it": "谢谢，我们会核实"
+  "Thanks, we'll check it": "谢谢，我们会核实",
+  "Get {s}": "获取 {s}",
+  "You have {s}": "你已拥有 {s}",
+  "AI answers with no daily limit": "AI 回答不限次数",
+  "Tell me more, on every answer": "每个回答都能“详细说说”",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "数学、单位、图表、实时卡片、离线回答、私密模式和你自己的 AI 密钥一直免费，每天还有 {n} 次免费 AI 回答。",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "今天的 {n} 次免费 AI 回答已用完。其他功能照常使用，明天重新开始。",
+  "You had this app before it had plans, so you keep everything.": "你在推出订阅之前就有这个应用，所以所有功能都保留。"
 }

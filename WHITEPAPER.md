@@ -1,6 +1,6 @@
 # Nimble Technical Whitepaper
 
-**v10.2.1** | November 2026
+**v10.3.0** | December 2026
 
 Ask a question. Get one sentence back.
 

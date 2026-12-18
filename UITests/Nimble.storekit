@@ -1,0 +1,76 @@
+{
+  "identifier": "N1MBLE00",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22724521",
+      "localizations": [],
+      "name": "Nimble Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6849329158",
+          "introductoryOffer": {
+            "internalID": "68493291581",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "AI answers with no daily limit",
+              "displayName": "Nimble Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.nimble.ios.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Nimble Pro Yearly",
+          "subscriptionGroupID": "22724521",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6849304937",
+          "introductoryOffer": {
+            "internalID": "68493049371",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "AI answers with no daily limit",
+              "displayName": "Nimble Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.nimble.ios.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Nimble Pro Monthly",
+          "subscriptionGroupID": "22724521",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

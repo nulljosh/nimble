@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [10.3.0] - 2026-12-18
+
+- feat(ios, macos): Nimble Pro, $1.99 a month or $14.99 a year after 3 free days: AI answers with no daily limit. Free is 20 AI answers a day; everything else stays free
+- feat(ios, macos): anyone who had Nimble before 10.3 keeps everything, with no limit and nothing to buy
 - feat: one mascot, the lightbulb. The Bulb/Fen picker is gone on web, iPhone and Mac
 - feat: offline answers download by default on Wi-Fi in the installed apps (14,000 articles, about 3 MB); remove them in Settings and they stay removed
 - feat(macos): the accent picker sits at the bottom of Settings, like iPhone

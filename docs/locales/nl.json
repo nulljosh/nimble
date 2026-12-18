@@ -128,5 +128,12 @@
   "Nothing more to add": "Niets meer toe te voegen",
   "from {s}": "van {s}",
   "This is wrong": "Dit klopt niet",
-  "Thanks, we'll check it": "Bedankt, we kijken ernaar"
+  "Thanks, we'll check it": "Bedankt, we kijken ernaar",
+  "Get {s}": "{s} nemen",
+  "You have {s}": "Je hebt {s}",
+  "AI answers with no daily limit": "AI-antwoorden zonder daglimiet",
+  "Tell me more, on every answer": "'Vertel meer' bij elk antwoord",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "Rekenen, eenheden, grafieken, live kaarten, offline antwoorden, de privémodus en je eigen AI-sleutel blijven gratis, net als {n} AI-antwoorden per dag.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "Dat waren de {n} gratis AI-antwoorden van vandaag. Al het andere werkt nog, en morgen beginnen ze opnieuw.",
+  "You had this app before it had plans, so you keep everything.": "Je had deze app al voordat er abonnementen waren, dus je houdt alles."
 }

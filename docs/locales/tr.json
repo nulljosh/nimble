@@ -128,5 +128,12 @@
   "Nothing more to add": "Eklenecek başka bir şey yok",
   "from {s}": "{s} kaynağından",
   "This is wrong": "Bu yanlış",
-  "Thanks, we'll check it": "Teşekkürler, kontrol edeceğiz"
+  "Thanks, we'll check it": "Teşekkürler, kontrol edeceğiz",
+  "Get {s}": "{s} edinin",
+  "You have {s}": "{s} sende",
+  "AI answers with no daily limit": "Günlük sınır olmadan yapay zekâ yanıtları",
+  "Tell me more, on every answer": "Her yanıtta daha fazla bilgi",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "Matematik, birimler, grafikler, canlı kartlar, çevrimdışı yanıtlar, gizli mod ve kendi yapay zekâ anahtarın ücretsiz kalır; günde {n} yapay zekâ yanıtı da öyle.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "Bugünün {n} ücretsiz yapay zekâ yanıtı bitti. Geri kalan her şey çalışıyor ve yarın yeniden başlıyor.",
+  "You had this app before it had plans, so you keep everything.": "Bu uygulamaya planlardan önce sahiptin, bu yüzden her şey sende kalıyor."
 }

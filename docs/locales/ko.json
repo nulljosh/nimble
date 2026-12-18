@@ -128,5 +128,12 @@
   "Nothing more to add": "더 덧붙일 내용이 없습니다",
   "from {s}": "{s}에서",
   "This is wrong": "틀렸어요",
-  "Thanks, we'll check it": "감사합니다. 확인할게요"
+  "Thanks, we'll check it": "감사합니다. 확인할게요",
+  "Get {s}": "{s} 받기",
+  "You have {s}": "{s} 이용 중",
+  "AI answers with no daily limit": "하루 제한 없는 AI 답변",
+  "Tell me more, on every answer": "모든 답변에서 더 자세히",
+  "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do {n} AI answers a day.": "수학, 단위, 그래프, 실시간 카드, 오프라인 답변, 비공개 모드, 내 AI 키는 계속 무료이고, AI 답변도 하루 {n}개까지 무료입니다.",
+  "That was today's {n} free AI answers. Everything else still works, and they start again tomorrow.": "오늘의 무료 AI 답변 {n}개를 모두 썼어요. 나머지 기능은 그대로 쓸 수 있고, 내일 다시 시작돼요.",
+  "You had this app before it had plans, so you keep everything.": "요금제가 생기기 전부터 쓰셨으니 모든 기능을 그대로 쓸 수 있어요."
 }

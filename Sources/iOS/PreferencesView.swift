@@ -8,6 +8,14 @@ struct PreferencesView: View {
 
         List {
             Section {
+                ProRow()
+                ProFooter() // in the row, not a Section footer: list footers did not scale with Dynamic Type
+                    .font(.nimbleCaption)
+                    .foregroundStyle(Color.soft)
+            } header: { SectionHeader("Nimble Pro") }
+            .tint(Color.text) // the yellow accent on white fails 4.5:1 for text buttons
+
+            Section {
                 Toggle("Offline Math", isOn: Binding(
                     get: { state.mathEnabled },
                     set: { state.mathEnabled = $0; state.savePreferences() }
