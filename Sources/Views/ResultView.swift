@@ -10,9 +10,9 @@ struct ResultView: View {
             EmptyView()
 
         case .loading:
-            // The card appears at once with the chosen mascot in it; the answer replaces him in place.
+            // The card appears at once with the lightbulb in it; the answer replaces him in place.
             AnswerCard(shareText: nil) {
-                FlitThinking()
+                BulbThinking()
             } footer: {
                 EmptyView()
             }

@@ -75,8 +75,6 @@ final class AppState {
     /// nil = not asked yet, false = answers come from DuckDuckGo and Wikipedia only.
     var aiConsent: Bool? = nil
     var askingAIConsent = false
-    /// Which mascot sits in the empty state and the loading card: "nim" (default) or "fen".
-    var mascot: String = "nim"
     /// Shape of the shared answer card: "wide" (default), "square" or "story".
     var cardShape: String = "wide"
     #if os(macOS)
@@ -143,9 +141,6 @@ final class AppState {
         #endif
     }
 
-    /// Asset name of the chosen mascot. The lightbulb is the default; anything but "fen" (an old "flit" too) is Nim.
-    var mascotAsset: String { mascot == "fen" ? "Fen" : "Nim" }
-
     func loadPreferences() {
         let p = prefs.load()
         theme = NimbleTheme(rawValue: p.theme) ?? .yellow
@@ -160,8 +155,6 @@ final class AppState {
         aiConsent = p.aiConsent
         // Asked once, at first launch, so the first question is never interrupted. QA launches keep asking at the question.
         askingAIConsent = p.aiConsent == nil && !QASandbox.launch
-        // Flit retired in 6.21.0: a saved "flit" becomes Nim, so the picker still shows a selection.
-        mascot = p.mascot == "fen" ? "fen" : "nim"
         cardShape = p.cardShape ?? "wide"
         privateMode = p.privateMode ?? false
         if movedKey { savePreferences() }
@@ -178,7 +171,6 @@ final class AppState {
             lastUpdateCheck: lastUpdateCheck,
             ai: KeyStore.forFile(ai),
             aiConsent: aiConsent,
-            mascot: mascot,
             privateMode: privateMode,
             cardShape: cardShape
         )

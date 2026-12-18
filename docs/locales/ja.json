@@ -80,8 +80,6 @@
   "To answer, Nimble sends the text you type, and nothing else, to {s}. No account, contacts, location or identifiers are sent, and Nimble keeps no record of it. If you don't allow this, answers come from DuckDuckGo and Wikipedia only. You can change this in Settings.": "回答のために、Nimbleは入力したテキストだけを{s}に送ります。アカウント、連絡先、位置情報、識別子は送らず、記録も残しません。許可しない場合、答えはDuckDuckGoとWikipediaだけから届きます。設定でいつでも変更できます。",
   "Your key stays on this device and is sent only to {s}.": "キーはこの端末に残り、{s}にだけ送られます。",
   "Asks this again": "もう一度質問します",
-  "Mascot": "マスコット",
-  "Mascot: {s}": "マスコット：{s}",
   "On device (Apple Intelligence)": "端末内（Apple Intelligence）",
   "Samantha is running": "Samanthaは実行中",
   "Samantha is not running": "Samanthaは停止中",

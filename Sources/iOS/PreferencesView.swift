@@ -8,24 +8,6 @@ struct PreferencesView: View {
 
         List {
             Section {
-                HStack(spacing: 12) {
-                    Picker(String(localized: "Mascot"), selection: $state.mascot) {
-                        Text(verbatim: "Bulb").tag("nim")
-                        Text(verbatim: "Fen").tag("fen")
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    .onChange(of: state.mascot) { state.savePreferences() }
-
-                    Image(state.mascotAsset)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 28, height: 28)
-                        .accessibilityHidden(true)
-                }
-            } header: { SectionHeader("Mascot") }
-
-            Section {
                 Toggle("Offline Math", isOn: Binding(
                     get: { state.mathEnabled },
                     set: { state.mathEnabled = $0; state.savePreferences() }

@@ -14,12 +14,10 @@ struct PreferencesData: Codable {
     var ai: AIConfig? = nil
     /// Answer to the AI data-sharing prompt; nil means "not asked yet".
     var aiConsent: Bool? = nil
-    /// "nim" (default) or "fen"; "flit" from before 6.21.0 reads as "nim". Optional so prefs files written before this field still decode;
+    /// Private mode: nothing leaves the device. Optional so prefs files written before this field still decode;
     /// a non-optional field would throw on old files and load() would drop every other setting.
-    var mascot: String? = nil
-    /// Private mode: nothing leaves the device. Optional for the same reason as `mascot`.
     var privateMode: Bool? = nil
-    /// Share card shape on the Mac: "wide" (default), "square" or "story". Optional for the same reason as `mascot`.
+    /// Share card shape on the Mac: "wide" (default), "square" or "story". Optional for the same reason.
     var cardShape: String? = nil
 }
 
