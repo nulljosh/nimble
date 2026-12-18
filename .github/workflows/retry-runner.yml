@@ -1,0 +1,28 @@
+# GitHub sometimes never hands out a Mac runner: the job waits 15 minutes, is cancelled with "not acquired by Runner",
+# and main goes red with nothing wrong. This asks again, up to 5 attempts, and only when that is the sole reason for the
+# red. A run with any real failure in it is left alone.
+name: Retry missing runner
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+permissions: {actions: write, checks: read}
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - run: |
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" \
+            -q '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | .id')
+          [ -n "$jobs" ] || { echo "no unfinished jobs"; exit 0; }
+          for j in $jobs; do
+            gh api "repos/$GITHUB_REPOSITORY/check-runs/$j/annotations" -q '.[].message' > notes.txt
+            grep -q 'not acquired by Runner' notes.txt || { echo "job $j stopped for another reason, leaving it"; exit 0; }
+          done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/rerun-failed-jobs"

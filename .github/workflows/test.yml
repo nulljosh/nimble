@@ -4,6 +4,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+permissions: {contents: read, actions: read}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -19,21 +20,60 @@ jobs:
           node-version: 22
       - run: node --test 'test/*.test.*js'
 
-  tui:
-    runs-on: macos-latest
-    timeout-minutes: 10
+  # Does this change touch anything the Apple apps build or test from? Compared with the last green run, not the last
+  # push, so a code change whose own run was cancelled or red still gets its Mac run on the next push.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      apple: ${{ steps.diff.outputs.apple }}
     steps:
       - uses: actions/checkout@v4
-      - run: swift build
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$PR_BASE"
+          [ -n "$base" ] || base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?branch=main&event=push&status=success&per_page=1" -q '.workflow_runs[0].head_sha // empty' || true)
+          # Anything not listed here counts as Apple code; if the base can't be read, run the Mac job.
+          apple=true
+          if [ -n "$base" ] && git fetch -q --depth=1 origin "$base" && files=$(git diff --name-only "$base" HEAD); then
+            left=$(printf '%s\n' "$files" | grep -E '^docs/(engine\.js|courses\.js|icon-512\.png|pack/)|^\.github/workflows/test\.yml$' || true)
+            left+=$(printf '%s\n' "$files" | grep -vE '^$|\.md$|^(docs|\.github|\.asc|kmp|worker|functions|extension|extensions|launch|metadata|brand|sdk|bin|qa)/|^test/[^/]+\.test\.m?js$|^[^/]+\.svg$' || true)
+            [ -n "$left" ] || apple=false
+          fi
+          echo "base=$base apple=$apple"; printf '%s\n' "${left:-}"
+          echo "apple=$apple" >> "$GITHUB_OUTPUT"
 
-  # Release builds of the Mac and iPhone apps, unsigned, held under their size budgets (scripts/app-size.sh).
-  app-size:
+  # One Mac job, not several: hosted Mac runners are scarce, and a queued one that never arrives fails the run
+  # (retry-runner.yml asks again when that happens).
+  apple:
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
-      - run: scripts/app-size.sh
+      - run: command -v xcodegen || brew install xcodegen
+      - name: Terminal app builds
+        run: swift build
+      - name: Swift tests
+        run: |
+          xcodegen generate -q
+          set -o pipefail
+          xcodebuild test -project Nimble.xcodeproj -scheme Nimble -destination "platform=macOS,arch=$(uname -m)" \
+            -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/tests.xcresult" CODE_SIGNING_ALLOWED=NO \
+            | grep -E "error:|failed|Executed|\*\*|Testing"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swift-test-results
+          path: ${{ runner.temp }}/tests.xcresult
+          if-no-files-found: ignore
+      # Release builds of the Mac and iPhone apps, unsigned, held under their size budgets.
+      - name: App sizes
+        run: scripts/app-size.sh
 
   docs:
     runs-on: ubuntu-latest
