@@ -35,9 +35,12 @@ final class ProStore: ObservableObject {
     @Published var showingPlans = false
     private var updates: Task<Void, Never>?
 
-    /// A Mac copy from GitHub or Homebrew has no App Store to buy from, so everything in it is on.
+    /// The last answer, for code that can't wait for the main actor.
+    nonisolated static var lastKnown: Bool { UserDefaults.standard.bool(forKey: "pro.last") }
+
+    /// A Mac copy from GitHub, Homebrew or Xcode has no App Store to buy from, so everything in it is on.
     static let canSell: Bool = {
-        #if os(macOS) && !DEBUG
+        #if os(macOS)
         return Bundle.main.appStoreReceiptURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
         #else
         return true
@@ -46,7 +49,7 @@ final class ProStore: ObservableObject {
 
     private init(plan: ProPlan) {
         self.plan = plan
-        guard Self.canSell else { isPro = true; return }
+        guard Self.canSell else { isPro = true; UserDefaults.standard.set(true, forKey: Self.lastKey); return }
         isPro = isEarly || UserDefaults.standard.bool(forKey: Self.lastKey) // the last answer, until the App Store's is in
         updates = Task { [weak self] in
             await self?.refresh()
