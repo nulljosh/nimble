@@ -91,10 +91,8 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 
 ## Blocked on Joshua
 
-- **Rename?** The 2026-12-14 note says Nimble needs a new name; the decision below says it keeps it. Pick one. #106
 - **User accounts?** Login and register, plus a privacy policy change. Nimble has no accounts today, so this needs a yes first. #95
 - **Launch posts.** Product Hunt and Hacker News, from launch/. #39
-- **The bare name.** "Nimble" was still held by another account on 2026-11-14. The store title stays "Nimble Answers" unless Apple grants a name claim.
 
 - **Apple Private Cloud Compute.** Apple's bigger cloud model is free for Small Business Program apps (iOS/macOS 27, `PrivateCloudComputeLanguageModel`). It needs the managed entitlement `com.apple.developer.private-cloud-compute`: request it at https://developer.apple.com/contact/request/private-cloud-compute/. Once granted: grade it on the exam, and if it clears 95% it becomes an answer tier on Apple builds (never in Private mode, since it leaves the device).
 
@@ -109,15 +107,11 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 
 ## Decisions on the record
 
-- **Nimble keeps its name** (2026-08-04, reversed the same day the name-collision
-  question first came up; do not re-raise unprompted). The real exposure is an
-  App Store name collision at submission time, `asc-name-creator` is the tool if
-  App Review ever rejects on it. The shipped bulb mark is original work, not a
-  copy of Maybulb's file, so it carries no separate risk on its own.
-- **App Store name resolved: "Nimble Answers."** Bare "Nimble" is held by Nimble,
-  Inc., and Apple's app-name namespace is exact-match at record creation, the
-  "keep the name, revisit only if rejected" plan didn't hold, since review never
-  gets a say. On-device name stays "Nimble" (Guideline 2.3.8 only requires the two be similar).
+- **Nimble keeps its name, for good** (Joshua, 2026-12-18). It is never renamed to anything else; do not raise it again.
+- **The App Store title is "Nimble Answers"** only because Apple refuses the bare name. Tried again on 2026-12-18 in Canadian,
+  US and British English: "already being used" on a different account. The one way left is Apple's name claim, which needs
+  trademark rights to Nimble. The name on the home screen is plain "Nimble". The bulb mark is original work, not a copy
+  of Maybulb's file.
 
 ## Shipped
 
