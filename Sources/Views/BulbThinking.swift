@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// The chosen mascot in the answer card while an answer loads: the lightbulb in its thinking pose (eyes up, not lit
-/// bulb overhead) or Fen. Both bob slowly; Reduce Motion leaves them still.
-struct FlitThinking: View {
-    @Environment(AppState.self) private var state
+/// The lightbulb in the answer card while an answer loads, in its thinking pose (eyes up, not lit). It bobs slowly;
+/// Reduce Motion leaves it still.
+struct BulbThinking: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isLoading = false
 
@@ -17,7 +16,7 @@ struct FlitThinking: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            Image(state.mascot == "fen" ? "Fen" : "NimThink")
+            Image("NimThink")
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)

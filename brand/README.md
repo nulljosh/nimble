@@ -19,7 +19,7 @@ Nimble is a yellow bulb on black, a mascot called Nim, and one plain sentence of
 
 Source of truth: `docs/tokens.css`. The values above are the ones it resolves to today.
 
-Files: `nimble-icon-1024.png` (app icon), `wordmark.svg` (outlined Nimble Sans, tracked at -0.02em), `nim.svg` (plus `nim-wave`, `nim-think`, `nim-cheer`, `nim-doze` in `docs/mascot/`, drawn by `scripts/nim-poses.py`), `fen.svg`, `github-social-1280x640.png` (repo social preview: the app icon beside the wordmark, no mascot), `og-1200x630.png` (link preview, same lockup).
+Files: `nimble-icon-1024.png` (app icon), `wordmark.svg` (outlined Nimble Sans, tracked at -0.02em), `nim.svg` (plus `nim-wave`, `nim-think`, `nim-cheer`, `nim-doze` in `docs/mascot/`, drawn by `scripts/nim-poses.py`), `github-social-1280x640.png` (repo social preview: the app icon beside the wordmark, no mascot), `og-1200x630.png` (link preview, same lockup).
 
 The app icon is Apple-rendered artwork and the only exception to the flat rule. Every other file here is flat.
 

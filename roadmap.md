@@ -12,8 +12,8 @@ holds 99%. Free or $1 only. No em dashes, no emojis, no purple or teal.
 ## Now: what people asked for (before any step below)
 
 - [x] Liam Blaine's feedback (mail 2026-10-12): the accent colour saves, a used-up free AI says so, and a background article is labelled as background. Fixed in 5.18.1, live on iPhone since 9.4.4. #98
-- [ ] Remove the mascot picker (Bulb/Fen). One mascot, no choice. #96
-- [ ] Simplify Settings, fewer questions for the user. The accent picker moved to the bottom on iPhone 2026-11-29; the Mac is still to do. #94 #101
+- [x] Remove the mascot picker (Bulb/Fen). One mascot, no choice. 2026-12-18, web live, in the next store build. #96
+- [ ] Simplify Settings, fewer questions for the user. The accent picker is at the bottom on iPhone and Mac, and the mascot picker is gone (2026-12-18). #94
 - [ ] Download offline answers by default; people can delete them in Settings. #97
 - [ ] The exam has missed "who is the premier of british columbia" four weeks running (2026-11-22 to 2026-12-14). Fix the answer or the expected answer, whichever is wrong.
 - [ ] Thorough QA of the Mac and iOS apps. #99

@@ -991,15 +991,6 @@ function aiRecipient(){
     default: return "Nimble's answer service (open models from OpenAI, Alibaba and Google, run on Groq and Cloudflare)";
   }
 }
-// --- Mascot: Flit (default) or Fen, the one in the empty state and the loading card. This device only. ---
-// Storage blocked (private windows, site data cleared) keeps the choice for the page instead.
-let memMascot = "nim";
-function mascot(v){
-  if(v!==undefined){ memMascot = v; try{ localStorage.setItem("nimble.mascot", v); }catch{} return v; }
-  // A saved "flit" (retired 6.21.0) reads as Nim.
-  try{ return localStorage.getItem("nimble.mascot")==="fen" ? "fen" : "nim"; }
-  catch{ return memMascot; }
-}
 // --- Share card shape: wide, square or story. This device only; storage blocked keeps the choice for the page. ---
 let memShape = "wide";
 function cardShape(v){
@@ -5096,4 +5087,4 @@ if(typeof document!=="undefined" && document.currentScript && /^https?:$/.test(l
   addEventListener("load", () => document.head.append(Object.assign(document.createElement("script"), {src})));
 }
 if(typeof module!=="undefined") require("./courses.js")(termAsk, pcNum, TEXT_COURSES);
-if(typeof module!=="undefined") module.exports={numberFact,precalc,constant,tellMore,reportWrong,packSearch,packHits,packAnswer,PACK_MIN,agrees,sourcesFor,sourceRow,onTopic,answerEntities,photoFromEntity,topicFor,identity,siteHost,site,shareText,shareSource,shareImage,SHARE_SHAPES,cardShape,renderAnswer,tryMath,mathSteps,workSteps,samplePoints,evalAt,wireGraphs,tryConvert,convertValue,graphExpr,graph,currencyExpr,market,stockSymbol,parseDaily,changeText,asOfLabel,isTimeSensitive,sports,sportsQuery,sportsRecent,sportsRecentDay,gameRow,kickoffLabel,sportsStatus,CRYPTO_RE,first,answer,wiki,relationOf,getJSON,aiConsent,aiRecipient,mascot,appLink,listenLabel,history:searchHistory,turns,isSpecificQuestion,labelIfGeneric};
+if(typeof module!=="undefined") module.exports={numberFact,precalc,constant,tellMore,reportWrong,packSearch,packHits,packAnswer,PACK_MIN,agrees,sourcesFor,sourceRow,onTopic,answerEntities,photoFromEntity,topicFor,identity,siteHost,site,shareText,shareSource,shareImage,SHARE_SHAPES,cardShape,renderAnswer,tryMath,mathSteps,workSteps,samplePoints,evalAt,wireGraphs,tryConvert,convertValue,graphExpr,graph,currencyExpr,market,stockSymbol,parseDaily,changeText,asOfLabel,isTimeSensitive,sports,sportsQuery,sportsRecent,sportsRecentDay,gameRow,kickoffLabel,sportsStatus,CRYPTO_RE,first,answer,wiki,relationOf,getJSON,aiConsent,aiRecipient,appLink,listenLabel,history:searchHistory,turns,isSpecificQuestion,labelIfGeneric};

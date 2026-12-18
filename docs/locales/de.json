@@ -80,8 +80,6 @@
   "To answer, Nimble sends the text you type, and nothing else, to {s}. No account, contacts, location or identifiers are sent, and Nimble keeps no record of it. If you don't allow this, answers come from DuckDuckGo and Wikipedia only. You can change this in Settings.": "Zum Antworten sendet Nimble den Text, den du tippst, und sonst nichts, an {s}. Es werden kein Konto, keine Kontakte, kein Standort und keine Kennungen gesendet, und Nimble speichert nichts davon. Wenn du das nicht erlaubst, kommen Antworten nur von DuckDuckGo und Wikipedia. Du kannst das in den Einstellungen ändern.",
   "Your key stays on this device and is sent only to {s}.": "Dein Schlüssel bleibt auf diesem Gerät und wird nur an {s} gesendet.",
   "Asks this again": "Fragt das nochmal",
-  "Mascot": "Maskottchen",
-  "Mascot: {s}": "Maskottchen: {s}",
   "On device (Apple Intelligence)": "Auf dem Gerät (Apple Intelligence)",
   "Samantha is running": "Samantha läuft",
   "Samantha is not running": "Samantha läuft nicht",

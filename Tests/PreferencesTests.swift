@@ -40,13 +40,12 @@ final class PreferencesTests: XCTestCase {
         XCTAssertNil(decoded.ai)
     }
 
-    func testOldPrefsFileWithoutMascotKeepsEverythingElse() throws {
-        XCTAssertNil(PreferencesData().mascot)
-        let data = Data(#"{"theme":"blue","mathEnabled":false,"launchOnStartup":false,"centerWindow":false,"defaultSuggestions":true,"automaticUpdates":true,"lastUpdateCheck":0}"#.utf8)
+    /// Files saved while there was a mascot picker still load, choice ignored.
+    func testOldPrefsFileWithAMascotKeepsEverythingElse() throws {
+        let data = Data(#"{"theme":"blue","mathEnabled":false,"launchOnStartup":false,"centerWindow":false,"defaultSuggestions":true,"automaticUpdates":true,"lastUpdateCheck":0,"mascot":"fen"}"#.utf8)
         let decoded = try JSONDecoder().decode(PreferencesData.self, from: data)
-        XCTAssertEqual(decoded.theme, "blue", "a non-optional mascot would throw here and reset every setting")
+        XCTAssertEqual(decoded.theme, "blue")
         XCTAssertFalse(decoded.mathEnabled)
-        XCTAssertNil(decoded.mascot)
     }
 
     func testAIConfigRequests() throws {
@@ -99,11 +98,9 @@ final class PreferencesTests: XCTestCase {
         let path = root.appendingPathComponent("Nimble/nimble-options.json").path
         var prefs = PreferencesData()
         prefs.theme = "pink"
-        prefs.mascot = "fen"
         XCTAssertTrue(Preferences(path: path).save(prefs), "save must create the folder and report success")
         let relaunched = Preferences(path: path).load()
         XCTAssertEqual(relaunched.theme, "pink")
-        XCTAssertEqual(relaunched.mascot, "fen")
     }
 
     /// Every setter route goes through savePreferences, so a theme chosen in any picker is back after a relaunch.

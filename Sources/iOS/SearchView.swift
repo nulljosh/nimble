@@ -170,8 +170,8 @@ struct SearchView: View {
     private var recent: some View {
         if state.history.entries.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                // The chosen mascot is decorative here, so VoiceOver skips him.
-                Image(state.mascotAsset)
+                // The lightbulb is decorative here, so VoiceOver skips him.
+                Image("Nim")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 96, height: 96)
