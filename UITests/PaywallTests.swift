@@ -7,7 +7,7 @@ import XCTest
 @MainActor
 final class PaywallTests: XCTestCase {
     // The app's own words. Everything below these lines is the same in every app.
-    private let name = "Nimble Pro", plans = "Nimble", yearly = "com.nulljosh.nimble.ios.pro.yearly"
+    private let proName = "Nimble Pro", plans = "Nimble", yearly = "com.nulljosh.nimble.ios.pro.yearly"
     private let openSettings = ["-shotSettings", "YES"]
 
     private var store: SKTestSession!
@@ -25,25 +25,25 @@ final class PaywallTests: XCTestCase {
     /// The "paywall" picture is also the App Review image.
     func testBuyUnlocksAndExpiryLocks() throws {
         launch(openSettings)
-        waitFor("Get \(name)")
+        waitFor("Get \(proName)")
         app.buttons["get-pro"].firstMatch.tap()
         let screen = waitFor("14.99")
         sleep(5)   // the plans fade in, and a sheet in the wrong place closes itself
         picture("paywall")
-        for (what, pattern) in [("title", name), ("yearly price", "14\\.99"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
+        for (what, pattern) in [("title", proName), ("yearly price", "14\\.99"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
             XCTAssertNotNil(screen.range(of: pattern, options: [.regularExpression, .caseInsensitive]), "\(what) missing from: \(screen)")
         }
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Try It Free'")).firstMatch.tap()
-        waitFor("You have \(name)")
+        waitFor("You have \(proName)")
         picture("bought")
         XCTAssertEqual(store.allTransactions().map(\.productIdentifier), [yearly])
 
         launch(openSettings)
-        waitFor("You have \(name)")
+        waitFor("You have \(proName)")
 
         try store.expireSubscription(productIdentifier: yearly)
         launch(openSettings)
-        waitFor("Get \(name)")
+        waitFor("Get \(proName)")
         picture("expired")
     }
 
