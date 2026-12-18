@@ -1,0 +1,5 @@
+# GitHub's language bar: Nimble is a Mac and iPhone app first. The Kotlin port, the copied web engine and the test
+# question banks are left out of the count.
+kmp/** linguist-vendored
+extension/engine.js linguist-generated
+test/** linguist-vendored

@@ -1,6 +1,6 @@
 # What each version bought you
 
-A major closes a theme. Here is the theme each one closed.
+Up to 10, a major closed a theme. Here is the theme each one closed.
 
 | Version | Date | What earned it |
 |---|---|---|
@@ -15,4 +15,4 @@ A major closes a theme. Here is the theme each one closed.
 | 9 | 2026-10-18 | The exam. 1,049 questions graded every week in CI, so every claim about Nimble has a score behind it. The first tag was 9.1.0. |
 | 10 | 2026-10-20 | Premium. $0.99 on the App Store, the web stays free. 154 of 154 on the exam online, an offline pack that answers 73 with 3 wrong, and BC Pre-Calculus 12 at A+ with no network. |
 
-From here, ROADMAP.md plans a theme for every ten majors up to v100, and each X.0.0 is cut the day its exit test passes.
+Ten majors in three months was too many: 2 to 5 came out on one day. The number can't go back down, because the App Store only takes a version higher than the last one. So since 10.0.0 Nimble counts the ordinary way: a fix is a patch, a feature is a minor, and 11 waits for a change to how Nimble works. The steps up to v100 in roadmap.md are a to-do list, not version numbers.
