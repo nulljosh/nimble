@@ -35,7 +35,6 @@ private sealed class PackUi {
     data object Failed : PackUi()
 }
 
-/** Settings: Private mode and the offline answers section. Nothing downloads until the user taps Download. */
 @Composable
 /** Settings. [store] is null where there is no offline pack store yet (desktop), and the offline section is left out. */
 fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (NimbleTheme) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -98,7 +97,7 @@ fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (Nimbl
         if (store != null) {
         Text(tr("Offline answers"), color = theme.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text(
-            tr("The opening lines of the 9,000 most-read Wikipedia articles. Download once, on your tap. Answers work with no network."),
+            tr("The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time."),
             color = theme.muted,
             fontSize = 15.sp,
         )

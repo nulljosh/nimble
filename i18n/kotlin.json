@@ -373,22 +373,22 @@
     "tr": "Çevrimdışı yanıtlar",
     "pl": "Odpowiedzi offline"
   },
-  "The opening lines of the 9,000 most-read Wikipedia articles. Download once, on your tap. Answers work with no network.": {
-    "en": "The opening lines of the 9,000 most-read Wikipedia articles. Download once, on your tap. Answers work with no network.",
-    "fr": "Les premières lignes des 9 000 articles Wikipédia les plus lus. Téléchargez une fois, quand vous le décidez. Les réponses fonctionnent sans réseau.",
-    "es": "Las primeras líneas de los 9.000 artículos más leídos de Wikipedia. Se descarga una vez, cuando tú lo pidas. Las respuestas funcionan sin red.",
-    "zh": "维基百科阅读量最高的 9,000 篇文章的开头几行。点一下下载一次。无网络也能回答。",
-    "pa": "ਵਿਕੀਪੀਡੀਆ ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਪੜ੍ਹੇ ਗਏ 9,000 ਲੇਖਾਂ ਦੀਆਂ ਸ਼ੁਰੂਆਤੀ ਸਤਰਾਂ। ਤੁਹਾਡੇ ਟੈਪ ਕਰਨ ਤੇ ਇੱਕ ਵਾਰ ਡਾਊਨਲੋਡ ਕਰੋ। ਬਿਨਾਂ ਨੈੱਟਵਰਕ ਦੇ ਵੀ ਜਵਾਬ ਮਿਲਦੇ ਹਨ।",
-    "de": "Die ersten Zeilen der 9.000 meistgelesenen Wikipedia-Artikel. Einmal laden, wenn du tippst. Antworten funktionieren ohne Netz.",
-    "pt": "As primeiras linhas dos 9.000 artigos mais lidos da Wikipedia. Baixe uma vez, quando você tocar. As respostas funcionam sem rede.",
-    "hi": "Wikipedia के सबसे ज़्यादा पढ़े गए 9,000 लेखों की शुरुआती पंक्तियाँ। आपके टैप करने पर एक बार डाउनलोड करें। बिना नेटवर्क के भी जवाब मिलते हैं।",
-    "ja": "最も読まれているWikipedia記事9,000件の冒頭部分。タップしたときに一度だけダウンロードします。ネットワークなしでも回答できます。",
-    "it": "Le prime righe dei 9.000 articoli più letti di Wikipedia. Scarica una volta, con un tocco. Le risposte funzionano senza rete.",
-    "ko": "가장 많이 읽힌 Wikipedia 문서 9,000개의 첫 줄. 탭 한 번으로 한 번만 다운로드하세요. 네트워크 없이도 답합니다.",
-    "ru": "Первые строки 9 000 самых читаемых статей Wikipedia. Скачайте один раз, по нажатию. Ответы работают без сети.",
-    "nl": "De openingsregels van de 9.000 meest gelezen Wikipedia-artikelen. Eén keer downloaden, met een tik. Antwoorden werken zonder netwerk.",
-    "tr": "En çok okunan 9.000 Wikipedia makalesinin ilk satırları. Tek dokunuşla bir kez indir. Yanıtlar ağ olmadan çalışır.",
-    "pl": "Pierwsze zdania 9000 najczęściej czytanych artykułów Wikipedii. Pobierz raz, jednym stuknięciem. Odpowiedzi działają bez sieci."
+  "The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time.": {
+    "en": "The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time.",
+    "fr": "Les premières lignes de 14 000 articles Wikipédia, pour répondre sans réseau. Téléchargées une fois, en Wi-Fi. Supprimez-les quand vous voulez.",
+    "es": "Las primeras líneas de 14.000 artículos de Wikipedia, para responder sin red. Se descargan una vez, por Wi-Fi. Elimínalas cuando quieras.",
+    "zh": "14,000 篇维基百科文章的开头几行，无网络也能回答。仅在 Wi-Fi 下下载一次，可随时删除。",
+    "pa": "14,000 ਵਿਕੀਪੀਡੀਆ ਲੇਖਾਂ ਦੀਆਂ ਸ਼ੁਰੂਆਤੀ ਸਤਰਾਂ, ਤਾਂ ਜੋ ਬਿਨਾਂ ਨੈੱਟਵਰਕ ਦੇ ਵੀ ਜਵਾਬ ਮਿਲਣ। ਵਾਈ-ਫਾਈ ਤੇ ਇੱਕ ਵਾਰ ਡਾਊਨਲੋਡ ਹੁੰਦੀਆਂ ਹਨ। ਜਦੋਂ ਚਾਹੋ ਹਟਾਓ।",
+    "de": "Die ersten Zeilen von 14.000 Wikipedia-Artikeln, damit Antworten ohne Netz funktionieren. Einmal über WLAN geladen. Jederzeit entfernbar.",
+    "pt": "As primeiras linhas de 14.000 artigos da Wikipedia, para responder sem rede. Baixadas uma vez, no Wi-Fi. Remova quando quiser.",
+    "hi": "14,000 Wikipedia लेखों की शुरुआती पंक्तियाँ, ताकि बिना नेटवर्क के भी जवाब मिलें। वाई-फ़ाई पर एक बार डाउनलोड होती हैं। जब चाहें हटाएँ।",
+    "ja": "Wikipedia記事14,000件の冒頭部分。ネットワークなしでも回答できます。Wi-Fiで一度だけダウンロードし、いつでも削除できます。",
+    "it": "Le prime righe di 14.000 articoli di Wikipedia, per rispondere senza rete. Scaricate una volta, in Wi-Fi. Rimuovile quando vuoi.",
+    "ko": "Wikipedia 문서 14,000개의 첫 줄로 네트워크 없이도 답합니다. Wi-Fi에서 한 번만 다운로드하며 언제든지 삭제할 수 있습니다.",
+    "ru": "Первые строки 14 000 статей Wikipedia, чтобы ответы работали без сети. Загружаются один раз, по Wi-Fi. Удалить можно в любой момент.",
+    "nl": "De openingsregels van 14.000 Wikipedia-artikelen, zodat antwoorden zonder netwerk werken. Eén keer gedownload, via wifi. Verwijder ze wanneer je wilt.",
+    "tr": "14.000 Wikipedia makalesinin ilk satırları, böylece yanıtlar ağ olmadan çalışır. Wi-Fi üzerinden bir kez indirilir. İstediğin zaman kaldır.",
+    "pl": "Pierwsze zdania 14 000 artykułów Wikipedii, aby odpowiedzi działały bez sieci. Pobierane raz, przez Wi-Fi. Usuń je, kiedy chcesz."
   },
   "Download ({s})": {
     "en": "Download ({s})",

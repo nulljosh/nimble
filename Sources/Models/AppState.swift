@@ -112,7 +112,7 @@ final class AppState {
     private let queryEngine = QueryEngine()
     private let prefs = Preferences()
     let history = SearchHistory()
-    /// The offline Wikipedia pack. Downloaded only on a tap in Settings; answers offline when it is there.
+    /// The offline Wikipedia pack. Downloaded once by default, removable in Settings; answers offline when it is there.
     let offlinePack = OfflinePackStore()
     /// Last three AI exchanges for follow-ups. Memory only, never saved.
     private(set) var turns = TurnBuffer()
@@ -132,6 +132,7 @@ final class AppState {
         rotatePlaceholder()
         startPlaceholderTimer()
         offlinePack.load()
+        if !QASandbox.launch { fetchOfflinePackByDefault() }
         #if DEBUG
         // QA only: `-shotOfflinePack <path to the .gz>` installs a pack into the sandbox, so the offline shots can run.
         if QASandbox.launch, let path = UserDefaults.standard.string(forKey: "shotOfflinePack"),
@@ -139,6 +140,17 @@ final class AppState {
             offlinePack.installForQA(gz: gz)
         }
         #endif
+    }
+
+    /// Gets the offline pack without a tap, on Wi-Fi or Ethernet only: never cellular, a hotspot or Low Data Mode, and
+    /// never in Private mode, where nothing leaves the device. Any of those waits for a later launch.
+    private func fetchOfflinePackByDefault() {
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5)) // the first seconds belong to the first question
+            let path = pathMonitor.currentPath
+            guard let self, !self.privateMode, path.status == .satisfied, !path.isExpensive, !path.isConstrained else { return }
+            await self.offlinePack.downloadByDefault()
+        }
     }
 
     func loadPreferences() {

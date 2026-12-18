@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * The offline Wikipedia pack: the opening sentences of the 9,000 most-viewed English articles.
+ * The offline Wikipedia pack: the opening sentences of 14,000 English articles.
  * A port of the pack lookup in docs/engine.js (packTokens, packHits, packText, packAnswer) and of
  * Sources/Models/OfflinePack.swift. Same scores, thresholds and sentence breaks, so every platform
  * gives the same answer from the same pack. Format and license: docs/pack/README.md.

@@ -478,7 +478,7 @@ var T=I18N.t;
     last=null; q.value=''; r.innerHTML=''; r.hidden=true; newBtn.hidden=true; paintFlit();
     history.replaceState(null,'',location.pathname); q.focus();
   });
-  // Offline pack: an explicit download, kept in IndexedDB (never localStorage). Nothing fetches it on its own.
+  // Offline pack, kept in IndexedDB (never localStorage). A tap fetches it; the installed app also fetches it once itself.
   // Every step is wrapped: if storage or the download fails, the page simply answers as it did before.
   var PACK_URL='pack/wikipedia-top-v1.json.gz', PACK_INDEX='pack/index.json', PACK_KEY='wikipedia-top-v1';
   var OFFLINE_PACK=null, packGetBtn=document.getElementById('pack-get'), packDropBtn=document.getElementById('pack-drop'), packBytes=0, packBusy=false;
@@ -502,7 +502,7 @@ var T=I18N.t;
     packGetBtn.textContent=packBytes ? T('Download offline answers (about {n} MB)',{n:(packBytes/1048576).toFixed(1)}) : T('Download offline answers');
   }
   async function packSizeLabel(){ try{ var r=await fetch(PACK_INDEX); if(r.ok){ var j=await r.json(); packBytes=j.bytes||0; } }catch(err){} packPaint(); }
-  async function packDownload(){
+  async function packDownload(quiet){
     if(packBusy) return;
     packBusy=true; packPaint();
     try{
@@ -510,17 +510,31 @@ var T=I18N.t;
       var text=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
       var obj=JSON.parse(text); if(!obj||!Array.isArray(obj.entries)) throw new Error('bad pack');
       await packIO('readwrite',function(st){ return st.put(obj,PACK_KEY); });
-      OFFLINE_PACK=obj;
-    }catch(err){ alert(T('Could not download the offline pack. Try again on a connection.')); }
+      OFFLINE_PACK=obj; packRemoved(false);
+    }catch(err){ if(!quiet) alert(T('Could not download the offline pack. Try again on a connection.')); }
     packBusy=false; packPaint();
   }
-  packGetBtn.addEventListener('click',packDownload);
+  // Set by Remove, cleared by a download: a pack the user removed never comes back on its own.
+  function packRemoved(v){
+    try{
+      if(v===undefined) return localStorage.getItem('nimble.packRemoved')==='1';
+      if(v) localStorage.setItem('nimble.packRemoved','1'); else localStorage.removeItem('nimble.packRemoved');
+    }catch(err){ return true; }
+  }
+  // Installed app only, never a browser tab. Not in Private mode, on cellular or with data saver on.
+  function packByDefault(){
+    var net=navigator.connection||{};
+    if(OFFLINE_PACK||packRemoved()||privateOn()||net.saveData||net.type==='cellular'||!navigator.onLine) return;
+    if(!matchMedia('(display-mode: standalone)').matches) return;
+    setTimeout(function(){ if(!OFFLINE_PACK&&!packRemoved()&&!privateOn()) packDownload(true); },5000);
+  }
+  packGetBtn.addEventListener('click',function(){ packDownload(); });
   packDropBtn.addEventListener('click',async function(){
     try{ await packIO('readwrite',function(st){ return st.delete(PACK_KEY); }); }catch(err){}
-    OFFLINE_PACK=null; packPaint();
+    OFFLINE_PACK=null; packRemoved(true); packPaint();
   });
   // Size label: a small index file, read when the menu is painted (explicit page open, never a download).
-  packReady.then(function(){ packPaint(); if(!OFFLINE_PACK) packSizeLabel(); });
+  packReady.then(function(){ packPaint(); if(!OFFLINE_PACK) packSizeLabel(); packByDefault(); });
   // Phone menu: the links sit in a sheet behind one 44px button. Esc or a tap outside closes it and returns focus to the button.
   var top=document.getElementById('top'), menuBtn=document.getElementById('menu-btn');
   function setMenu(on){ top.classList.toggle('open',on); menuBtn.setAttribute('aria-expanded',on?'true':'false'); }
