@@ -1,7 +1,7 @@
 package com.nulljosh.nimble
 
 /**
- * The downloaded pack on this device. Nothing is fetched until the user taps Download in Settings.
+ * The downloaded pack on this device. The app fetches it once by default; Settings removes it or fetches it again.
  * Null from [platformOfflinePackStore] on platforms without offline answers yet (the section is then hidden).
  */
 interface OfflinePackStore {
@@ -17,7 +17,13 @@ interface OfflinePackStore {
      */
     suspend fun download(onProgress: (Long, Long) -> Unit): OfflinePack
 
-    /** Deletes the stored pack. */
+    /**
+     * The download nobody tapped for: once, on an unmetered network, not in Private mode, and never after [remove].
+     * Quiet when it fails; the next launch tries again.
+     */
+    suspend fun downloadByDefault()
+
+    /** Deletes the stored pack, and keeps [downloadByDefault] from bringing it back. */
     suspend fun remove()
 }
 

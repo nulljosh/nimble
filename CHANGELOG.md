@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - feat: one mascot, the lightbulb. The Bulb/Fen picker is gone on web, iPhone and Mac
+- feat: offline answers download by default on Wi-Fi in the installed apps (14,000 articles, about 3 MB); remove them in Settings and they stay removed
 - feat(macos): the accent picker sits at the bottom of Settings, like iPhone
 - ci: the Swift tests run on every change to the Apple apps, and a run GitHub never gave a Mac to is retried
 

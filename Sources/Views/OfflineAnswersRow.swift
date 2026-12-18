@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The "Offline answers" controls in Settings: download once on a tap, progress while it runs, remove when it is there.
+/// The "Offline answers" controls in Settings: progress while the pack downloads, remove when it is there, and a button to
+/// get it back.
 /// Shared by the iPhone Settings list and the Mac Settings panel.
 struct OfflineAnswersRow: View {
     let store: OfflinePackStore
@@ -9,7 +10,7 @@ struct OfflineAnswersRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("The opening lines of the 9,000 most-read Wikipedia articles. Download once, on your tap. Answers work with no network.")
+            Text("The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time.")
                 .font(compact ? .nimbleSmall : .nimbleSubhead)
                 .foregroundStyle(Color.soft)
                 .fixedSize(horizontal: false, vertical: true)
@@ -64,7 +65,7 @@ struct OfflineAnswersRow: View {
         return "Download offline answers (\(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)))"
     }
 
-    /// "Ready. 9,000 articles, as of Oct 12." The date is the pack's build date.
+    /// "Ready. 14,000 articles, as of Dec 4." The date is the pack's build date.
     private var readyLabel: String {
         let count = store.pack?.entries.count ?? 0
         let articles = "Ready. \(count.formatted()) articles"

@@ -68,6 +68,7 @@ import kotlin.time.Clock
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
@@ -86,6 +87,10 @@ fun SearchScreen(
     resumed: Int = 0,
 ) {
     val client = remember { AnswerClient(offlinePack = { packStore?.load() }) }
+    LaunchedEffect(packStore) {
+        delay(5_000)  // the first seconds belong to the first question
+        packStore?.downloadByDefault()
+    }
     val scope = rememberCoroutineScope()
 
     val systemDark = isSystemInDarkTheme()

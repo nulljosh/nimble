@@ -95,6 +95,35 @@ final class OfflinePackTests: XCTestCase {
         XCTAssertNil(store.answer("capital of france"))
     }
 
+    /// The default download runs once. It leaves a removed pack alone, and a failure is quiet so the next launch can retry.
+    @MainActor
+    func testDefaultDownload() async throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "wikipedia-top-v1.json", withExtension: "gz"))
+        PackServer.body = try Data(contentsOf: url)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [PackServer.self]
+        let session = URLSession(configuration: config)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("offline-pack-default-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = OfflinePackStore(directory: dir, session: session)
+
+        PackServer.status = 503
+        await store.downloadByDefault()
+        XCTAssertEqual(store.phase, .absent, "no error on screen for a download nobody asked for")
+
+        PackServer.status = 200
+        await store.downloadByDefault()
+        XCTAssertEqual(store.phase, .ready)
+
+        store.remove()
+        PackServer.requests = 0
+        await OfflinePackStore(directory: dir, session: session).downloadByDefault()
+        XCTAssertEqual(PackServer.requests, 0, "a pack the user removed stays removed on the next launch")
+
+        await store.download()
+        XCTAssertEqual(store.phase, .ready, "the button still works after a remove")
+    }
+
     /// Same title rule as docs/engine.js packHits, on four entries.
     func testStrayTitleWordIsNotTheAnswer() throws {
         let json = #"{"builtAt": "2026-10-19", "entries": [{"t": "Alexander the Great", "d": "King of Macedon", "e": "Alexander III of Macedon, most commonly known as Alexander the Great, was a king of ancient Macedon. He was a great general.", "u": "https://en.wikipedia.org/wiki/Alexander_the_Great", "a": []}, {"t": "Pacific Ocean", "d": "Largest ocean", "e": "The Pacific Ocean is the largest and deepest of Earth's five oceanic divisions.", "u": "https://en.wikipedia.org/wiki/Pacific_Ocean", "a": []}, {"t": "Don (river)", "d": "River in Russia", "e": "The Don is the fifth-longest river in Europe. It flows into the Sea of Azov.", "u": "https://en.wikipedia.org/wiki/Don_(river)", "a": []}, {"t": "Jaws (film)", "d": "1975 film", "e": "Jaws is a 1975 American thriller film directed by Steven Spielberg.", "u": "https://en.wikipedia.org/wiki/Jaws_(film)", "a": []}]}"#
@@ -104,4 +133,22 @@ final class OfflinePackTests: XCTestCase {
         XCTAssertEqual(pack.answer("largest ocean")?.title, "Pacific Ocean")
         XCTAssertEqual(pack.answer("who directed jaws")?.title, "Jaws (film)")
     }
+}
+
+/// Serves the pack to the store under test; no request reaches the network.
+private final class PackServer: URLProtocol {
+    nonisolated(unsafe) static var body = Data()
+    nonisolated(unsafe) static var status = 200
+    nonisolated(unsafe) static var requests = 0
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        Self.requests += 1
+        let response = HTTPURLResponse(url: request.url!, statusCode: Self.status, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Self.body)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }

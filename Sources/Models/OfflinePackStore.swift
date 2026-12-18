@@ -1,7 +1,8 @@
 import Foundation
 import Observation
 
-/// Keeps the offline pack on this device. Nothing here runs on its own: `download()` is called from a tap in Settings.
+/// Keeps the offline pack on this device. The app fetches it once on its own (`downloadByDefault()`), and Settings can
+/// remove it or fetch it again.
 /// The file lives in Application Support/Nimble (the QA root in a QA launch), decompressed, so it loads without gunzip.
 @MainActor
 @Observable
@@ -31,6 +32,8 @@ final class OfflinePackStore {
     }
 
     var fileURL: URL { directory.appendingPathComponent(Self.fileName) }
+    /// Left behind by `remove()`, so a pack the user deleted never comes back on its own.
+    private var removedMarker: URL { directory.appendingPathComponent("offline-pack-removed") }
 
     /// Reads a pack already on disk. The decode runs off the main thread.
     func load() {
@@ -56,13 +59,26 @@ final class OfflinePackStore {
         }
     }
 
+    /// The download nobody tapped for: only with no pack on disk and none removed before. A failure stays quiet, and the
+    /// next launch tries again. The caller checks the network and Private mode.
+    func downloadByDefault() async {
+        let files = FileManager.default
+        guard phase == .absent, !files.fileExists(atPath: fileURL.path), !files.fileExists(atPath: removedMarker.path) else { return }
+        await download()
+        if phase == .failed { phase = .absent }
+    }
+
     /// Downloads, gunzips, checks and keeps the pack. A failure leaves any earlier state alone and shows .failed.
     func download() async {
         if case .downloading = phase { return }
         phase = .downloading(0)
         do {
             let gz = try await fetch(Self.packURL) { [weak self] fraction in
-                Task { @MainActor in self?.phase = .downloading(fraction) }
+                // A late progress tick must not put a finished or failed download back to downloading.
+                Task { @MainActor in
+                    guard let self, case .downloading = self.phase else { return }
+                    self.phase = .downloading(fraction)
+                }
             }
             try await install(gz: gz)
         } catch {
@@ -82,6 +98,7 @@ final class OfflinePackStore {
         }.value
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         try built.0.write(to: file, options: .atomic)
+        try? FileManager.default.removeItem(at: removedMarker)
         pack = built.1
         phase = .ready
     }
@@ -99,6 +116,7 @@ final class OfflinePackStore {
     /// Removes the pack from this device. The next answer offline says it is not in the pack.
     func remove() {
         try? FileManager.default.removeItem(at: fileURL)
+        try? Data().write(to: removedMarker)
         pack = nil
         phase = .absent
     }
