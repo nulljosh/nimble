@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+- ci: the Swift tests run on every change to the Apple apps, and a run GitHub never gave a Mac to is retried
+
+## [10.2.1] - 2026-11-14
+
+- feat(ios): version row in Settings
+
+## [10.2.0] - 2026-11-07
+
+- feat(ios): Apple's accessibility audit finds zero issues, at the default text size and the largest
+- feat: math shows its steps for equations and derivatives, offline
+- feat: widgets get an Ask box and a Question of the day
+- feat(linux): an .rpm and a Flatpak beside the .deb
+
+## [10.1.0] - 2026-11-01
+
+- feat: graphs pan, zoom and trace on every surface
+
+## [10.0.0] - 2026-10-20
+
+- feat: $0.99 on the App Store, the web stays free
+- feat: a 14,000-article offline pack, rebuilt monthly
+- feat: BC Pre-Calculus 12 at A+ offline
+
+5.5 to 9.10 are in the [GitHub releases](https://github.com/nulljosh/nimble/releases) and docs/VERSIONS.md.
+
 ## [5.4.0] - 2026-10-11
 
 - feat: mascot picker in Settings, Flit the hummingbird or Fen the fennec, on web, iPhone and Mac

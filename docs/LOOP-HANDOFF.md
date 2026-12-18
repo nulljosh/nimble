@@ -2,9 +2,9 @@
 
 ## What the loop is
 
-Nimble ships one small slice per tick, from v10 up the roadmap to v100. Each slice is built on the web first, then Swift (iPhone and Mac), then Kotlin (Android and desktop). A slice ends the same way every time: tests green, push, CI green, tag, release, Homebrew tap bumped, docs and screenshots checked by eye. The bar is A+ on every surface and a free AI that lasts the whole day.
+Nimble ships one small slice per tick, up the roadmap to v100. Each slice is built on the web first, then Swift (iPhone and Mac), then Kotlin (Android and desktop). A slice ends the same way every time: tests green, push, CI green, tag, release, Homebrew tap bumped, docs and screenshots checked by eye. The bar is A+ on every surface and a free AI that lasts the whole day.
 
-10.0.0 closed v10. Joshua called it on 2026-10-20 without waiting for Mac 9.4.3 to clear review. After that, ROADMAP.md runs v11 (native type) to v100 (the answer bar of a computer), one major at a time. Each major has an exit test, and its X.0.0 tag is cut the day that test passes.
+The list is `roadmap.md`: its Now section first, then the steps from v11 to v100. Steps are not versions. A closed step ships as a patch or a minor; a major is Joshua's call.
 
 Each tick, in order: `asc versions list --app 6807858746` (a rejection jumps the queue), `gh run list --limit 3` (a red run on main jumps the queue), read `/stats` on the Worker, `df -h /System/Volumes/Data` (under 10 GB free means clean up before any build), then the next item below.
 

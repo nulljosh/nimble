@@ -1,95 +1,83 @@
 # Nimble roadmap
 
-> Priority tier 2 (2026-10-17): ship push, this week. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
+Refreshed 2026-12-18. The app is at 10.2.1, live on iPhone; the Mac is live at 10.2.0.
 
-## Loop to v10 (from 5.1.0, 2026-10-11, one subagent at a time)
+**Steps are not versions.** v11 to v100 below are steps on this list. The app's own number follows semver: a fix is a
+patch, a feature is a minor, and a major is Joshua's call when the app works in a new way. Closing a step never bumps a
+major. The number can't go back down either, since Apple only accepts one higher than the last it approved.
 
-Each line is one shippable slice: tests green, push, minor or patch bump (SemVer: fixes
-are patches, features are minors, a major closes a theme). A major closes when every slice
-under it is checked: tag, GitHub release (notarized Mac zip, msi, apk), landing + README +
-whitepaper + screenshots synced, What's New, ASC submit if a session is live. The loop's
-yardstick is the question exam (scratchpad qa.js, moved into the repo at 5.2): every round
-must hold 100% on the free engine before a slice counts as shipped. Model tags route the
-subagent: [Haiku] mechanical or UI, [Sonnet] engine work, [Opus] design calls.
+One slice per tick: web first, then Swift, then Kotlin. Tests green, push, CI green, tick the row here. The weekly exam
+holds 99%. Free or $1 only. No em dashes, no emojis, no purple or teal.
 
-Rules: usage line at or above 88% on any window means /checkpoint and stop. One subagent at a
-time, 10 minute cap. Mac zip is re-notarized only at majors. `native-v*` tags are Joshua's to
-force-push. Free or $1 only, no new paid tiers. No em dashes, no emojis, no purple/teal.
+## Now: what people asked for (before any step below)
 
-### v8 Private and on-device
+- [x] Liam Blaine's feedback (mail 2026-10-12): the accent colour saves, a used-up free AI says so, and a background article is labelled as background. Fixed in 5.18.1, live on iPhone since 9.4.4. #98
+- [ ] Remove the mascot picker (Bulb/Fen). One mascot, no choice. #96
+- [ ] Simplify Settings, fewer questions for the user. The accent picker moved to the bottom on iPhone 2026-11-29; the Mac is still to do. #94 #101
+- [ ] Download offline answers by default; people can delete them in Settings. #97
+- [ ] The exam has missed "who is the premier of british columbia" four weeks running (2026-11-22 to 2026-12-14). Fix the answer or the expected answer, whichever is wrong.
+- [ ] Thorough QA of the Mac and iOS apps. #99
+- [ ] Home screen: what can be improved? notes/attachments/2026-12-07/23786-1.png #105
+- [ ] Splash screen, 3 s animation. #104
+- [ ] Landing page blends better, with Keyrate and Plank as inspiration. #100
+- [ ] New App Store screenshots without the primitive.dev example. #90 #93
+- [ ] GitHub calls the repo Kotlin. It is a Mac and iPhone app first: fix it in .gitattributes. #91
+- [ ] Tidy the GitHub repo. #92
 
-- [ ] [Opus] Pick the on-device model (Apple Foundation Models where available, otherwise a small MLX/GGUF), grade it on the exam, and ship it only if it clears 90%. 2026-10-18: Apple Foundation Models scored 87% alone (113 of 130, stale office holders and shy UNKNOWNs; BENCHMARK.md). It stays the offline fallback. A raw Wikipedia reference made it worse (75%), so it stays bare.
-- [ ] [Sonnet] Samantha promoted: if the 9B or a distilled model clears 95% on the exam standalone, she ships as the Mac default without needing oMLX running.
-
-### v9 Everywhere
-
-- [ ] [Sonnet] Windows, Android and Linux reach exam parity with iOS and Mac (same 95 questions, same pass bar).
-- [ ] [Haiku] Languages: answers and UI in the five shipped languages, then ten more, checked against the exam translated. 2026-10-18: UI now in 15 (added Italian, Korean, Russian, Dutch, Turkish, Polish on web, Apple and Kotlin); the translated exam is still to do.
-
-### v10 A+
-
-Joshua's v10 direction (2026-10-11): the whole app goes premium. Decide between a paid app on the
-App Store ($1, the house rule) or a $1 one-time unlock, with offline mode as the headline premium
-feature and a real domain (getnimbleapp.com or nimbleapp.com; buy via /buy-domain when the name is
-settled). Web stays free with the $1 unlock through Stripe. Decide pricing shape at v8 (private
-mode is the premium feature), buy the domain at v9, flip the switch at v10.
-
-- [ ] [Opus] 10.0 launch: Product Hunt, HN (when the account allows), release notes, and the What's New that explains what a decade of versions bought you in one screen.
-
-## Loop to v100 (from 9.10, 2026-10-18)
-
-Same rules as the loop to v10: one slice per tick, tests green, exam at 100% on the free engine before a
-slice counts, minors for features, patches for fixes, a major closes a band. Free or $1 only. Each band
-has a theme; its last slice is the major's release (tag, notes, landing, README, What's New).
+## The road to v100
 
 ### v11-v20 Trust: every answer shows why
 
-- [ ] [Sonnet] The exam grows to 1,000 questions (the 1,000-question bank in BENCHMARK.md) and holds 99% on the free engine.
+- [x] The exam grows to 1,000 questions and holds 99% on the free engine. 1,007 or 1,008 of 1,010 every week from 2026-11-08 to 2026-12-14. #55
 
 ### v21-v30 Live: the numbers people check every day
 
+Closed.
 
 ### v31-v40 Offline: most questions need no network
 
-- [ ] [Sonnet] The offline pack grows from 9,000 to 50,000 articles under 15 MB, delta updates monthly. 2026-10-19: 14,000 (3.2 MB), the 10,000 vital articles first, rebuilt monthly in CI. More needs a longer or split build (one run fits about 14,000 in its two hours).
-- [ ] [Opus] The on-device model (v8) answers from the pack with no network and clears 90% of the exam offline.
-- [ ] [Sonnet] Offline exam: a second score in BENCHMARK.md, airplane mode, every platform. Web 2026-10-19: 72 of 154 offline on the 14,000-article pack (49 on the old 9,000) with 3 wrong, every platform on the same title rule; earlier the pack's wrong answers cut from 49 to 12 (BENCHMARK.md). Kotlin 2026-10-19: 72 of 154, the same as the web (OfflineExamJvmTest). The Apple run is still to do.
-- [ ] [Haiku] Packs by topic (science, history, geography) so a phone can carry what it needs.
+- [ ] The offline pack grows from 14,000 to 50,000 articles under 15 MB. One CI run fits about 14,000 in its two hours, so this needs a split build. #57
+- [ ] An on-device model clears 90% of the exam, then answers from the pack with no network. Apple's scored 87% alone on 2026-10-18 and 75% with a raw Wikipedia reference, so it stays the offline fallback. #26 #58
+- [ ] Offline exam on every platform. 72 of 154 with 3 wrong on web, Kotlin and Apple (2026-10-20). Left: raise the score. #59
+- [ ] Packs by topic (science, history, geography), so a phone carries what it needs. #60
 
 ### v41-v50 Follow-ups: a short conversation, kept on the device
 
+Closed.
 
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
-- [ ] [Sonnet] Apple Watch answers by voice with the same exam score as the phone.
+- [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. #30
+- [ ] Apple Watch answers by voice with the same exam score as the phone. #66
 
 ### v61-v70 Voice: ask and hear it, hands free
 
-- [ ] [Sonnet] Spoken answers in the device's voice on every surface, one tap to listen (web done).
-- [ ] [Sonnet] Hands-free mode on Mac and iPhone: hold a key or the Action button, ask, hear the answer.
-- [ ] [Opus] Samantha's own voice as an option on the Mac, local, no network.
+- [ ] Spoken answers in the device's voice on every surface, one tap to listen (web done). #69
+- [ ] Hands-free on Mac and iPhone: hold a key or the Action button, ask, hear the answer. #70
+- [ ] Samantha's own voice as an option on the Mac, local, no network. #71
+- [ ] Samantha answers first on the Mac without oMLX running, if the 9B or a distilled model clears 95% of the exam alone. #29
 
 ### v71-v80 Developers: the engine as a service
 
-- [ ] [Sonnet] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page.
-- [ ] [Sonnet] MCP server listed in the public registries with the four tools.
+- [ ] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page. #72
+- [ ] MCP server listed in the public registries with the four tools. #73
 
 ### v81-v90 Every language, every person
 
-- [ ] [Sonnet] The exam translated into all 15 UI languages, each at 95%.
-- [ ] [Sonnet] Right-to-left: Arabic and Hebrew UI, then answers.
-- [ ] [Haiku] 30 UI languages.
-- [ ] [Haiku] Accessibility at WCAG AAA on web; VoiceOver and TalkBack walkthroughs recorded each release.
+- [ ] The exam translated into all 15 UI languages, each at 95%. #34 #74
+- [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
+- [ ] 30 UI languages. #76
+- [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77
 
 ### v91-v99 Craft: fast, small, never crashes
 
-- [ ] [Sonnet] p95 under 1 s on the free engine, cache hit rate above 50%. 2026-10-19: a cached answer went from 0.18 s to 0.10 s median (the counts and cache writes now finish after the response, the cache read runs beside the counts load); the photo search starts with the AI call on every platform (up to 0.7 s off); the cache key folds "what's" and a trailing "?". Live Groq p95 1.5 s; not there yet.
-- [ ] [Sonnet] Zero crashes over 30 days on every store build.
-- [ ] [Opus] Design pass on every screen against the web, the newest surface.
+- [ ] p95 under 1 s on the free engine, cache hit rate above 50%. Live Groq p95 was 1.5 s on 2026-10-19; a cached answer takes 0.10 s. #78
+- [ ] Zero crashes over 30 days on every store build. #79
+- [ ] Design pass on every screen against the web, the newest surface. #80
 
 ### v100 The century
 
-- [ ] [Opus] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen.
+- [ ] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen. #81
 
 ## Open for contribution
 
@@ -102,6 +90,11 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 - **Platform:** Electron version, would just wrap `web/`, which already installs as a PWA. Only real gain is a global hotkey on Linux/Windows.
 
 ## Blocked on Joshua
+
+- **Rename?** The 2026-12-14 note says Nimble needs a new name; the decision below says it keeps it. Pick one. #106
+- **User accounts?** Login and register, plus a privacy policy change. Nimble has no accounts today, so this needs a yes first. #95
+- **Launch posts.** Product Hunt and Hacker News, from launch/. #39
+- **The bare name.** "Nimble" was still held by another account on 2026-11-14. The store title stays "Nimble Answers" unless Apple grants a name claim.
 
 - **Apple Private Cloud Compute.** Apple's bigger cloud model is free for Small Business Program apps (iOS/macOS 27, `PrivateCloudComputeLanguageModel`). It needs the managed entitlement `com.apple.developer.private-cloud-compute`: request it at https://developer.apple.com/contact/request/private-cloud-compute/. Once granted: grade it on the exam, and if it clears 95% it becomes an answer tier on Apple builds (never in Private mode, since it leaves the device).
 
@@ -211,54 +204,3 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
   doesn't need SwiftUI. Static render, not a REPL. First app in the fleet-wide
   TUI rollout; the extraction pattern should port cleanly to other Swift apps
   with a headless model layer.
-
-## Ingested 2026-10-16
-
-## Ingested 2026-10-21
-
-## Ingested 2026-10-30
-
-## Ingested 2026-11-07
-  Done 2026-11-07: the curly-apostrophe fix (4c605bf, 2026-10-19) first shipped in 10.x; iPhone was live on 9.4.4 until 10.2.0 was approved 2026-11-07 7:19 PM. testWhatsNinePlusTenStaysLocal now covers the app path. Recheck on 10.2.0.
-
-## Ingested 2026-11-08
-
-## Ingested 2026-11-14
-- [ ] (Note "Nimble") Bare "Nimble" is held by another account (rechecked 2026-11-14). Variants rejected by Joshua (Nimblest). Store title stays "Nimble Answers" unless Apple grants a name claim.
-
-## Ingested 2026-11-16
-- [ ] (Note "Nimble") App Store screenshots are stale; stop using Primitive as the example.
-- [ ] (Nimble) Why does GitHub say it is Kotlin? It is a macOS and iOS app first. Fix the language stats (linguist-vendored/gitattributes).
-- [ ] (Nimble) GitHub repo is a mess. Tidy it.
-
-## Ingested 2026-11-18
-- [ ] Refresh App Store screenshots; remove the primitive.dev example (notes/attachments/2026-11-18/22334-1.png).
-- [ ] Simplify settings (notes/attachments/2026-11-18/22334-2.png).
-- [ ] Add user accounts: login, register, and a privacy policy too?
-- [ ] Remove the stale mascot picker (Bulb/Fen). Only one mascot, no choice.
-- [ ] Download offline answers by default; users can delete them manually in Settings.
-- [ ] User feedback (Liam Blaine, mail 2026-10-12): accent colour isn't saved after force-close and relaunch. With AI Answers on, he only gets Wikipedia answers. Some answers are off-topic ("What was the first color photograph of a rainbow?" returned what a rainbow is). Wants a Home / New Question button to start fresh after an answer, and a History section (hamburger menu) for past questions and answers.
-
-## Ingested 2026-11-23
-
-- [ ] **Nimble**: Thorough QA Mac and iOS app
-  - What’s next steps?
-  - V10 is pretty good
-  - It uses llm and doesn’t have a lot of apparent bugs
-  - What’re next steps?
-  - Can we squish the version to lower?
-- [ ] **Nimble**: Landing page needs better blending
-  - Use Keyrate and plank as inspiration
-
-## Ingested 2026-11-29
-- [ ] Move accents in Settings to the bottom; simplify Settings, fewer questions for the user
-
-## Ingested 2026-12-07
-- [ ] Add a splash screen (3s animation).
-- [ ] Analyze the main / Home Screen UI. What can be improved? notes/attachments/2026-12-07/23786-1.png
-
-## Ingested 2026-12-14
-- [ ] (Note "Neglected") Nimble needs rename
-
-## Ingested 2026-12-17
-- [ ] (Note "Nimble") GitHub tests failing. Next steps?

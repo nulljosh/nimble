@@ -24,7 +24,7 @@ Instant-answer search: macOS HUD + menu bar app, iOS app, and a web app. Query c
 
 ## The loop
 
-See `docs/LOOP-HANDOFF.md`. v10 is closed (10.0.0 tagged 2026-10-20). iPhone 9.4.4 is live, Mac 9.4.3 is WAITING_FOR_REVIEW. Next: v11 on ROADMAP.md, and Joshua posts the launch drafts. Joshua owns the store submissions, the real-device walk and the native-speaker check.
+See `docs/LOOP-HANDOFF.md`. iPhone 10.2.1 and Mac 10.2.0 are live. Next: the top open row in `roadmap.md`, and Joshua posts the launch drafts. Joshua owns the store submissions, the real-device walk and the native-speaker check.
 
 ## QA
 QA hooks always sandbox storage: any `-shot*` or `-qaSandbox` launch arg moves history, prefs, the shared answer suite and iCloud sync to a fresh temp root (`Sources/Models/QASandbox.swift`). Never launch the real app bundle for QA against real data.
@@ -36,6 +36,6 @@ scripts/release-macos.sh   # signed + notarized Mac release zip
 ```
 
 ## Versioning
-Honest semver from here. 2.0 to 5.0 all shipped on 2026-10-02 and 8.0 to 10.0 in two days; that was inflation. The number cannot go down: the App Store is live at 9.4.4 (iPhone) and 9.4.3 (Mac), and GitHub, Homebrew and the Mac updater are at 10.0.0. So a feature is a minor (10.1.0), a fix is a patch (10.0.1), and a major only on Joshua's call for a change to how the app works. Never a major per roadmap row, never a loop target number.
+A fix is a patch, a feature is a minor, and a major only on Joshua's call for a change to how the app works. Roadmap steps (v11 to v100) are not versions: closing one never bumps a major. 2.0 to 10.0 were inflated (docs/VERSIONS.md), and the number cannot go back down because Apple only takes one higher than the last it approved (iPhone 10.2.1, Mac 10.2.0).
 
 App Store build numbers: the Mac record already has timestamp builds (202610181545), so archive the Mac with `CURRENT_PROJECT_VERSION=$(date +%Y%m%d%H%M)` or the upload is refused. iPhone took 113 on 10.2.0.
