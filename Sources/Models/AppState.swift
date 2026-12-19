@@ -208,6 +208,15 @@ final class AppState {
         #endif
     }
 
+    #if canImport(Speech)
+    /// Hands-free: hush any answer being read, empty the field and open the mic. The answer is spoken back.
+    func listen(held: Bool = false) {
+        Speaker.shared.stop()
+        queryText = ""
+        voice.start(held: held)
+    }
+    #endif
+
     /// Starts over: the field empties, the answer goes, the field takes focus. Follow-up context is
     /// dropped too, so the next question is not read as a follow-up to the last one.
     func newQuestion() {

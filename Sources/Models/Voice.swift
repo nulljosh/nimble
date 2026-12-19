@@ -26,9 +26,13 @@ final class Voice {
     @ObservationIgnored private var request: SFSpeechAudioBufferRecognitionRequest?
     @ObservationIgnored private var task: SFSpeechRecognitionTask?
     @ObservationIgnored private var timer: Task<Void, Never>?
+    /// The hold-to-talk key is down: quiet does not end the question, letting go does.
+    @ObservationIgnored private var held = false
 
     static let silence: Double = 1.5
     static let noSpeech: Double = 8
+    /// After the key is let go, the wait for the last words to arrive.
+    static let tail: Double = 0.5
 
     init(permission provider: @escaping () -> Permission = Voice.systemPermission) {
         self.provider = provider
@@ -57,7 +61,9 @@ final class Voice {
 
     func toggle() { listening ? stop() : start() }
 
-    func start() {
+    func start(held: Bool = false) {
+        self.held = held
+        if held { timer?.cancel() }
         guard !listening else { return }
         permission = provider()
         switch permission {
@@ -80,6 +86,13 @@ final class Voice {
         let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         teardown()
         if !text.isEmpty { onFinish(text) }
+    }
+
+    /// The held key came up. If the mic is still waiting on a permission prompt, it then ends on quiet as usual.
+    func release() {
+        guard held else { return }
+        held = false
+        if listening { arm(after: Voice.tail) }
     }
 
     /// Stop without asking anything.
@@ -133,6 +146,7 @@ final class Voice {
 
     private func arm(after seconds: Double) {
         timer?.cancel()
+        guard !held else { return }
         timer = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
@@ -156,6 +170,8 @@ final class Voice {
             listening = false
             #if os(iOS)
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            // The record category plays nothing, so the spoken answer needs a playback one.
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
             #endif
         }
     }
