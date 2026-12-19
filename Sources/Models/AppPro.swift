@@ -51,6 +51,9 @@ final class ProStore: ObservableObject {
         self.plan = plan
         guard Self.canSell else { isPro = true; UserDefaults.standard.set(true, forKey: Self.lastKey); return }
         isPro = isEarly || UserDefaults.standard.bool(forKey: Self.lastKey) // the last answer, until the App Store's is in
+        // Store pictures (`-shot`, scripts/store-shots.sh) are taken with no Apple account on the simulator, and asking the
+        // store there puts a "Sign in to Apple Account" box over every one of them.
+        guard UserDefaults.standard.string(forKey: "shot") == nil else { return }
         updates = Task { [weak self] in
             await self?.refresh()
             for await update in StoreKit.Transaction.updates {
