@@ -35,9 +35,9 @@ node --test 'test/*.test.*js'               # web engine
 cd worker && npx wrangler deploy             # answer proxy
 ```
 
-<img src="architecture.svg" width="600">
+<img src="docs/architecture.svg" width="600">
 
-[Roadmap](roadmap.md) · [Whitepaper](WHITEPAPER.md)
+[Roadmap](roadmap.md) · [Whitepaper](docs/WHITEPAPER.md)
 
 ## License
 

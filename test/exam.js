@@ -16,7 +16,7 @@ const Q=[
  // history
  ["when did world war 2 end",/1945/],["who was the first president of the united states",/Washington/],["when was the declaration of independence signed",/1776/],["who built the pyramids",/Egypt/i],["when did the berlin wall fall",/1989/],["who discovered penicillin",/Fleming/],["when did canada become a country",/1867/],
  // politics / current (2026)
- ["who is the president of the united states",/Trump/],["who is the prime minister of canada",/Carney/],["who is the prime minister of the uk",/Burnham|Starmer/],["capital of australia",/Canberra/],["how many senators are in the us senate",/100/],["who is the premier of british columbia",/Eby/],
+ ["who is the president of the united states",/Trump/],["who is the prime minister of canada",/Carney/],["who is the prime minister of the uk",/Burnham|Starmer/],["capital of australia",/Canberra/],["how many senators are in the us senate",/100/],["who is the premier of british columbia",/Doerkson/],
  // definitions / etymology
  ["define serendipity",/chance|luck|accident|fortunate|unplanned/i],["define nimble",/quick|agile|light|adept|grasp/i],["etymology of salary",/salt|sal|salar/i],["what does ubiquitous mean",/everywhere|present/i],
  // sites
