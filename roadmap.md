@@ -15,13 +15,9 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [x] Remove the mascot picker (Bulb/Fen). One mascot, no choice. 2026-12-18, web live, in the next store build. #96
 - [ ] Simplify Settings, fewer questions for the user. The accent picker is at the bottom on iPhone and Mac, and the mascot picker is gone (2026-12-18). #94
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
-- [ ] The exam has missed "who is the premier of british columbia" four weeks running (2026-11-22 to 2026-12-14). Fix the answer or the expected answer, whichever is wrong.
 - [ ] Thorough QA of the Mac and iOS apps. #99
 - [ ] Home screen: what can be improved? notes/attachments/2026-12-07/23786-1.png #105
-- [ ] Landing page blends better, with Keyrate and Plank as inspiration. #100
 - [ ] New App Store screenshots without the primitive.dev example. #90 #93
-- [ ] GitHub calls the repo Kotlin. It is a Mac and iPhone app first: fix it in .gitattributes. #91
-- [ ] Tidy the GitHub repo. #92
 
 ## The road to v100
 
@@ -163,7 +159,7 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
   Signing needed manual profiles via `asc signing fetch --create-missing`
   (automatic signing can't mint them headlessly); macOS was rejected once for
   missing `com.apple.security.app-sandbox`, fixed via
-  `Nimble-macOS.entitlements`. iPad screenshot required because
+  `Config/Nimble-macOS.entitlements`. iPad screenshot required because
   `TARGETED_DEVICE_FAMILY` is 1,2. Primary language en-CA.
 - **macOS 1.0.0 rejection fix (2026-09-02):** rejected for 2.4.5(vii); updater
   removed, rebuilt, reuploaded.
