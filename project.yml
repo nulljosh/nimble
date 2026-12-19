@@ -176,6 +176,7 @@ targets:
       - path: Sources/Models/QueryEngine+Sports.swift
       - path: Sources/Models/QueryResult.swift
       - path: Sources/Models/SearchHistory.swift
+      - path: Sources/Models/Speaker.swift
       - path: Sources/Models/Turns.swift
       - path: Resources/Localizable.xcstrings
         buildPhase: resources

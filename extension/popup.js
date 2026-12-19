@@ -7,14 +7,32 @@ async function ask(q) {
   if (!q) return;
   $("a").textContent = "…";
   $("s").textContent = "";
+  $("l").hidden = true;
+  hush();
   try {
     const r = await (await fetch(API + encodeURIComponent(q))).json();
-    $("a").textContent = shareText(r) || "No answer for that one.";
+    const text = shareText(r);
+    $("a").textContent = text || "No answer for that one.";
+    $("l").hidden = !text;
     $("s").textContent = (r.sources && r.sources[0] && r.sources[0].name) || r.src || "";
   } catch {
     $("a").textContent = "Offline. Try again when you're connected.";
   }
 }
+
+// Listen: the browser's own voice reads the answer; a second tap stops it.
+function hush() {
+  speechSynthesis.cancel();
+  $("l").textContent = "Listen";
+}
+$("l").addEventListener("click", () => {
+  if (speechSynthesis.speaking) return hush();
+  const u = new SpeechSynthesisUtterance($("a").textContent);
+  u.onend = u.onerror = () => { $("l").textContent = "Listen"; };
+  $("l").textContent = "Stop";
+  speechSynthesis.speak(u);
+});
+addEventListener("pagehide", () => speechSynthesis.cancel());
 
 async function selection() {
   try {

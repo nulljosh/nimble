@@ -47,7 +47,7 @@ Closed.
 
 ### v61-v70 Voice: ask and hear it, hands free
 
-- [ ] Spoken answers in the device's voice on every surface, one tap to listen (web done). #69
+- [x] Spoken answers in the device's voice on every surface, one tap to listen. #69
 - [ ] Hands-free on Mac and iPhone: hold a key or the Action button, ask, hear the answer. #70
 - [ ] Samantha's own voice as an option on the Mac, local, no network. #71
 - [ ] Samantha answers first on the Mac without oMLX running, if the 9B or a distilled model clears 95% of the exam alone. #29
