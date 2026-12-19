@@ -19,7 +19,6 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [ ] Thorough QA of the Mac and iOS apps. #99
 - [ ] Home screen: what can be improved? notes/attachments/2026-12-07/23786-1.png #105
 - [ ] Splash screen, 3 s animation. #104
-- [ ] Landing page blends better, with Keyrate and Plank as inspiration. #100
 - [ ] New App Store screenshots without the primitive.dev example. #90 #93
 - [ ] GitHub calls the repo Kotlin. It is a Mac and iPhone app first: fix it in .gitattributes. #91
 - [ ] Tidy the GitHub repo. #92

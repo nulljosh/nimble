@@ -72,8 +72,10 @@ a:hover { text-decoration: underline; }
   mix-blend-mode: multiply; opacity: .75;
   -webkit-mask-image: linear-gradient(transparent 4%, #000 30%, #000 72%, transparent 97%); mask-image: linear-gradient(transparent 4%, #000 30%, #000 72%, transparent 97%);
   transform: translate3d(0, var(--py, 0), 0); will-change: transform; }
-/* The product melts into the yellow before the hero ends, wherever the parallax has carried it. */
-.hero::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(transparent, var(--yellow) 85%); pointer-events: none; }
+/* The product melts into the yellow before the hero ends, wherever the parallax has carried it, and the yellow then
+   melts into the page, so there is no hard line between the two. The copy always ends above the fade. */
+.hero { --fade: clamp(96px, 18vh, 180px); padding-bottom: calc(var(--fade) + var(--space-4)); }
+.hero::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: calc(var(--fade) * 2); background: linear-gradient(transparent, var(--yellow) 45%, color-mix(in oklab, var(--yellow) 55%, var(--bg)) 75%, var(--bg)); pointer-events: none; }
 .hero-bg { align-items: stretch; padding: 88px var(--gutter) 0; }
 /* Keynote stage: ONE Nimble search surface, full bleed. The bar types a real question; the answer lands
    behind the headline at keynote scale, ghosted, so the copy stays black on yellow. Offline engine only. */
@@ -390,7 +392,7 @@ main > section:not(.hero) h2 {
   text-align: center;
   margin-bottom: var(--space-7);
 }
-@media (max-width: 600px) { main > section:not(.hero) { padding: var(--s5) 0; } .hero-copy { padding-top: var(--s5); } .hero { padding-bottom: var(--s4); } }
+@media (max-width: 600px) { main > section:not(.hero) { padding: var(--s5) 0; } .hero-copy { padding-top: var(--s5); } }
 
 .features .container { max-width: var(--max-wide); }
 .features-grid {
@@ -482,14 +484,16 @@ footer {
   @media (max-width: 420px) { .foot-dir { gap: var(--space-2) var(--space-2); } }
   @media (min-width: 700px) { .foot-dir { gap: var(--space-5) var(--space-5); padding-bottom: var(--space-4); } }
 
-/* Keynote pass: yellow stat numbers, one flat yellow band, sections build in as they scroll up. */
+/* Keynote pass: yellow stat numbers, one yellow band, sections build in as they scroll up. */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); max-width: var(--max-wide); margin: 0 auto var(--space-7); }
 .stat b { display: block; font-size: clamp(56px, 7vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: var(--yellow); font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: var(--space-2); font-size: var(--fs-15); color: var(--mid); }
 @media (max-width: 600px) { .stats { grid-template-columns: 1fr; gap: var(--space-6); } }
 /* Light mode: the bulb yellow on white is too faint for a number, so the stats take ink. */
 @media (prefers-color-scheme: light) { .stat b { color: var(--text); } }
-.band { background: var(--yellow); color: var(--black); --dark: var(--black); --mid: var(--on-yellow-mid); }
+/* It fades in from the page and back out again, like the hero, with the text on the solid part. */
+main > section.band { --fade: clamp(72px, 12vh, 120px); padding: calc(var(--fade) + var(--space-6)) 0; }
+.band { background: linear-gradient(var(--bg), color-mix(in oklab, var(--yellow) 55%, var(--bg)) calc(var(--fade) / 2), var(--yellow) var(--fade), var(--yellow) calc(100% - var(--fade)), color-mix(in oklab, var(--yellow) 55%, var(--bg)) calc(100% - var(--fade) / 2), var(--bg)); color: var(--black); --dark: var(--black); --mid: var(--on-yellow-mid); }
 .band p a { color: var(--black); }
 .band .btn-dark { background: var(--black); color: var(--yellow); }
 .price { font-size: clamp(88px, 16vw, 200px) !important; line-height: 1; font-weight: 800; letter-spacing: -0.06em; color: var(--black) !important; margin: 0 auto var(--space-4) !important; max-width: none !important; }
