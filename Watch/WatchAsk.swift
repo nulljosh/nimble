@@ -29,6 +29,10 @@ struct WatchAsk: View {
                             .font(.body)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityLabel("Answer: \(answer)")
+                        // Listen: the watch's own voice reads the answer; a second tap stops it.
+                        let listening = Speaker.shared.speaking == answer
+                        Button(listening ? String(localized: "Stop") : String(localized: "Listen")) { Speaker.shared.toggle(answer) }
+                            .accessibilityLabel(listening ? "Stop reading" : "Read the answer aloud")
                     }
                 }
             }
@@ -59,6 +63,7 @@ struct WatchAsk: View {
     private func ask(_ raw: String) {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        Speaker.shared.stop()  // a new question stops the last answer's reading
         answer = nil
         // Same order as AppState.performQuery on iPhone and Mac: units, then math, both offline and instant.
         if let converted = engine.convert(text) {

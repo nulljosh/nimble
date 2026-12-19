@@ -12,10 +12,12 @@
   #a { margin: var(--s2) var(--s1) 0; font-weight: 600; min-height: 24px; }
   #s { margin: var(--s1) var(--s1) 0; font-size: 13px; line-height: 18px; color: var(--text2); }
   #s:empty { display: none; }
+  #l { margin: var(--s1) var(--s1) 0; padding: 0; border: 0; background: none; color: var(--text2); font-family: inherit; font-size: 13px; line-height: 24px; text-decoration: underline; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { input { transition: none; } }
 </style>
 <input id="q" placeholder="Ask anything" aria-label="Question" autofocus>
 <p id="a" role="status"></p>
 <p id="s"></p>
+<button id="l" type="button" hidden>Listen</button>
 <script src="engine.js"></script>
 <script src="popup.js"></script>
