@@ -23,7 +23,10 @@ struct NimbleApp: App {
                         NSApp.appearance = NSAppearance(named: mode == "light" ? .aqua : .darkAqua)
                     }
                     configureWindow()
-                    GlobalHotkey.register { GlobalHotkey.toggleNimble { showMain() } }
+                    // Tap ⌥Space to summon or dismiss; hold it to ask out loud and hear the answer.
+                    GlobalHotkey.register(tap: { GlobalHotkey.toggleNimble { showMain() } },
+                                          hold: { showMain(); appState.listen(held: true) },
+                                          release: { appState.voice.release() })
                     // ponytail: registered when the HUD first appears, which is at launch; move to an app delegate if that changes.
                     AskService.shared.hook { ask($0) }
                     NSApp.servicesProvider = AskService.shared
