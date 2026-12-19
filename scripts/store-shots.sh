@@ -2,18 +2,19 @@
 # App Store screenshots from the simulator, framed by nothing: Apple wants raw device pixels.
 # Usage: scripts/store-shots.sh            -> .asc/shots/ios/en-CA/01..04.png (iPhone 18 Pro Max)
 #        scripts/store-shots.sh ipad       -> .asc/shots/ipad/en-CA/01..04.png (iPad Pro 13-inch)
+# SHOT_DEVICE picks another simulator of the same screen size. No Mac to hand: run "Store screenshots" under Actions.
 # Needs a simulator build at /private/tmp/nimble-ios-dd (made here if missing).
 set -e
 cd "$(dirname "$0")/.."
 kind="${1:-ios}"
 case "$kind" in
-  ios)  dev="iPhone 18 Pro Max"; out=.asc/shots/ios/en-CA ;;
-  ipad) dev="iPad Pro 13-inch (M5)"; out=.asc/shots/ipad/en-CA ;;
+  ios)  dev="${SHOT_DEVICE:-iPhone 18 Pro Max}"; out=.asc/shots/ios/en-CA ;;
+  ipad) dev="${SHOT_DEVICE:-iPad Pro 13-inch (M5)}"; out=.asc/shots/ipad/en-CA ;;
 esac
 id=$(xcrun simctl list devices available | grep -F "$dev (" | head -1 | grep -oE "[0-9A-F-]{36}")
 [ -n "$id" ] || { echo "no simulator named $dev"; exit 1; }
 app=/private/tmp/nimble-ios-dd/Build/Products/Debug-iphonesimulator/Nimble-iOS.app
-[ -d "$app" ] || xcodebuild build -project Nimble.xcodeproj -scheme Nimble-iOS -destination "platform=iOS Simulator,name=$dev" CODE_SIGNING_ALLOWED=NO -derivedDataPath /private/tmp/nimble-ios-dd -quiet
+[ -d "$app" ] || xcodebuild build -project Nimble.xcodeproj -scheme Nimble-iOS -destination "platform=iOS Simulator,id=$id" CODE_SIGNING_ALLOWED=NO -derivedDataPath /private/tmp/nimble-ios-dd -quiet
 bundle=$(defaults read "$app/Info" CFBundleIdentifier)
 ver=$(defaults read "$app/Info" CFBundleShortVersionString)
 xcrun simctl boot "$id" 2>/dev/null || true
@@ -33,4 +34,4 @@ for q in "what's wikipedia.org?" "180 C to F" "plot sin(x)" "weather in vancouve
 done
 xcrun simctl status_bar "$id" clear
 xcrun simctl shutdown "$id"
-for f in "$out"/0*.png; do magick identify "$f" | awk '{print $1, $3}'; done
+sips -g pixelWidth -g pixelHeight "$out"/0*.png

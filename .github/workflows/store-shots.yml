@@ -1,0 +1,33 @@
+name: Store screenshots
+# App Store pictures of the real app, taken on GitHub's Mac. Run by hand: Actions > Store screenshots > Run workflow,
+# then download "store-shots" and look at every picture before uploading any to App Store Connect. It uploads nothing
+# to Apple itself. It also runs when the script changes, so a broken script shows up in its own pull request.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/store-shots.sh', '.github/workflows/store-shots.yml']
+permissions: {contents: read}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v xcodegen || brew install xcodegen
+      - run: xcodegen generate -q
+      # iPhone 17 Pro Max has the 6.9 inch screen Apple asks for: 1320 x 2868.
+      - name: iPhone
+        run: SHOT_DEVICE="iPhone 17 Pro Max" scripts/store-shots.sh ios
+      - name: iPad
+        run: scripts/store-shots.sh ipad
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-shots
+          path: .asc/shots
+          include-hidden-files: true
+          if-no-files-found: error
