@@ -51,7 +51,7 @@ xcodebuild archive \
 echo "==> Exporting with Developer ID"
 xcodebuild -exportArchive \
   -archivePath "$ARCHIVE" \
-  -exportOptionsPlist ExportOptions-macOS.plist \
+  -exportOptionsPlist Config/ExportOptions-macOS.plist \
   -exportPath "$EXPORT_DIR" \
   -allowProvisioningUpdates
 
