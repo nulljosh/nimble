@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it
+
 ## [10.3.0] - 2026-12-18
 
 - feat(ios, macos): Nimble Pro, $1.99 a month or $14.99 a year after 3 free days: AI answers with no daily limit. Free is 20 AI answers a day; everything else stays free

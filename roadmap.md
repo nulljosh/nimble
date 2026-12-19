@@ -17,7 +17,6 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
 - [ ] Thorough QA of the Mac and iOS apps. #99
 - [ ] Home screen: what can be improved? notes/attachments/2026-12-07/23786-1.png #105
-- [ ] Splash screen, 3 s animation. #104
 - [ ] New App Store screenshots without the primitive.dev example. #90 #93
 
 ## The road to v100

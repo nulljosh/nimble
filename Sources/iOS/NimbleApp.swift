@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct NimbleApp: App {
     @State private var appState = AppState()
+    @State private var showsSplash = Splash.showsOnThisLaunch
 
     init() {
         #if DEBUG
@@ -14,8 +15,16 @@ struct NimbleApp: App {
     var body: some Scene {
         WindowGroup {
             RootTabView()
+                .environment(\.splashIsShowing, $showsSplash)
                 .environment(appState)
-                .overlay { WhatsNewSheet() }
+                // The What's New sheet would slide up over the splash, so it waits its turn.
+                .overlay { if !showsSplash { WhatsNewSheet() } }
+                .overlay {
+                    if showsSplash {
+                        SplashView { withAnimation(.easeOut(duration: 0.35)) { showsSplash = false } }
+                            .transition(.opacity)
+                    }
+                }
         }
     }
 }

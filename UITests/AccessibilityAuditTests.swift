@@ -6,7 +6,7 @@ final class AccessibilityAuditTests: XCTestCase {
     func testEveryTabPassesTheAudit() throws {
         for size in ["UICTContentSizeCategoryL", "UICTContentSizeCategoryAccessibilityXXXL"] {
             let app = XCUIApplication()
-            app.launchArguments += ["-UIPreferredContentSizeCategoryName", size]
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", size, "UITEST_AUDIT"] // UITEST_ skips the splash
             app.launch()
             let tabs = app.tabBars.buttons
             for i in 0..<max(tabs.count, 1) {
