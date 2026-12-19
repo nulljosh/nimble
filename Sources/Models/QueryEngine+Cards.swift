@@ -1,7 +1,10 @@
+import CoreLocation
 import Foundation
 
 // Weather, currency and local time as cards: one big number, a small label, one quiet line.
-// Same free sources as the web engine (Open-Meteo, Frankfurter), no key, no AI. A nil result
+// Free sources, no key, no AI. Weather is MET Norway and places are Apple Maps here, not the web engine's
+// Open-Meteo: its free service does not allow apps with subscriptions, and this one has Nimble Pro.
+// A nil result
 // means "not this kind of question" or the lookup failed, so the answer engine takes over.
 extension QueryEngine {
 
@@ -79,10 +82,10 @@ extension QueryEngine {
         let sky = [0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "fog",
                    51: "drizzle", 53: "drizzle", 55: "drizzle", 61: "rain", 63: "rain", 65: "heavy rain",
                    71: "snow", 73: "snow", 75: "heavy snow", 80: "showers", 81: "showers", 82: "heavy showers",
-                   95: "thunderstorm"][code]
+                   68: "light sleet", 69: "sleet", 95: "thunderstorm"][code]
         let parts = [place, country, sky, "wind \(Int(wind.rounded())) km/h", next12(next)].compactMap { $0 }.filter { !$0.isEmpty }
         return .card(big: String(Int(temp.rounded())), unit: "°C", sub: parts.joined(separator: ", "),
-                     source: "Open-Meteo", url: "https://open-meteo.com", asOf: asOf)
+                     source: "MET Norway", url: "https://api.met.no", asOf: asOf)
     }
 
     static func currencyCard(amount: Double, from: String, to: String, rate: Double, source: String, url: String, asOf: Freshness? = nil, saved: Bool = false) -> QueryResult {
@@ -106,7 +109,7 @@ extension QueryEngine {
         return timeCard(place: name, zone: zone, now: now, source: "IANA time zones", url: "https://www.iana.org/time-zones")
     }
 
-    static func timeCard(place: String, zone: TimeZone, now: Date, source: String = "Open-Meteo", url: String = "https://open-meteo.com") -> QueryResult {
+    static func timeCard(place: String, zone: TimeZone, now: Date, source: String = "Apple Maps", url: String = "https://maps.apple.com") -> QueryResult {
         func fmt(_ pattern: String) -> String {
             let f = DateFormatter()
             f.locale = Locale(identifier: "en_US_POSIX")
@@ -126,21 +129,27 @@ extension QueryEngine {
         }
         let word: String, language: String, etymology: [Ancestor]
     }
-    private struct Geo: Decodable {
-        struct Place: Decodable { let name: String; let country: String?; let latitude: Double; let longitude: Double; let timezone: String? }
-        let results: [Place]?
-    }
-    private struct Forecast: Decodable {
-        struct Now: Decodable {
-            let temperature2m: Double, weatherCode: Int, windSpeed10m: Double
-            enum CodingKeys: String, CodingKey { case temperature2m = "temperature_2m", weatherCode = "weather_code", windSpeed10m = "wind_speed_10m" }
+    /// MET Norway's forecast: one entry an hour, the first one is now.
+    struct MetNorway: Decodable {
+        struct Properties: Decodable { let timeseries: [Entry] }
+        struct Entry: Decodable { let data: Parts }
+        struct Parts: Decodable { let instant: Instant; let next_1_hours: Next?, next_6_hours: Next? }
+        struct Instant: Decodable { let details: Details }
+        struct Details: Decodable { let air_temperature: Double?, wind_speed: Double? }
+        struct Next: Decodable { struct Summary: Decodable { let symbol_code: String? }; let summary: Summary? }
+        let properties: Properties
+
+        /// Their picture names ("lightrainshowers_day") as WMO numbers.
+        static func code(_ symbol: String?) -> Int {
+            let name = String((symbol ?? "").prefix { $0 != "_" })
+            let heavy = name.hasPrefix("heavy"), light = name.hasPrefix("light")
+            if name.contains("thunder") { return 95 }
+            if name.contains("sleet") { return light ? 68 : 69 }
+            if name.contains("snow") { return light ? 71 : heavy ? 75 : 73 }
+            if name.contains("rainshowers") { return light ? 80 : heavy ? 82 : 81 }
+            if name.contains("rain") { return light ? 61 : heavy ? 65 : 63 }
+            return ["clearsky": 0, "fair": 1, "partlycloudy": 2, "cloudy": 3, "fog": 45][name] ?? -1
         }
-        struct Hours: Decodable {
-            let temperature2m: [Double]
-            enum CodingKeys: String, CodingKey { case temperature2m = "temperature_2m" }
-        }
-        let current: Now
-        let hourly: Hours?
     }
     private struct Rates: Decodable { let base: String?; let date: String?; let rates: [String: Double]? }
 
@@ -150,22 +159,29 @@ extension QueryEngine {
         return try? JSONDecoder().decode(T.self, from: data)
     }
 
-    private func geocode(_ place: String, _ session: URLSession) async -> Geo.Place? {
-        let name = place.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? place
-        return await fetch(Geo.self, "https://geocoding-api.open-meteo.com/v1/search?name=\(name)&count=1&language=en", session)?.results?.first
+    private func geocode(_ place: String) async -> CLPlacemark? {
+        try? await CLGeocoder().geocodeAddressString(place).first
     }
 
     private func weatherCard(_ place: String, _ session: URLSession) async -> QueryResult? {
-        guard let loc = await geocode(place, session),
-              let w = await fetch(Forecast.self, "https://api.open-meteo.com/v1/forecast?latitude=\(loc.latitude)&longitude=\(loc.longitude)&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m&forecast_hours=12", session)
-        else { return nil }
-        return Self.weatherCard(place: loc.name, country: loc.country, temp: w.current.temperature2m,
-                                code: w.current.weatherCode, wind: w.current.windSpeed10m, next: w.hourly?.temperature2m ?? [], asOf: Freshness(date: Date(), isDay: false))
+        guard let loc = await geocode(place), let at = loc.location?.coordinate,
+              let url = URL(string: String(format: "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=%.2f&lon=%.2f", at.latitude, at.longitude)) else { return nil }
+        var request = URLRequest(url: url)
+        request.setValue("Nimble nimble.jaybulb.com", forHTTPHeaderField: "User-Agent")   // they ask every app to say its name
+        guard let (data, response) = try? await session.data(for: request), (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return Self.weatherCard(json: data, place: loc.locality ?? loc.name ?? place, country: loc.country, asOf: Freshness(date: Date(), isDay: false))
+    }
+
+    static func weatherCard(json: Data, place: String, country: String?, asOf: Freshness? = nil) -> QueryResult? {
+        guard let hours = try? JSONDecoder().decode(MetNorway.self, from: json).properties.timeseries, let now = hours.first?.data,
+              let temp = now.instant.details.air_temperature else { return nil }
+        return weatherCard(place: place, country: country, temp: temp, code: MetNorway.code((now.next_1_hours ?? now.next_6_hours)?.summary?.symbol_code),
+                           wind: (now.instant.details.wind_speed ?? 0) * 3.6, next: hours.prefix(12).compactMap(\.data.instant.details.air_temperature), asOf: asOf)
     }
 
     private func timeCard(_ place: String, _ session: URLSession) async -> QueryResult? {
-        guard let loc = await geocode(place, session), let id = loc.timezone, let zone = TimeZone(identifier: id) else { return nil }
-        return Self.timeCard(place: loc.name, zone: zone, now: Date())
+        guard let loc = await geocode(place), let zone = loc.timeZone else { return nil }
+        return Self.timeCard(place: loc.locality ?? loc.country ?? place, zone: zone, now: Date())
     }
 
     private func currencyCard(_ amount: Double, _ from: String, _ to: String, _ session: URLSession) async -> QueryResult? {

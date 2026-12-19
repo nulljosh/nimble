@@ -10,14 +10,22 @@ final class CardTests: XCTestCase {
     func testWeatherCard() {
         let card = QueryEngine.weatherCard(place: "Vancouver", country: "Canada", temp: 11.6, code: 3, wind: 12.2)
         XCTAssertEqual(card, .card(big: "12", unit: "°C", sub: "Vancouver, Canada, overcast, wind 12 km/h",
-                                   source: "Open-Meteo", url: "https://open-meteo.com"))
+                                   source: "MET Norway", url: "https://api.met.no"))
     }
 
     func testWeatherCardNext12Hours() {
         let card = QueryEngine.weatherCard(place: "Vancouver", country: "Canada", temp: 11.6, code: 3, wind: 12.2, next: [11.6, 9.4, 8.2, 12.1])
         XCTAssertEqual(card, .card(big: "12", unit: "°C", sub: "Vancouver, Canada, overcast, wind 12 km/h, next 12 h 8 to 12°C",
-                                   source: "Open-Meteo", url: "https://open-meteo.com"))
+                                   source: "MET Norway", url: "https://api.met.no"))
         XCTAssertNil(QueryEngine.next12([]))
+    }
+
+    func testWeatherCardFromMetNorway() {
+        let hour = { (t: Double) in #"{"data":{"instant":{"details":{"air_temperature":\#(t),"wind_speed":3.4}},"next_1_hours":{"summary":{"symbol_code":"lightrainshowers_day"}}}}"# }
+        let json = Data(#"{"properties":{"timeseries":[\#(hour(11.6)),\#(hour(8.2))]}}"#.utf8)
+        XCTAssertEqual(QueryEngine.weatherCard(json: json, place: "Oslo", country: "Norway"),
+                       .card(big: "12", unit: "°C", sub: "Oslo, Norway, showers, wind 12 km/h, next 12 h 8 to 12°C", source: "MET Norway", url: "https://api.met.no"))
+        XCTAssertNil(QueryEngine.weatherCard(json: Data("{}".utf8), place: "Oslo", country: nil))
     }
 
     func testCurrencyCard() {
@@ -38,7 +46,7 @@ final class CardTests: XCTestCase {
         let now = Date(timeIntervalSince1970: 1_790_917_500)
         let card = QueryEngine.timeCard(place: "Tokyo", zone: zone, now: now)
         XCTAssertEqual(card, .card(big: "14:05", unit: "Tokyo", sub: "Friday, October 2, Asia/Tokyo",
-                                   source: "Open-Meteo", url: "https://open-meteo.com"))
+                                   source: "Apple Maps", url: "https://maps.apple.com"))
     }
 
     func testDeviceTimeNeedsNoNetwork() throws {
