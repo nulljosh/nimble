@@ -193,3 +193,7 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
   doesn't need SwiftUI. Static render, not a REPL. First app in the fleet-wide
   TUI rollout; the extraction pattern should port cleanly to other Swift apps
   with a headless model layer.
+
+## Ingested 2026-12-19
+- [ ] (Note "Nimble") Simplify readme. Refresh screenshots.
+- [ ] (Note "Nimble") More tests, but simplify and slim them down. Break up god tests and files.
