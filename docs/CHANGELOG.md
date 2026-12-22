@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it
+- fix(ios): tapping a History row or a widget opens the Ask tab, where the answer is; deleting every row brings the tab bar back
+- fix(macos): the menu bar window asks about AI instead of doing nothing, and History makes way for a new question
+- fix(ios, macos): Tell me more no longer sticks on "Thinking…" after the question changes, and New question cancels the spoken answer
 
 ## [10.3.0] - 2026-12-18
 
