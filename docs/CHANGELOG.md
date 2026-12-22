@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it
+- fix(ios): Ask on an empty field asks the example question it shows, like the web app
 
 ## [10.3.0] - 2026-12-18
 

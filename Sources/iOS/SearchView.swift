@@ -105,6 +105,12 @@ struct SearchView: View {
         isInputFocused = true
     }
 
+    /// Like the web app: Ask on an empty field asks the example question it shows. Not while the mic is on, when it shows "Listening".
+    private func ask() {
+        if state.queryText.isEmpty, !state.voice.listening { state.queryText = state.currentPlaceholder }
+        state.performQuery()
+    }
+
     /// The web app's field: rounded, soft fill, hairline that turns into a yellow ring when focused, Ask at the end.
     private var searchField: some View {
         @Bindable var state = state
@@ -128,7 +134,7 @@ struct SearchView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .focused($isInputFocused)
-                    .onSubmit { state.performQuery() }
+                    .onSubmit { ask() }
                     .submitLabel(.search)
 
                 if !state.queryText.isEmpty {
@@ -146,7 +152,7 @@ struct SearchView: View {
             HStack(spacing: 10) {
                 MicButton().environment(state)
 
-                Button("Ask") { state.performQuery() }
+                Button("Ask") { ask() }
                     .font(.nimbleCalloutBold)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
