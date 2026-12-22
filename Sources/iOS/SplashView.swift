@@ -6,7 +6,7 @@ extension Splash {
         let stores = [NimbleStorage.defaults(), NimbleStorage.sharedDefaults()].compactMap { $0 }
         return shouldShow(isQA: QASandbox.launch, arguments: CommandLine.arguments,
                           reduceMotion: UIAccessibility.isReduceMotionEnabled,
-                          hasParkedQuestion: stores.contains { !($0.string(forKey: AskNimbleIntent.pendingKey) ?? "").isEmpty })
+                          hasParkedQuestion: stores.contains { !($0.string(forKey: AskNimbleIntent.pendingKey) ?? "").isEmpty || $0.bool(forKey: AskByVoiceIntent.pendingKey) })
     }
 }
 

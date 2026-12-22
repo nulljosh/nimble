@@ -48,11 +48,27 @@ struct RootTabView: View {
         .preferredColorScheme(state.theme.colorScheme)
         // A question parked by the "Ask Nimble" intent (Siri, Spotlight, Shortcuts, Action button) runs on the Ask tab.
         // Back in the app: a parked question runs, else a live answer older than ten minutes asks again.
-        .onChange(of: scenePhase) { _, phase in if phase == .active { runParkedQuestion(); state.refreshIfStale() } }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { runParkedQuestion(); runParkedVoice(); state.refreshIfStale() } }
+        .onReceive(NotificationCenter.default.publisher(for: AskByVoiceIntent.parked)) { _ in runParkedVoice() }
         .onAppear {
             runParkedQuestion()
+            runParkedVoice()
             guard QASandbox.launch, UserDefaults.standard.bool(forKey: "shotHistory") else { return }
             for stub in QASandbox.historyStubs.reversed() { state.history.add(stub.q, answer: stub.a) }
+        }
+    }
+
+    /// The "Ask Nimble by Voice" intent: the Ask tab, with the mic on.
+    private func runParkedVoice() {
+        let store = NimbleStorage.defaults()
+        guard store.bool(forKey: AskByVoiceIntent.pendingKey) else { return }
+        tab = 0
+        // The mic cannot start until the app is in front; the flag stays parked for the next .active.
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard UIApplication.shared.applicationState == .active, store.bool(forKey: AskByVoiceIntent.pendingKey) else { return }
+            store.removeObject(forKey: AskByVoiceIntent.pendingKey)
+            state.listen()
         }
     }
 
