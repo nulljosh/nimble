@@ -17,6 +17,27 @@ final class NewQuestionTests: XCTestCase {
         XCTAssertEqual(state.focusRequest, focus + 1)
     }
 
+    /// A Tell me more still loading when the question changes used to leave the button stuck on "Thinking…" for good.
+    func testANewQuestionDropsATellMoreOnItsWay() {
+        let state = AppState()
+        state.tellingMore = true
+        state.queryText = "2+2"
+        state.performQuery()
+        XCTAssertFalse(state.tellingMore)
+
+        state.tellingMore = true
+        state.newQuestion()
+        XCTAssertFalse(state.tellingMore)
+    }
+
+    /// Starting over on a spoken question must not read the next typed answer aloud.
+    func testNewQuestionForgetsToSpeak() {
+        let state = AppState()
+        state.speakNextAnswer = true
+        state.newQuestion()
+        XCTAssertFalse(state.speakNextAnswer)
+    }
+
     func testAnsweredQuestionIsSavedWithItsAnswer() {
         let state = AppState()
         state.queryText = "5 miles to km"

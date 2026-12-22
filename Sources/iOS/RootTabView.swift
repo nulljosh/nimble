@@ -26,12 +26,12 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            SearchView()
+            SearchView(onOpenLink: { tab = 0 })
                 .tabItem { Label("Ask", systemImage: "magnifyingglass") }
                 .tag(0)
 
             NavigationStack {
-                HistoryView()
+                HistoryView(onAsk: { tab = 0 })
             }
             .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
             .tag(1)

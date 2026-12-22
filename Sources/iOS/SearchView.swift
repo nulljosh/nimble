@@ -8,6 +8,8 @@ struct SearchView: View {
     @FocusState private var isInputFocused: Bool
     @AppStorage("whats_new_seen_version", store: NimbleStorage.defaults()) private var whatsNewSeenVersion = ""
     @State private var tries: [String] = []
+    /// A widget link can arrive with History or Settings in front; this brings the Ask tab back.
+    var onOpenLink: () -> Void = {}
 
     var body: some View {
         @Bindable var state = state
@@ -88,6 +90,7 @@ struct SearchView: View {
         .onOpenURL { url in
             guard url.scheme == "nimble" else { return }
             splashIsShowing.wrappedValue = false
+            onOpenLink()
             // nimble://ask?q= (question of the day) asks it straight away; a bare link focuses the field.
             if let q = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value, !q.isEmpty {
                 state.queryText = String(q.prefix(300))

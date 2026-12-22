@@ -102,11 +102,12 @@ final class AppState {
     /// Bumped by newQuestion(), so the field can take focus from SwiftUI (iOS and Mac).
     private(set) var focusRequest = 0
     /// Bumped by every query and by newQuestion(). A slow answer that arrives after either is dropped.
-    private var queryGeneration = 0
+    /// The Mac's History list watches it, to step aside for a question asked from outside the search field.
+    private(set) var queryGeneration = 0
     /// The question the shown answer belongs to. Tell me more asks it again for three sentences.
     private(set) var answeredQuery = ""
     /// Tell me more is on its way, or already used for this answer (it grows once).
-    private(set) var tellingMore = false
+    var tellingMore = false
     private(set) var toldMore = false
     /// "This is wrong" was sent for this answer.
     private(set) var reported = false
@@ -226,6 +227,8 @@ final class AppState {
         aiError = nil
         freeAISpent = false
         askingAIConsent = false
+        tellingMore = false
+        speakNextAnswer = false
         turns.clear()
         focusRequest += 1
     }
@@ -245,6 +248,7 @@ final class AppState {
         let generation = queryGeneration
         textAsOf = nil
         freeAISpent = false
+        tellingMore = false // a Tell me more still on its way is dropped with its answer
 
         let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
         searchURL = "https://duckduckgo.com/?q=\(encoded)"

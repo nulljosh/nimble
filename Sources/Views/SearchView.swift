@@ -119,6 +119,8 @@ struct SearchView: View {
         .gesture(WindowDrag())
         // Cmd-N (New Question) puts the caret back in the field.
         .onChange(of: state.focusRequest) { _, _ in isInputFocused = true }
+        // A question from the menu bar, a Service, a link or the mic: History makes way for its answer.
+        .onChange(of: state.queryGeneration) { _, _ in showingHistory = false }
     }
 
     /// The web app's field: rounded, soft fill, hairline that turns into a yellow ring when focused.
