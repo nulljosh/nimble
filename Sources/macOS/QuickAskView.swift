@@ -33,6 +33,14 @@ struct QuickAskView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 11)
 
+            // Without it, a question that needs a yes first looked like it did nothing.
+            if state.askingAIConsent {
+                Divider().opacity(0.4)
+                ConsentCard()
+                    .environment(state)
+                    .padding(14)
+            }
+
             if state.result != .none {
                 Divider().opacity(0.4)
                 ResultView()

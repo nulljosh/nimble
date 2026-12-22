@@ -4,7 +4,8 @@ import SwiftUI
 /// Tap a row to ask it again. Edit turns on multi-select: Delete and Share act on the selection.
 struct HistoryView: View {
     @Environment(AppState.self) private var state
-    @Environment(\.dismiss) private var dismiss
+    /// Over to the Ask tab, where the answer shows, after a row is asked again.
+    var onAsk: () -> Void = {}
     /// Edit mode is ours, not the List's: the List's own selection circles drew a half-finished tick in screenshots.
     @State private var editing = false
     @State private var selection = Set<String>()
@@ -125,12 +126,14 @@ struct HistoryView: View {
     private func ask(_ question: String) {
         state.queryText = question
         state.performQuery()
-        dismiss()
+        onAsk()
     }
 
     private func deleteSelected() {
         state.history.remove(selection)
         selection.removeAll()
+        // Done goes away with the last row, and the tab bar is hidden while editing.
+        if entries.isEmpty { editing = false }
     }
 
     private func toggleEditing() {

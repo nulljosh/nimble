@@ -8,6 +8,8 @@ struct SearchView: View {
     @FocusState private var isInputFocused: Bool
     @AppStorage("whats_new_seen_version", store: NimbleStorage.defaults()) private var whatsNewSeenVersion = ""
     @State private var tries: [String] = []
+    /// A widget link can arrive with History or Settings in front; this brings the Ask tab back.
+    var onOpenLink: () -> Void = {}
 
     var body: some View {
         @Bindable var state = state
@@ -88,6 +90,7 @@ struct SearchView: View {
         .onOpenURL { url in
             guard url.scheme == "nimble" else { return }
             splashIsShowing.wrappedValue = false
+            onOpenLink()
             // nimble://ask?q= (question of the day) asks it straight away; a bare link focuses the field.
             if let q = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value, !q.isEmpty {
                 state.queryText = String(q.prefix(300))
@@ -103,6 +106,12 @@ struct SearchView: View {
         // A first launch opens on the consent card; the keyboard would cover it and its buttons.
         guard !splashIsShowing.wrappedValue, whatsNewSeenVersion == whatsNewVersion, !state.askingAIConsent, state.result == .none else { return }
         isInputFocused = true
+    }
+
+    /// Like the web app: Ask on an empty field asks the example question it shows. Not while the mic is on, when it shows "Listening".
+    private func ask() {
+        if state.queryText.isEmpty, !state.voice.listening { state.queryText = state.currentPlaceholder }
+        state.performQuery()
     }
 
     /// The web app's field: rounded, soft fill, hairline that turns into a yellow ring when focused, Ask at the end.
@@ -128,7 +137,7 @@ struct SearchView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .focused($isInputFocused)
-                    .onSubmit { state.performQuery() }
+                    .onSubmit { ask() }
                     .submitLabel(.search)
 
                 if !state.queryText.isEmpty {
@@ -146,7 +155,7 @@ struct SearchView: View {
             HStack(spacing: 10) {
                 MicButton().environment(state)
 
-                Button("Ask") { state.performQuery() }
+                Button("Ask") { ask() }
                     .font(.nimbleCalloutBold)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
