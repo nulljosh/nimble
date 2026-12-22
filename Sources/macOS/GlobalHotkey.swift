@@ -40,7 +40,7 @@ enum GlobalHotkey {
             let down = GetEventKind(event) == UInt32(kEventHotKeyPressed)
             MainActor.assumeIsolated { down ? GlobalHotkey.pressed() : GlobalHotkey.released() }
             return noErr
-        }, ItemCount(specs.count), &specs, nil, nil)
+        }, .init(specs.count), &specs, nil, nil)
 
         let id = EventHotKeyID(signature: OSType(0x4E4D424C), id: 1) // 'NMBL'
         RegisterEventHotKey(UInt32(kVK_Space), UInt32(optionKey), id,
