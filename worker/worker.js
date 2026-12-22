@@ -39,10 +39,13 @@ export async function freshContext(q, attempt = 0) {
         encodeURIComponent(searchTerm(q)),
       { headers: { "user-agent": "NimbleAnswers/1.0 (https://nimble.jaybulb.com)" }, signal: AbortSignal.timeout(4000) },
     );
-    // A throttled or empty Wikipedia reply leaves the models on their stale memory ("Joe Biden"),
-    // so one retry after a beat is worth more than a fast wrong answer.
-    const pages = (r.ok && (await r.json())?.query?.pages) || [];
-    if (!pages.length && attempt === 0) { await new Promise((ok) => setTimeout(ok, 400)); return freshContext(q, 1); }
+    // A throttled or broken Wikipedia reply leaves the models on their stale memory ("Joe Biden"),
+    // so one retry after a beat is worth more than a fast wrong answer. A search that finished and matched nothing
+    // (a bare {"batchcomplete":true}) says the same thing twice, so it is not retried: 400 ms and a second search saved.
+    const d = r.ok ? await r.json() : null;
+    const pages = d?.query?.pages || [];
+    const noMatch = d?.batchcomplete === true && !d.error && !d.warnings;
+    if (!pages.length && !noMatch && attempt === 0) { await new Promise((ok) => setTimeout(ok, 400)); return freshContext(q, 1); }
     const sorted = [...pages].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
     // Officeholder intros bury "The current prime minister is X" ten sentences deep, so keep
     // the lead plus any sentence naming who holds something now.

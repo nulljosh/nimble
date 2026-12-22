@@ -477,6 +477,19 @@ test("a subject of a letter or two gets no Wikipedia reference (\"who created c\
   assert.equal(tinySubject("capital of france"), false);
 });
 
+test("wikipedia: a finished search with no match is asked once, a throttled one is retried", async () => {
+  const { freshContext } = await import("../worker/worker.js");
+  const searches = async (first) => {
+    let n = 0;
+    globalThis.fetch = async () => (n++ === 0 ? first : new Response(JSON.stringify({ batchcomplete: true, query: { pages: [{ index: 1, title: "France", extract: "France is a country." }] } }), { status: 200 }));
+    const { pages } = await freshContext("capital of france");
+    return [n, pages.length];
+  };
+  assert.deepEqual(await searches(new Response(JSON.stringify({ batchcomplete: true }), { status: 200 })), [1, 0]);
+  assert.deepEqual(await searches(new Response("{}", { status: 429 })), [2, 1]);
+  assert.deepEqual(await searches(new Response(JSON.stringify({ error: { code: "ratelimited" } }), { status: 200 })), [2, 1]);
+});
+
 test("groq: a slow first call gets a second copy past the hedge, and the first answer back wins", async () => {
   installCaches(fakeCaches());
   let n = 0;
