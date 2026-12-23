@@ -2,25 +2,25 @@
 // Offline Wikipedia pack builder: Wikipedia's vital articles, then the most viewed, as intros -> docs/pack/wikipedia-top-v1.json.gz
 // Usage: node scripts/build-offline-pack.mjs
 // Keyless: Wikimedia pageviews (top lists) + Wikipedia REST summaries. Node built-ins only.
-// Re-runs resume from PACK_CACHE (one JSON file per fetched summary, misses included), so a re-run is free.
-// Run it in batches: each run stops at the same point it would have, and the next run picks up from the cache.
+// Re-runs reuse PACK_CACHE (one JSON file per fetched summary), so a re-run is free.
+// Each run starts from the committed pack and fetches what it can in its time budget, so the pack grows over runs.
 import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, unlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = resolve(root, "docs/pack");
 const OUT = join(OUT_DIR, "wikipedia-top-v1.json.gz");
 const CACHE = process.env.PACK_CACHE || "/private/tmp/claude-501/-Users-joshua/ccd069ce-bc60-4205-be42-ac96d855a019/scratchpad/packcache";
 const UA = "NimbleOfflinePack/1.0 (https://nimble.jaybulb.com; info@jaybulb.com)";
-const CAP = 14000;           // entries in the pack: the vital articles first, then the most viewed (CI fetches ~3 a second)
+const CAP = 28000;           // most entries in the pack, vital articles first; about two CI runs' worth of fetching
 const DAYS = 120;            // daily top lists merged into the ranking
 const EXTRACT_MAX = 1000;    // characters of whole sentences kept per entry (France's intro puts "Paris" past 600)
 const CONCURRENCY = 3;
 const SPACING_MS = 150;
-const SIZE_BUDGET = 8 * 1024 * 1024;
+const SIZE_BUDGET = 15 * 1024 * 1024;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const hash = (s) => createHash("sha1").update(s).digest("hex");
@@ -191,41 +191,62 @@ function aliasesFor(title) {
 
 const summaryUrl = (title) => `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
+// The committed pack, by title. `f` is the day an entry was fetched; older packs have only their own build date.
+function previousEntries() {
+  if (!existsSync(OUT)) return new Map();
+  const old = JSON.parse(gunzipSync(readFileSync(OUT)).toString("utf8"));
+  return new Map(old.entries.map((e) => [e.t, { ...e, f: e.f || old.builtAt }]));
+}
+
+// The split build: one run cannot fetch every summary, so it takes new titles first, then the oldest entries, and
+// keeps the committed pack's entry for whatever it did not reach (or could not fetch).
 async function build() {
   const { ym, ranked } = await candidates();
   console.log(`candidates after article filter: ${ranked.length} (pageviews ${ym})`);
-  const entries = [];
-  const seen = new Set();
-  let misses = 0, disambig = 0, failed = 0, skipped = 0, processed = 0;
-  // A batch stops itself after PACK_BUDGET_MS (default 9 minutes) so a foreground run always returns; the cache keeps the progress.
+  const previous = previousEntries();
+  const oldFor = (title) => previous.get(title.replace(/_/g, " "));
+  const pool = ranked.filter((t) => !isSkippedTitle(t)).slice(0, CAP);
+  const age = (title) => oldFor(title)?.f || ""; // "" (not in the pack yet) sorts first
+  const queue = [...pool].sort((a, b) => age(a).localeCompare(age(b)));
+  const fresh = new Map(); // title -> entry, or null when the article should leave the pack
+  const today = new Date().toISOString().slice(0, 10);
+  let misses = 0, disambig = 0, failed = 0, processed = 0;
+  // A batch stops itself after PACK_BUDGET_MS (default 9 minutes) so a foreground run always returns.
   const deadline = Date.now() + Number(process.env.PACK_BUDGET_MS || 9 * 60 * 1000);
-  for (const title of ranked) {
-    if (entries.length >= CAP) break;
+  for (const title of queue) {
     if (Date.now() > deadline) { console.log("batch time budget reached"); break; }
-    if (isSkippedTitle(title)) { skipped++; continue; }
     processed++;
+    if (processed % 500 === 0) console.log(`  processed ${processed}`);
     const res = await cachedGet(`summary:${title}`, summaryUrl(title));
-    if (res.status === 404) { misses++; continue; }
+    if (res.status === 404) { misses++; fresh.set(title, null); continue; }
     if (res.status !== 200) { failed++; continue; }
     const s = res.body;
-    if (s.type === "disambiguation" || !s.extract) { disambig++; continue; }
+    if (s.type === "disambiguation" || !s.extract) { disambig++; fresh.set(title, null); continue; }
     const canonical = s.title || title;
-    if (seen.has(canonical) || isSkippedTitle(canonical)) continue;
-    seen.add(canonical);
+    if (isSkippedTitle(canonical)) { fresh.set(title, null); continue; }
     const u = s.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(canonical.replace(/ /g, "_"))}`;
-    const entry = { t: canonical, d: s.description || "", e: trimExtract(s.extract), u, a: aliasesFor(canonical) };
+    const entry = { t: canonical, d: s.description || "", e: trimExtract(s.extract), u, a: aliasesFor(canonical), f: today };
     if (s.thumbnail?.source) entry.i = s.thumbnail.source;
-    entries.push(entry);
-    if (processed % 500 === 0) console.log(`  processed ${processed}, kept ${entries.length}`);
+    fresh.set(title, entry);
   }
-  console.log(`kept ${entries.length}; skipped by title ${skipped}, missing ${misses}, disambiguation/no extract ${disambig}, failed ${failed}`);
-  return { entries, ym, complete: entries.length >= CAP };
+  const entries = [];
+  const seen = new Set();
+  for (const title of pool) { // back in rank order
+    const entry = fresh.has(title) ? fresh.get(title) : oldFor(title);
+    if (!entry || seen.has(entry.t)) continue;
+    seen.add(entry.t);
+    entries.push(entry);
+  }
+  console.log(`kept ${entries.length}; fetched ${processed}, missing ${misses}, disambiguation/no extract ${disambig}, failed ${failed}`);
+  // Never publish a pack that lost more than a few entries.
+  return { entries, ym, complete: entries.length >= 0.95 * Math.min(CAP, previous.size) };
 }
 
 function pack(entries, ym) {
   const obj = {
     version: 1,
-    builtAt: new Date().toISOString().slice(0, 10),
+    // The oldest intro in the pack, so "as of" never claims a kept entry is newer than it is.
+    builtAt: entries.reduce((min, e) => (e.f < min ? e.f : min), new Date().toISOString().slice(0, 10)),
     source: "Wikipedia, CC BY-SA 4.0",
     pageviews: ym,
     count: entries.length,
@@ -236,8 +257,8 @@ function pack(entries, ym) {
 
 const { entries, ym, complete } = await build();
 if (!complete) {
-  // Not enough summaries yet: the cache holds the progress. Nothing is written; run again to continue.
-  console.log(`not done: ${entries.length} of ${CAP}. Run again to resume from the cache.`);
+  // Too many entries lost: nothing is written. The cache holds the progress; run again to continue.
+  console.log(`not done: only ${entries.length} entries. Run again to resume from the cache.`);
   process.exit(0);
 }
 let gz = pack(entries, ym);
