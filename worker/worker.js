@@ -382,6 +382,14 @@ export class NimbleCounts {
       }
       return json(list);
     }
+    // Self-serve API keys, one entry each: the key's hash and the day it was made, never the key itself.
+    if (new URL(req.url).pathname.startsWith("/key/")) {
+      const id = new URL(req.url).pathname.slice(1);
+      if (req.method === "POST") await this.state.storage.put(id, dayKey());
+      const known = !!(await this.state.storage.get(id));
+      if (req.method === "DELETE") await this.state.storage.delete(id);
+      return json({ known });
+    }
     let s = (await this.state.storage.get("c")) || fresh();
     if (req.method === "POST") {
       const inc = await req.json();
@@ -475,6 +483,7 @@ async function handle(req, env, ctx) {
     if (req.method === "POST" && Number(req.headers.get("content-length") || 0) > 16384) return json({ error: "too large" }, 413);
     if (url.pathname === "/report") return report(req, url, env);
     if (url.pathname === "/exam") return examScore(req, url, env);
+    if (url.pathname === "/keys") return selfServeKeys(req, env);
     if (req.method !== "POST" && !isDDG && !isSite && !isNews && !isQuote) return new Response("POST only", { status: 405, headers: CORS });
     // The free lookups (DDG, site, news, quote) cost no AI but each one is a request against the Worker's daily cap and
     // an outbound fetch, so an IP gets 60 a minute (API_LIMITER's bucket, keyed apart from API keys). A page load uses two.
@@ -546,9 +555,15 @@ async function handle(req, env, ctx) {
     // DDG proxying above is free and stays outside the limit: a page load used to spend
     // two of the 20/min on itself and a few reloads knocked the whole engine offline.
     // A key from API_KEYS (comma-separated secret, issued by hand) gets its own 60/min bucket instead of the IP's 20.
-    const key = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || req.headers.get("x-api-key") || "";
-    if (key && !(env.API_KEYS || "").split(",").map((k) => k.trim()).includes(key)) return json({ error: "bad key" }, 401);
+    // A free key from /keys gets the same 60, and all free keys on one IP share 60, so making more keys buys nothing.
+    const key = sentKey(req);
     const ip = req.headers.get("cf-connecting-ip") || "unknown";
+    if (key && !(env.API_KEYS || "").split(",").map((k) => k.trim()).includes(key)) {
+      if (!FREE_KEY.test(key)) return json({ error: "bad key" }, 401);
+      const { success } = await (env.API_LIMITER || env.RATE_LIMITER).limit({ key: "free:" + ip });
+      if (!success) return json({ error: "rate limited" }, 429);
+      if (!(await keyStore(env, key))?.known) return json({ error: "bad key" }, 401);
+    }
     const limiter = key && env.API_LIMITER ? env.API_LIMITER : env.RATE_LIMITER;
     const { success } = await limiter.limit({ key: key || ip });
     if (!success) return json({ error: "rate limited" }, 429);
@@ -853,7 +868,7 @@ export async function stockQuote(term) {
 
 const CORS = {
   "access-control-allow-origin": "*",
-  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
   "access-control-allow-headers": "content-type, authorization, x-api-key",
 };
 
@@ -1054,6 +1069,30 @@ export async function report(req, url, env) {
   const s = store();
   if (s?.delete) await Promise.all([q, `more: ${q}`].map((k) => s.delete(new Request(cacheUrl(url.origin, k))).catch(() => false)));
   return json({ ok: true });
+}
+
+// Free API keys, made and revoked on docs/keys.html. Only a key's SHA-256 is stored, so a lost key cannot be read back.
+const FREE_KEY = /^nimble_[0-9a-f]{40}$/;
+const sentKey = (req) => (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || req.headers.get("x-api-key") || "";
+const hex = (bytes) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+// GET says whether the key is known, POST adds it, DELETE removes it. Null without the Durable Object.
+async function keyStore(env, key, method = "GET") {
+  const box = env.COUNTS?.get(env.COUNTS.idFromName("global"));
+  if (!box) return null;
+  const id = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
+  return (await box.fetch(`https://counts/key/${id}`, { method })).json();
+}
+// POST /keys makes a key and shows it once. DELETE /keys, with the key sent as usual, revokes it at once.
+async function selfServeKeys(req, env) {
+  if (req.method !== "POST" && req.method !== "DELETE") return json({ error: "POST or DELETE only" }, 405);
+  const { success } = await env.RATE_LIMITER.limit({ key: "keys:" + (req.headers.get("cf-connecting-ip") || "unknown") });
+  if (!success) return json({ error: "rate limited" }, 429);
+  const key = req.method === "POST" ? "nimble_" + hex(crypto.getRandomValues(new Uint8Array(20))) : sentKey(req);
+  if (!FREE_KEY.test(key)) return json({ error: "bad key" }, 401);
+  const kept = await keyStore(env, key, req.method);
+  if (!kept) return json({ error: "no store" }, 503);
+  if (!kept.known) return json({ error: "bad key" }, 401);
+  return json(req.method === "POST" ? { key } : { ok: true });
 }
 
 // POST /exam {score, total}, with the review key as a Bearer header: CI's exam run. /stats shows the last one.

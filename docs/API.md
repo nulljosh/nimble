@@ -48,7 +48,9 @@ Raycast and Alfred clients live in `extensions/` (`raycast/` is an Ask Nimble co
 
 Without a key: 20 questions a minute per IP. With a key: 60 a minute, in your own bucket. Send it as `Authorization: Bearer <key>` or `x-api-key: <key>`. A wrong key gets 401, a spent bucket gets 429.
 
-Keys are issued by hand. Ask for one at the repo: https://github.com/nulljosh/nimble.
+Make a free key, or revoke one, at https://nimble.jaybulb.com/keys. No account needed. The key is shown once and only its hash is stored. All free keys used from one IP share 60 a minute.
+
+From a script, `POST /keys` returns `{"key":"nimble_..."}`, and `DELETE /keys` with the key in either header revokes it at once.
 
 ## REST and MCP on the site
 
@@ -68,7 +70,7 @@ curl -s https://nimble.jaybulb.com/mcp -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"answer","arguments":{"q":"who wrote hamlet"}}}'
 ```
 
-`convert`, `math` and `graph` run on the server with no AI and no limit. `answer` goes through the proxy above and shares its limits. The site endpoints need no key; keys are only for the proxy, and they are issued by hand today.
+`convert`, `math` and `graph` run on the server with no AI and no limit. `answer` goes through the proxy above and shares its limits. The site endpoints need no key; keys are only for the proxy.
 
 ## Health
 

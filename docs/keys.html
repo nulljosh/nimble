@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimble API Keys</title>
+<meta name="description" content="Make a free key for the Nimble API, or revoke one you no longer want. No account needed.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); }
+.container { max-width: var(--max-text); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+h1 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
+h2 { font-size: 1.15rem; margin: var(--space-7) 0 var(--space-3); }
+p { color: var(--text-mid); margin-bottom: var(--space-4); }
+label { display: block; margin-bottom: var(--space-2); }
+input { width: 100%; padding: 0 var(--space-4); margin-bottom: var(--space-4); font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--text-light); border-radius: var(--radius-sm); }
+button { padding: 0 var(--space-5); font: inherit; font-weight: var(--fw-semibold); color: var(--bg); background: var(--text); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+code { overflow-wrap: anywhere; color: var(--text); }
+.msg { margin-top: var(--space-4); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-7); }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>API keys</h1>
+  <p>A key lets your own program ask Nimble up to 60 questions a minute, instead of 20 without one. It is free and needs no account. All free keys used from one internet address share the 60. <a href="https://github.com/nulljosh/nimble/blob/main/docs/API.md">How to use the API</a></p>
+
+  <h2>Make a key</h2>
+  <p>You see the key once, so save it somewhere safe. We keep only a scrambled copy and the date it was made, and cannot show it to you again.</p>
+  <button id="make" type="button">Make a free key</button>
+  <p class="msg" id="made" role="status"></p>
+
+  <h2>Revoke a key</h2>
+  <p>A revoked key stops working right away, and this cannot be undone.</p>
+  <form id="revoke">
+    <label for="key">Key to revoke</label>
+    <input id="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nimble_..." required>
+    <button type="submit">Revoke this key</button>
+  </form>
+  <p class="msg" id="revoked" role="status"></p>
+
+  <a class="back" href="./">&larr; Back to Nimble Answers</a>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// One call to /keys. The button rests while it runs, so a double tap never makes two keys.
+async function call(button, out, init, done) {
+  button.disabled = true;
+  out.textContent = "One moment...";
+  try {
+    const r = await fetch("https://nimble-answers.trommatic.workers.dev/keys", { ...init, signal: AbortSignal.timeout(8000) });
+    if (r.ok) done(await r.json());
+    else out.textContent = r.status === 401 ? "That key is not a working free key. Check that you pasted all of it." : r.status === 429 ? "Too many tries. Wait a minute and try again." : "That did not work. Try again later.";
+  } catch {
+    out.textContent = "The service did not reply. Try again later.";
+  }
+  button.disabled = false;
+}
+$("make").addEventListener("click", () => call($("make"), $("made"), { method: "POST" }, ({ key }) => {
+  const code = document.createElement("code");
+  code.textContent = key;
+  $("made").replaceChildren("Your key: ", code);
+}));
+$("revoke").addEventListener("submit", (e) => {
+  e.preventDefault();
+  call(e.target.querySelector("button"), $("revoked"), { method: "DELETE", headers: { "x-api-key": $("key").value.trim() } }, () => {
+    $("key").value = "";
+    $("revoked").textContent = "Revoked. That key no longer works.";
+  });
+});
+</script>
+</body>
+</html>
