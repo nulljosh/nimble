@@ -2,7 +2,7 @@ import SwiftUI
 
 extension ProPlan {
     static let app = ProPlan(
-        name: "Nimble Pro", base: "com.nulljosh.nimble.ios.pro", firstVersion: "10.3.0", firstBuild: "116",
+        name: "Nimble Pro", base: "com.nulljosh.nimble.ios.pro", firstVersion: "10.3.0", firstBuild: "202612222130",   // above every build sold before: some were dates (202610181545), so 116 locked those owners out
         symbol: "lightbulb.max.fill",
         points: [("AI answers with no daily limit", "infinity"), ("Tell me more, on every answer", "text.append")],
         alwaysFree: "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do \(FreeAI.perDay) AI answers a day.",

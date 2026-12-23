@@ -29,7 +29,7 @@ final class FreeAITests: XCTestCase {
 
     /// The Mac reports the version someone first got, iPhone the build.
     func testPeopleWhoHadNimbleBeforeKeepEverything() {
-        for old in ["1.0.0", "9.9.9", "10.2.1", "1", "114", "115"] { XCTAssertTrue(ProPlan.app.hadItBefore(old), old) }
-        for new in ["10.3.0", "10.10.0", "116", "200"] { XCTAssertFalse(ProPlan.app.hadItBefore(new), new) }
+        for old in ["1.0.0", "9.9.9", "10.2.1", "1", "20", "114", "115", "202609210918", "202610111645", "202610181545"] { XCTAssertTrue(ProPlan.app.hadItBefore(old), old) }
+        for new in ["10.3.0", "10.10.0", "202612222130", "202701010000"] { XCTAssertFalse(ProPlan.app.hadItBefore(new), new) }
     }
 }

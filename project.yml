@@ -8,7 +8,7 @@ settings:
     DEVELOPMENT_TEAM: QMM486NPYC
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "10.3.0"
-    CURRENT_PROJECT_VERSION: "116"
+    CURRENT_PROJECT_VERSION: "202612222130"
 targets:
   Nimble:
     type: application
