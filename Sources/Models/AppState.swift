@@ -15,7 +15,7 @@ private let pathMonitor: NWPathMonitor = {
 }()
 
 enum NimbleTheme: String, CaseIterable, Codable {
-    case orange, red, yellow, green, blue, purple, pink, contrast
+    case orange, red, yellow, green, blue, pink, contrast
 
     var color: Color {
         switch self {
@@ -24,7 +24,6 @@ enum NimbleTheme: String, CaseIterable, Codable {
         case .yellow: Color(red: 1.0, green: 0.79, blue: 0.19)
         case .green: Color(red: 0.46, green: 0.75, blue: 0.13)
         case .blue: Color(red: 0.16, green: 0.49, blue: 0.91)
-        case .purple: Color(red: 0.38, green: 0.02, blue: 0.69)
         case .pink: Color(red: 0.82, green: 0.02, blue: 0.63)
         case .contrast: Color.primary
         }
@@ -39,7 +38,6 @@ enum NimbleTheme: String, CaseIterable, Codable {
         case .yellow: Color.adaptive(light: 0xffca30, dark: 0xffca30)  // brand yellow, not gold (Joshua 2026-10-21)
         case .green: Color.adaptive(light: 0x3f6e0a, dark: 0x75bf21)
         case .blue: Color.adaptive(light: 0x1d5bb8, dark: 0x297de8)
-        case .purple: Color.adaptive(light: 0x6105b0, dark: 0x6105b0)
         case .pink: Color.adaptive(light: 0xa3085f, dark: 0xd105a1)
         case .contrast: color
         }
