@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
+- test(kotlin): the live question exam runs on the engine Android, Windows and Linux share, with the same questions and pass bar as the web
 - perf(worker): a question Wikipedia has no match for is no longer searched twice, which saves the 400 ms pause and the second search
 - fix(ios): What's New sums up what the versions so far bought you, with the right counts (15 languages, 14,000 offline articles)
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it

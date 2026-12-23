@@ -42,7 +42,7 @@ Closed.
 
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
-- [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. #30
+- [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. They can now take the live exam (docs/BENCHMARK.md). Left: run it and fix any miss. #30
 - [ ] Apple Watch answers by voice with the same exam score as the phone. #66
 
 ### v61-v70 Voice: ask and hear it, hands free

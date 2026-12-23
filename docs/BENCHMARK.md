@@ -14,6 +14,12 @@ LAST=45 node test/exam.js            # only the newest 45
 
 Free-engine questions are paced 3.2 seconds apart because the proxy allows 20 AI calls a minute per IP. Math and unit questions are answered offline and cost nothing. The exit code is 1 on any miss.
 
+Windows, Android and Linux share one Kotlin engine, and it can take the same live exam with the same bar: any miss fails. No score is recorded yet. Run this in kmp/; the report goes to `shared/build/live-exam.txt`.
+
+```
+NIMBLE_LIVE=1 ./gradlew :shared:jvmTest --rerun --tests "*LiveExamJvmTest"
+```
+
 ## Results, 2026-10-18
 
 | Engine | Score | Notes |
