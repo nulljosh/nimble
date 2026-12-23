@@ -4,6 +4,10 @@
 
 It holds the opening sentences of the 9,000 most-viewed English Wikipedia articles over the last 120 days, plus a link to each article. It is rebuilt by `scripts/build-offline-pack.mjs`. `index.json` next to it says when it was built and how big it is.
 
+## Topic packs
+
+The builder also writes `wikipedia-science-v1.json.gz`, `wikipedia-history-v1.json.gz` and `wikipedia-geography-v1.json.gz`. Each has the same format as the full pack and holds only its entries that are on Wikipedia's Vital Articles lists for that subject. Science includes mathematics. `index.json` lists their size and count under `topics`. They first appear after the next full rebuild. The apps do not offer them yet.
+
 ## Format
 
 Gzipped plain JSON. Any client can read it: decompress, then parse.
