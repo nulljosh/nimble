@@ -1,6 +1,6 @@
 # Nimble roadmap
 
-Refreshed 2026-12-18. The app is at 10.2.1, live on iPhone; the Mac is live at 10.2.0.
+Refreshed 2026-12-23 from App Store Connect. iPhone: 10.2.1 is live, and 10.3.0 has not been sent to Apple yet. Mac: 10.2.0 is live.
 
 **Steps are not versions.** v11 to v100 below are steps on this list. The app's own number follows semver: a fix is a
 patch, a feature is a minor, and a major is Joshua's call when the app works in a new way. Closing a step never bumps a
@@ -15,7 +15,7 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [x] Remove the mascot picker (Bulb/Fen). One mascot, no choice. 2026-12-18, web live, in the next store build. #96
 - [ ] Simplify Settings, fewer questions for the user. The accent picker is at the bottom on iPhone and Mac, and the mascot picker is gone (2026-12-18). #94
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
-- [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac. #99
+- [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
 - [x] Home screen: what can be improved? A code read (2026-12-22; the screenshot is not in the repo) found that Clear deleted all history on one tap, and that Clear and the question rows were too small to tap easily. Fixed on iPhone, in the next store build. #105
 - [ ] New App Store screenshots without the primitive.dev example. #90 #93
 
