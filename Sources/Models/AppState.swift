@@ -77,6 +77,8 @@ final class AppState {
     var askingAIConsent = false
     /// Shape of the shared answer card: "wide" (default), "square" or "story".
     var cardShape: String = "wide"
+    /// Mac only: Listen reads in Samantha's voice. Passed on to Speaker.
+    var samanthaVoice = false
     #if os(macOS)
     #endif
 
@@ -171,6 +173,8 @@ final class AppState {
         // Asked once, at first launch, so the first question is never interrupted. QA launches keep asking at the question.
         askingAIConsent = p.aiConsent == nil && !QASandbox.launch
         cardShape = p.cardShape ?? "wide"
+        samanthaVoice = p.samanthaVoice ?? false
+        Speaker.shared.samanthaVoice = samanthaVoice
         privateMode = p.privateMode ?? false
         if movedKey { savePreferences() }
     }
@@ -187,8 +191,10 @@ final class AppState {
             ai: KeyStore.forFile(ai),
             aiConsent: aiConsent,
             privateMode: privateMode,
-            cardShape: cardShape
+            cardShape: cardShape,
+            samanthaVoice: samanthaVoice
         )
+        Speaker.shared.samanthaVoice = samanthaVoice
         prefs.save(p)
         applyLaunchOnStartup()
     }

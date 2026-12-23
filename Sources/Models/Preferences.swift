@@ -19,6 +19,8 @@ struct PreferencesData: Codable {
     var privateMode: Bool? = nil
     /// Share card shape on the Mac: "wide" (default), "square" or "story". Optional for the same reason.
     var cardShape: String? = nil
+    /// Mac only: Listen reads in Samantha's voice (Apple's on-device English voice). Optional for the same reason.
+    var samanthaVoice: Bool? = nil
 }
 
 final class Preferences {

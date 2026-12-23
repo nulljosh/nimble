@@ -11,9 +11,26 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     private(set) var speaking: String?
     @ObservationIgnored private let synth = AVSpeechSynthesizer()
 
+    /// Reads in Samantha's voice when on, for English only. Set from the Mac's Settings.
+    var samanthaVoice = false
+    /// Apple's on-device voice named Samantha. It ships with macOS, so reading with it needs no network.
+    static let samanthaIdentifier = "com.apple.voice.compact.en-US.Samantha"
+    /// Settings offers the Samantha voice only when this Mac has it.
+    static var samanthaInstalled: Bool { AVSpeechSynthesisVoice(identifier: samanthaIdentifier) != nil }
+
     override init() {
         super.init()
         synth.delegate = self
+    }
+
+    /// The voice for the next answer: Samantha when chosen and the phone's language is English, else the system voice.
+    func voice() -> AVSpeechSynthesisVoice? {
+        let language = Locale.preferredLanguages.first
+        if samanthaVoice, language?.hasPrefix("en") == true,
+           let samantha = AVSpeechSynthesisVoice(identifier: Self.samanthaIdentifier) {
+            return samantha
+        }
+        return AVSpeechSynthesisVoice(language: language)
     }
 
     /// Starts reading `text`, or stops when that same text is already playing.
@@ -21,7 +38,7 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         if speaking == text { stop(); return }
         synth.stopSpeaking(at: .immediate)
         let u = AVSpeechUtterance(string: text)
-        u.voice = AVSpeechSynthesisVoice(language: Locale.preferredLanguages.first)
+        u.voice = voice()
         speaking = text
         synth.speak(u)
     }

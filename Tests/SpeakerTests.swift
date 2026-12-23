@@ -19,6 +19,16 @@ final class SpeakerTests: XCTestCase {
         s.stop()
         XCTAssertNil(s.speaking)
     }
+
+    /// Samantha's voice is picked only when it is switched on, installed here, and the phone's language is English.
+    func testSamanthaVoiceIsPickedWhenOnAndInstalled() {
+        let s = Speaker()
+        s.samanthaVoice = true
+        let english = Locale.preferredLanguages.first?.hasPrefix("en") == true
+        if Speaker.samanthaInstalled, english {
+            XCTAssertEqual(s.voice()?.identifier, Speaker.samanthaIdentifier)
+        }
+    }
 }
 
 @MainActor

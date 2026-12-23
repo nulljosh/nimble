@@ -93,6 +93,11 @@ struct SettingsView: View {
                 Toggle("Default Suggestions", isOn: $state.defaultSuggestions)
                     .onChange(of: state.defaultSuggestions) { state.savePreferences() }
 
+                if Speaker.samanthaInstalled {
+                    Toggle("Listen in Samantha's voice", isOn: $state.samanthaVoice)
+                        .onChange(of: state.samanthaVoice) { state.savePreferences() }
+                }
+
                 Toggle("AI Answers", isOn: Binding(
                     get: { state.aiConsent == true },
                     set: { state.aiConsent = $0; state.savePreferences() }
