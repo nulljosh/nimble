@@ -1374,7 +1374,8 @@ final class QueryEngine: Sendable {
 
         // "twenty one" is 21, "one hundred" is 100, "two thousand" is 2000 (as on the web).
         if let r = try? Regex(#"\b([2-9]0) ([1-9])\b"#) { text = text.replacing(r) { m in String((Int(m.output[1].substring ?? "") ?? 0) + (Int(m.output[2].substring ?? "") ?? 0)) } }
-        if let r = try? Regex(#"\b(\d+) (100|1000|1000000)\b"#) { text = text.replacing(r) { m in String((Int(m.output[1].substring ?? "") ?? 0) * (Int(m.output[2].substring ?? "") ?? 0)) } }
+        // The zeros are appended, not multiplied: a long number times a million overflows Int and crashes.
+        text = text.replacingOccurrences(of: #"\b(\d+) 1(00|000|000000)\b"#, with: "$1$2", options: .regularExpression)
 
         // Roots: "square root of 49" and "sqrt 2" -> "sqrt(49)", "sqrt(2)"
         text = text.replacingOccurrences(of: "\\b(square root|sqrt)(?: of)?\\s+([0-9.]+)", with: "sqrt($2)", options: .regularExpression)
