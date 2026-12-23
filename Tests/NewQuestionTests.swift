@@ -38,6 +38,18 @@ final class NewQuestionTests: XCTestCase {
         XCTAssertFalse(state.speakNextAnswer)
     }
 
+    /// The AI question covers the answer on iPhone, so an answer that needs no AI must take it away, without choosing for you.
+    func testAnOfflineAnswerPutsTheAIQuestionAway() {
+        let state = AppState()
+        state.aiConsent = nil
+        state.askingAIConsent = true
+        state.queryText = "2+2"
+        state.performQuery()
+        XCTAssertEqual(state.result, .math("4"))
+        XCTAssertFalse(state.askingAIConsent)
+        XCTAssertNil(state.aiConsent)
+    }
+
     func testAnsweredQuestionIsSavedWithItsAnswer() {
         let state = AppState()
         state.queryText = "5 miles to km"

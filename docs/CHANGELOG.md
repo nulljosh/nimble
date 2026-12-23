@@ -10,6 +10,9 @@
 - fix(ios): Clear on the Ask screen checks with you before it deletes your history, and Clear and the question rows are easier to tap
 - fix(macos): the menu bar window asks about AI instead of doing nothing, and History makes way for a new question
 - fix(ios, macos): Tell me more no longer sticks on "Thinking…" after the question changes, and New question cancels the spoken answer
+- fix(ios): math, units and other offline answers show at once on a first launch, instead of waiting behind the question about AI
+- fix(ios, macos): asking or starting over while the mic is on turns it off, so a question is never asked twice
+- fix(macos): Clear checks with you before it deletes your history, like the iPhone
 
 ## [10.3.0] - 2026-12-18
 
