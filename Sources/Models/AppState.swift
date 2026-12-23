@@ -229,6 +229,9 @@ final class AppState {
         askingAIConsent = false
         tellingMore = false
         speakNextAnswer = false
+        #if canImport(Speech)
+        voice.cancel() // a mic still on would fill the field again and ask
+        #endif
         turns.clear()
         focusRequest += 1
     }
@@ -249,6 +252,10 @@ final class AppState {
         textAsOf = nil
         freeAISpent = false
         tellingMore = false // a Tell me more still on its way is dropped with its answer
+        askingAIConsent = false // asked again below if this question needs AI; left up, it hid offline answers on iPhone
+        #if canImport(Speech)
+        voice.cancel() // Ask pressed while the mic is on: closing it later would ask the same question twice
+        #endif
 
         let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
         searchURL = "https://duckduckgo.com/?q=\(encoded)"

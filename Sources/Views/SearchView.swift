@@ -49,7 +49,7 @@ struct SearchView: View {
                     .animation(reduceMotion ? nil : .spring(duration: 0.3), value: state.result == .loading)
             } else if !state.askingAIConsent, !state.history.entries.isEmpty {
                 // Recent searches, only while the HUD has no answer on screen.
-                RecentList(title: "RECENT", items: state.history.entries.prefix(5).map(\.q), size: 14, onClear: { state.clearHistory() })
+                RecentList(title: "RECENT", items: state.history.entries.prefix(5).map(\.q), size: 14, onClear: { confirmClear() })
                     .environment(state)
                     .padding(.horizontal, 18)
                     .padding(.bottom, 14)
@@ -121,6 +121,16 @@ struct SearchView: View {
         .onChange(of: state.focusRequest) { _, _ in isInputFocused = true }
         // A question from the menu bar, a Service, a link or the mic: History makes way for its answer.
         .onChange(of: state.queryGeneration) { _, _ in showingHistory = false }
+    }
+
+    /// Clear wipes every question, on the iPhone too through iCloud, so it asks first, like the iPhone.
+    /// An app-wide alert, because the borderless HUD has nothing to hang a sheet on.
+    private func confirmClear() {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "History")
+        alert.addButton(withTitle: String(localized: "Clear")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Back")).keyEquivalent = "\u{1b}"  // Escape
+        if alert.runModal() == .alertFirstButtonReturn { state.clearHistory() }
     }
 
     /// The web app's field: rounded, soft fill, hairline that turns into a yellow ring when focused.
