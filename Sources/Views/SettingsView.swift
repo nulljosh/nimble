@@ -23,6 +23,43 @@ struct SettingsView: View {
                 Divider()
             }
 
+            // Theme picker
+            VStack(alignment: .leading, spacing: 8) {
+                Text("THEME")
+                    .font(.nimbleMicro)
+                    .foregroundStyle(.secondary)
+                    .tracking(1)
+
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                    ForEach(NimbleTheme.allCases, id: \.self) { theme in
+                        Button(action: {
+                            state.theme = theme
+                            state.savePreferences()
+                        }) {
+                            VStack(spacing: 4) {
+                                Circle()
+                                    .fill(theme.color)
+                                    .frame(width: 24, height: 24)
+                                    .overlay {
+                                        if state.theme == theme {
+                                            Image(systemName: "checkmark")
+                                                .font(.nimbleMicro)
+                                                .foregroundStyle(theme == .yellow ? .black : .white)
+                                                .accessibilityHidden(true)
+                                        }
+                                    }
+                                Text(theme.displayName)
+                                    .font(.nimbleMicro)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            Divider()
+
             // Preferences
             VStack(alignment: .leading, spacing: 6) {
                 Text("PREFERENCES")
@@ -92,43 +129,6 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                     .tracking(1)
                 OfflineAnswersRow(store: state.offlinePack, compact: true)
-            }
-
-            Divider()
-
-            // Theme picker
-            VStack(alignment: .leading, spacing: 8) {
-                Text("THEME")
-                    .font(.nimbleMicro)
-                    .foregroundStyle(.secondary)
-                    .tracking(1)
-
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                    ForEach(NimbleTheme.allCases, id: \.self) { theme in
-                        Button(action: {
-                            state.theme = theme
-                            state.savePreferences()
-                        }) {
-                            VStack(spacing: 4) {
-                                Circle()
-                                    .fill(theme.color)
-                                    .frame(width: 24, height: 24)
-                                    .overlay {
-                                        if state.theme == theme {
-                                            Image(systemName: "checkmark")
-                                                .font(.nimbleMicro)
-                                                .foregroundStyle(theme == .yellow ? .black : .white)
-                                                .accessibilityHidden(true)
-                                        }
-                                    }
-                                Text(theme.displayName)
-                                    .font(.nimbleMicro)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
             }
 
             Divider()

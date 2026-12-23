@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - perf(worker): a question Wikipedia has no match for is no longer searched twice, which saves the 400 ms pause and the second search
+- fix(ios): What's New sums up what the versions so far bought you, with the right counts (15 languages, 14,000 offline articles)
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it
 - fix(ios): Ask on an empty field asks the example question it shows, like the web app
 - fix(ios): tapping a History row or a widget opens the Ask tab, where the answer is; deleting every row brings the tab bar back

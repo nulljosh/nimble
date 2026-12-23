@@ -3,14 +3,15 @@ import SwiftUI
 // ponytail: read from the bundle so this can't drift from MARKETING_VERSION again -
 // it was pinned at "1.2.0" while the project shipped 1.0.0, a version that never existed.
 let whatsNewVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+// What the versions so far bought you, the short form of docs/VERSIONS.md. Seven lines at most, so it stays one screen.
 private let whatsNewBullets = [
     "Nimble Pro is here for new people. You had Nimble before it, so you keep everything, free",
-    "Nimble on Apple Watch, and on the lock screen",
-    "Nine languages, from English to Japanese",
-    "Works offline: the opening lines of 9,000 Wikipedia articles, downloaded once",
-    "Ask Nimble from Siri, Spotlight, Shortcuts and the Action button",
+    "Follow-ups: ask \"and in celsius?\" and Nimble remembers the question before",
+    "Cards for weather, currency, time zones and word origins, and graphs you can pan and zoom",
+    "Works offline: math with its steps, and the opening lines of 14,000 Wikipedia articles",
+    "15 languages, and Nimble on Apple Watch, the lock screen, Siri and the Action button",
+    "Graded every week on more than 1,000 questions",
     "Private mode in Settings: nothing leaves your phone",
-    "Share text or a link to Ask Nimble, and the app answers it when you open it",
 ]
 
 struct WhatsNewSheet: View {
