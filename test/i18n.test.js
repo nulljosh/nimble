@@ -4,7 +4,8 @@ const fs = require("node:fs"), path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const master = JSON.parse(fs.readFileSync(path.join(root, "i18n/strings.json"), "utf8"));
-const { locales } = master._meta;
+const { locales, webLocales } = master._meta;
+const web = [...locales, ...webLocales];
 const keys = Object.keys(master).filter(k => k !== "_meta");
 const load = lng => JSON.parse(fs.readFileSync(path.join(root, "docs/locales", lng + ".json"), "utf8"));
 
@@ -12,7 +13,14 @@ test("the house locale set is there", () => {
   for (const l of ["en", "fr", "es", "zh", "pa", "de", "pt", "hi", "ja", "it", "ko", "ru", "nl", "tr", "pl"]) assert.ok(locales.includes(l), l);
 });
 
-for (const lng of locales) {
+test("the web has 30 languages, and the runtime offers each one", () => {
+  assert.equal(new Set(web).size, 30);
+  const js = fs.readFileSync(path.join(root, "docs/i18n.js"), "utf8");
+  const supported = JSON.parse(js.match(/SUPPORTED = (\[[^\]]+\])/)[1]);
+  assert.deepEqual([...supported].sort(), [...web].sort());
+});
+
+for (const lng of web) {
   test(`${lng} has every master key, none empty`, () => {
     const d = load(lng);
     for (const k of keys) {
@@ -20,9 +28,9 @@ for (const lng of locales) {
       assert.ok(d[k].trim().length > 0, `${lng} has an empty "${k}"`);
     }
   });
-  test(`${lng} keeps the {s} slots the English has`, () => {
+  test(`${lng} keeps the {s} and {n} slots the English has`, () => {
     const d = load(lng);
-    for (const k of keys) assert.equal(d[k].includes("{s}"), k.includes("{s}"), `${lng} "${k}"`);
+    for (const k of keys) for (const s of ["{s}", "{n}"]) assert.equal(d[k].includes(s), k.includes(s), `${lng} "${k}"`);
   });
 }
 
@@ -41,7 +49,7 @@ test("every data-i18n key in the pages exists in the master", () => {
 test("the offline shell caches the runtime and every locale", () => {
   const sw = fs.readFileSync(path.join(root, "docs/sw.js"), "utf8");
   assert.match(sw, /"i18n\.js"/);
-  for (const l of locales) assert.ok(sw.includes(`locales/${l}.json`), l);
+  for (const l of web) assert.ok(sw.includes(`locales/${l}.json`), l);
 });
 
 // Android and desktop read the same master through a generated Kotlin table (scripts/i18n-gen.mjs).

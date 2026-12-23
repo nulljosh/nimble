@@ -61,7 +61,7 @@ Closed.
 
 - [ ] The exam translated into all 15 UI languages, each at 95%. #34 #74
 - [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
-- [ ] 30 UI languages. #76
+- [ ] 30 UI languages. The web has all 30. Left: the 15 new ones on iPhone, Mac, Android and desktop. #76
 - [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77
 
 ### v91-v99 Craft: fast, small, never crashes
