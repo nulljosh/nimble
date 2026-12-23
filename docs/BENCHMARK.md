@@ -30,6 +30,8 @@ Confirmed at 22:20 PDT the same day, after the Worker changes (vitamin D, Canada
 |---|---|---|---|---|
 | Groq chain, 2026-10-18 22:20 | 154 of 154 | 0.94 s | 2.0 s | Latency on 12 uncached questions, measured from Vancouver. |
 
+Samantha's 147 of 154 is not a score for the model alone: `test/exam.js` runs the whole app, so math, units and live cards count, and her prompt carries Wikipedia text. `npm run exam:alone` asks only the questions that need a model, with no help. She ships inside the Mac app only if that clears 95%. It has not been run yet.
+
 ## Apple's on-device model, 2026-10-18
 
 Apple's own model (Foundation Models, macOS 27, Apple Intelligence on) took the same 154 questions alone: no reference text, no math engine, no cards. It answered 113 of the 130 questions that need a model (87%) at 0.42 s median, all on the device. The misses fall in two groups. It names the office holders from its training (Biden, Trudeau, Sunak, Horgan), and it says UNKNOWN to easy facts like who wrote the Odyssey or created Linux. That is fine for the offline fallback it already is, and short of the 90% bar to become the default.
