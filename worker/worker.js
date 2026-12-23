@@ -598,7 +598,14 @@ async function handle(req, env, ctx) {
     const resting = () => json({ answer: "UNKNOWN", resting: true, aiError: BUDGET_NOTE });
     if (overBudget(counts) && !env.GROQ_KEY) return resting();
 
-    const { text: context, pages } = await contextP;
+    // A plain settled fact on Groq waits for Wikipedia only until WIKI_WAIT_MS into the request: the search is about
+    // 420 ms, but a slow or throttled one held the answer for seconds. Dates, numbers, firsts, changing facts,
+    // follow-ups and "tell me more" always wait. Pages that land while Groq answers still give the photo and the refs.
+    let context = "", pages = [];
+    const reference = contextP.then((c) => { ({ text: context, pages } = c); return false; });
+    const canSkip = env.GROQ_KEY && !env.SAMANTHA_URL && !more && !turns.length && !needsSecondModel(q) && ttlFor(q) === TTL_STABLE;
+    const wikiLeft = Math.max(0, Number(env.WIKI_WAIT_MS ?? 600) - (Date.now() - t0));
+    let late = await (canSkip ? Promise.race([reference, new Promise((ok) => setTimeout(() => ok(true), wikiLeft))]) : reference);
     mark("wiki");
     // Set only when an AI call threw and the answer is UNKNOWN because of it (see the flow below).
     const aiFailures = [];
@@ -612,7 +619,8 @@ async function handle(req, env, ctx) {
       const refs = known ? groundingRefs(o.answer, pages, q) : [];
       const topic = known ? topicOf(photo?.page, refs) : null;
       const body = { ...o, ...(photo ? { image: photo.image } : {}), ...(refs.length ? { refs } : {}), ...(topic || {}) };
-      if (cKey && known && !o.aiError) await later(cachePut(cKey, body, ttlFor(q)));
+      // An answer given without its reference is kept six hours, not three days.
+      if (cKey && known && !o.aiError) await later(cachePut(cKey, body, late ? Math.min(ttlFor(q), TTL_CACHE) : ttlFor(q)));
       // Keyed by the first source that answered (Groq, Qwen, Gemma), whole request time as the user felt it.
       if (o.source) counts.sample = { source: o.source.split(" ")[0], ms: Date.now() - t0 };
       counts.misses++;
@@ -620,11 +628,11 @@ async function handle(req, env, ctx) {
       return timed(json(body));
     };
     const today = new Date().toISOString().slice(0, 10);
-    const system =
+    const system = () =>
       `${more ? SYSTEM_MORE : SYSTEM} Today is ${today}. Your training data is out of date; when the reference text below ` +
       `covers the question, trust it over your memory. Never mention the reference text.` + (context ? ` ${GROUNDED}` : "") + (context ? `\n\nReference (live Wikipedia):\n${context}` : "");
     const messages = [
-      { role: "system", content: system },
+      { role: "system", content: system() },
       ...turns.flatMap((t) => [
         { role: "user", content: `${t.q} /no_think` },
         { role: "assistant", content: t.a },
@@ -763,7 +771,13 @@ async function handle(req, env, ctx) {
     // When the second model will run anyway (a date, a number, a changing fact), it starts now, beside the first:
     // same calls, but the slow one no longer waits for the other (p50 went over 2 s with them in a row).
     const early = !more && needsSecondModel(q) && !overBudget(counts) ? askCounted(GEMMA) : null;
-    const groq = env.GROQ_KEY ? await askGroq() : null;
+    let groq = env.GROQ_KEY ? await askGroq() : null;
+    // No answer without the reference: wait for it after all, and every model from here on gets it.
+    if (late && (groq === null || groq === "UNKNOWN")) {
+      late = await reference;
+      messages[0] = { role: "system", content: system() };
+      if (groq !== null && context) groq = await askGroq();
+    }
     mark("groq");
     if (groq === null && overBudget(counts)) return resting();
     const [first, house] = groq !== null ? [groq, "Groq"] : [await askCounted(QWEN), "Qwen"];

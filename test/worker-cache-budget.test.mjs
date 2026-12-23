@@ -490,6 +490,52 @@ test("wikipedia: a finished search with no match is asked once, a throttled one 
   assert.deepEqual(await searches(new Response(JSON.stringify({ error: { code: "ratelimited" } }), { status: 200 })), [2, 1]);
 });
 
+// Wikipedia answers after `ms`; Groq's reply depends on whether its prompt carried the reference. `prompts` records that.
+function stubSlowWiki(ms, groq) {
+  const prompts = [];
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://api.groq.com/")) {
+      const grounded = JSON.parse(init.body).messages[0].content.includes("Reference (live Wikipedia)");
+      prompts.push(grounded);
+      return groqSays(groq(grounded));
+    }
+    await new Promise((ok) => setTimeout(ok, ms));
+    return new Response(JSON.stringify({ batchcomplete: true, query: { pages: [{ index: 1, title: "France", extract: "France is a country. Its capital is Paris." }] } }), { status: 200 });
+  };
+  return prompts;
+}
+const slowWikiEnv = { GROQ_KEY: "k", WIKI_WAIT_MS: 10, GROQ_HEDGE_MS: 5000 };
+
+test("slow wikipedia: a settled fact is answered without it, and kept six hours", async () => {
+  const c = fakeCaches();
+  installCaches(c);
+  const prompts = stubSlowWiki(150, () => "The answer is a city.");
+  const { json } = await post("capital of france", { env: slowWikiEnv });
+  assert.equal(json.source, "Groq");
+  assert.deepEqual(prompts, [false]);
+  assert.equal(c.m.get(cacheUrl(ORIGIN, "capital of france")).headers["cache-control"], `max-age=${TTL_CACHE}`);
+});
+
+test("slow wikipedia: a date or a changing fact still waits for the reference", async () => {
+  for (const q of ["when was france founded", "president of france"]) {
+    installCaches(fakeCaches());
+    const prompts = stubSlowWiki(150, () => "Paris.");
+    await post(q, { env: slowWikiEnv });
+    assert.deepEqual(prompts, [true], q);
+  }
+});
+
+test("slow wikipedia: UNKNOWN without the reference is asked again with it", async () => {
+  const c = fakeCaches();
+  installCaches(c);
+  const prompts = stubSlowWiki(150, (grounded) => (grounded ? "Paris." : "UNKNOWN"));
+  const { json, calls } = await post("capital of france", { env: slowWikiEnv });
+  assert.equal(json.answer, "Paris.");
+  assert.deepEqual(prompts, [false, true]);
+  assert.deepEqual(calls, []);
+  assert.equal(c.m.get(cacheUrl(ORIGIN, "capital of france")).headers["cache-control"], `max-age=${TTL_STABLE}`);
+});
+
 test("groq: a slow first call gets a second copy past the hedge, and the first answer back wins", async () => {
   installCaches(fakeCaches());
   let n = 0;
