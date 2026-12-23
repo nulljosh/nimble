@@ -8,6 +8,7 @@ struct SearchView: View {
     @FocusState private var isInputFocused: Bool
     @AppStorage("whats_new_seen_version", store: NimbleStorage.defaults()) private var whatsNewSeenVersion = ""
     @State private var tries: [String] = []
+    @State private var confirmingClear = false
     /// A widget link can arrive with History or Settings in front; this brings the Ask tab back.
     var onOpenLink: () -> Void = {}
 
@@ -200,7 +201,11 @@ struct SearchView: View {
                 if tries.isEmpty { tries = Array(Set((0..<12).map { _ in state.randomSuggestion() })).prefix(4).map { $0 } }
             }
         } else {
-            RecentList(title: "RECENT", items: state.history.entries.prefix(8).map(\.q), onClear: { state.clearHistory() }, isHistory: true)
+            RecentList(title: "RECENT", items: state.history.entries.prefix(8).map(\.q), onClear: { confirmingClear = true }, isHistory: true)
+                // Clear wipes every question, on the Mac too through iCloud, so it asks first.
+                .confirmationDialog("History", isPresented: $confirmingClear, titleVisibility: .visible) {
+                    Button("Clear", role: .destructive) { state.clearHistory() }
+                }
         }
     }
 }

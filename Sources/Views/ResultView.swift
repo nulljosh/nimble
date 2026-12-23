@@ -624,10 +624,13 @@ struct RecentList: View {
                 Eyebrow(text: title)
                 Spacer()
                 if let onClear {
-                    Button("Clear", action: onClear)
-                        .font(.nimbleSmall)
-                        .foregroundStyle(Color.dim)
-                        .buttonStyle(.plain)
+                    Button(action: onClear) {
+                        Text("Clear")
+                            .font(.nimbleSmall)
+                            .foregroundStyle(Color.dim)
+                            .minimumTapTarget()
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(.bottom, 8)
@@ -644,6 +647,9 @@ struct RecentList: View {
                         .foregroundStyle(Color.text)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, size * 0.6)
+                        #if os(iOS)
+                        .frame(minHeight: 44)
+                        #endif
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
