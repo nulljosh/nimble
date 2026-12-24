@@ -72,7 +72,7 @@ Closed.
 
 ### v100 The century
 
-- [ ] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen. #81
+- [ ] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen. The short history (docs/VERSIONS.md) runs to 10.3 and What's New is seven lines. Left: the exam in 15 languages (#74), the offline score (#59), and the launch posts (#39). #81
 
 ## Open for contribution
 

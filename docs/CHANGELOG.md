@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
 - perf(worker): a question Wikipedia has no match for is no longer searched twice, which saves the 400 ms pause and the second search
 - fix(ios): What's New sums up what the versions so far bought you, with the right counts (15 languages, 14,000 offline articles)
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it

@@ -180,7 +180,8 @@ internal object Expr {
      * 10 decimal places with trailing zeros trimmed.
      */
     fun format(value: Double): String {
-        if (value.isNaN() || value.isInfinite()) return value.toString()
+        // Past 9.2e18 a Long cannot hold the whole part, and fixed() would print the wrong number.
+        if (value.isNaN() || abs(value) >= 9.2e18) return value.toString()
         if (value == round(value) && abs(value) < 1e15) {
             return value.toLong().toString()
         }

@@ -167,7 +167,7 @@ form { position: relative; }
 .hist-empty { font-size: var(--fs-17); line-height: var(--lh-md); color: var(--text-mid); margin-top: var(--space-5); text-align: center; }
 .hist-list { list-style: none; border-top: 1px solid var(--line); }
 .hist-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
-.hist-ask { flex: 1; min-width: 0; min-height: var(--tap); padding: var(--space-3) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.hist-ask { flex: 1; min-width: 0; min-height: var(--tap); padding: var(--space-3) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .hist-ask:hover .hist-q { text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
 .hist-text { display: block; flex: 1; min-width: 0; }
 .hist-q { display: block; font-size: var(--fs-15); line-height: var(--lh-md); color: var(--text); overflow-wrap: anywhere; }
@@ -210,6 +210,8 @@ form { position: relative; }
 .card .disagree-answer, .disagree-answer { font-size: var(--fs-22); line-height: var(--lh-lg); color: var(--text); margin: 0; }
 .card .disagree-model, .disagree-model { font-size: var(--fs-13); line-height: var(--lh-md); color: var(--text-mid); margin: var(--space-1) 0 0; }
 .card .thinking p { font-size: var(--fs-17); color: var(--text-mid); }
+/* Arabic and Hebrew: each question and answer takes its direction from its own first letter. */
+.card p, .card h3, .card li, .mockup-big, .news a, .chips button, .recent-list button, .hist-q, .hist-snip { unicode-bidi: plaintext; }
 /* Consent: the question is the headline, the explanation reads as body copy. */
 
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-5); }
@@ -227,7 +229,7 @@ form { position: relative; }
 .recent-head button:hover { color: var(--text); }
 .recent-list { list-style: none; }
 .recent-list button {
-  display: block; width: 100%; min-height: 44px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none;
+  display: block; width: 100%; min-height: 44px; text-align: start; border: 0; border-bottom: 1px solid var(--line); background: none;
   font: inherit; font-size: var(--fs-17); color: var(--text-mid); padding: var(--space-3) 0; cursor: pointer;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -256,7 +258,7 @@ form { position: relative; }
   <form id="f" autocomplete="off">
     <label class="field">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="color:var(--yellow-deep)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="q" type="text" enterkeyhint="go" aria-label="Ask Nimble" data-i18n-aria-label="Ask Nimble" placeholder="define nimble" autofocus spellcheck="false">
+      <input id="q" type="text" dir="auto" enterkeyhint="go" aria-label="Ask Nimble" data-i18n-aria-label="Ask Nimble" placeholder="define nimble" autofocus spellcheck="false">
       <button class="go" type="submit" data-i18n="Ask">Ask</button>
     </label>
   </form>
