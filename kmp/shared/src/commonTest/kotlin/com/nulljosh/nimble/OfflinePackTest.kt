@@ -22,6 +22,17 @@ class OfflinePackTest {
     """.trimIndent()
 
     @Test
+    fun indexOffersOnlyListedTopics() {
+        val old = assertNotNull(parsePackIndex("""{"version":1,"bytes":30}"""))
+        assertEquals(emptyList(), old.offered(null))
+        assertEquals(30L, old.bytesFor("science"))
+        val index = assertNotNull(parsePackIndex("""{"bytes":30,"topics":{"science":{"file":"s.json.gz","bytes":10,"count":2}}}"""))
+        assertEquals(listOf("science"), index.offered(null))
+        assertEquals(10L, index.bytesFor("science"))
+        assertEquals(30L, index.bytesFor(null))
+    }
+
+    @Test
     fun capitalOfFranceAnswersFromThePack() {
         val pack = assertNotNull(OfflinePack.parse(fixture))
         val hit = assertNotNull(pack.answer("capital of france"))
