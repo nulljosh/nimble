@@ -43,17 +43,9 @@ struct PreferencesView: View {
             .tint(Color.text) // the yellow accent on white fails 4.5:1 for text buttons
 
             Section {
-                Toggle("Offline Math", isOn: Binding(
-                    get: { state.mathEnabled },
-                    set: { state.mathEnabled = $0; state.savePreferences() }
-                ))
                 Toggle("Private mode", isOn: Binding(
                     get: { state.privateMode },
                     set: { state.privateMode = $0; state.savePreferences() }
-                ))
-                Toggle("Default Suggestions", isOn: Binding(
-                    get: { state.defaultSuggestions },
-                    set: { state.defaultSuggestions = $0; state.savePreferences() }
                 ))
             } header: { SectionHeader("Preferences") }
 

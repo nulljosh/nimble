@@ -13,7 +13,7 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 
 - [x] Liam Blaine's feedback (mail 2026-10-12): the accent colour saves, a used-up free AI says so, and a background article is labelled as background. Fixed in 5.18.1, live on iPhone since 9.4.4. #98
 - [x] Remove the mascot picker (Bulb/Fen). One mascot, no choice. 2026-12-18, web live, in the next store build. #96
-- [ ] Simplify Settings, fewer questions for the user. The accent picker is at the bottom on iPhone and Mac, and the mascot picker is gone (2026-12-18). #94
+- [ ] Simplify Settings, fewer questions for the user. The accent picker is first in Settings on iPhone and Mac (#124), and the mascot picker is gone (2026-12-18). iPhone Preferences keeps only Private mode; Offline Math and Default Suggestions are off the iPhone screen and keep their saved values. #94
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
 - [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
 - [x] Home screen: what can be improved? A code read (2026-12-22; the screenshot is not in the repo) found that Clear deleted all history on one tap, and that Clear and the question rows were too small to tap easily. Fixed on iPhone, in the next store build. #105
