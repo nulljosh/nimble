@@ -111,7 +111,8 @@ h3 { font-size: var(--fs-17); font-weight: 600; margin-bottom: var(--space-1); }
 .rules ul { list-style: none; }
 .rules li { padding: var(--space-3) 0 var(--space-3) var(--space-6); position: relative; border-bottom: 1px solid var(--line); }
 .rules li::before { position: absolute; left: 0; top: 10px; font-weight: 700; }
-.rules .do li::before { content: "Yes"; font-size: var(--fs-13); color: var(--yellow-deep); }
+/* The bulb yellow on white is too faint for text, so "Yes" takes ink, as the stats do on index.html. */
+.rules .do li::before { content: "Yes"; font-size: var(--fs-13); color: var(--text); }
 .rules .dont li::before { content: "No"; font-size: var(--fs-13); color: var(--text-mid); }
 .rules .do li { padding-left: var(--space-7); }
 .rules .dont li { padding-left: var(--space-7); }
