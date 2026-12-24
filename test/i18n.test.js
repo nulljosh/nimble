@@ -26,6 +26,22 @@ for (const lng of locales) {
   });
 }
 
+test("Arabic and Hebrew carry every master key, with the same {slots}, and are cached offline", () => {
+  const rtl = JSON.parse(fs.readFileSync(path.join(root, "i18n/rtl.json"), "utf8"));
+  const sw = fs.readFileSync(path.join(root, "docs/sw.js"), "utf8");
+  const braces = (t) => (t.match(/\{[a-z]+\}/g) || []).sort().join(",");
+  for (const l of ["ar", "he"]) {
+    const d = load(l);
+    assert.deepEqual(Object.keys(d), keys, l);
+    for (const k of keys) {
+      assert.ok(d[k].trim(), `${l} has an empty "${k}"`);
+      assert.equal(d[k], rtl[k][l], `${l} "${k}" is stale, run node scripts/i18n-gen.mjs`);
+      assert.equal(braces(d[k]), braces(k), `${l} "${k}" slots`);
+    }
+    assert.ok(sw.includes(`locales/${l}.json`), l);
+  }
+});
+
 test("locales are generated from the master, not hand edited", () => {
   const en = load("en");
   for (const k of keys) assert.equal(en[k], master[k].en);
