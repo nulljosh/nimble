@@ -33,7 +33,8 @@ Closed.
 
 - [ ] The offline pack grows from 14,000 to 50,000 articles under 15 MB. One CI run fits about 14,000 in its two hours, so this needs a split build. #57
 - [ ] An on-device model clears 90% of the exam, then answers from the pack with no network. Apple's scored 87% alone on 2026-10-18 and 75% with a raw Wikipedia reference, so it stays the offline fallback. #26 #58
-- [ ] Offline exam on every platform. 72 of 154 with 3 wrong on web, Kotlin and Apple (2026-10-20). Left: raise the score. #59
+- [x] Offline exam scored on every platform. 72 of 154 with 3 wrong on web, Kotlin and Apple (2026-10-20); the runs and the title rule behind them are written up in docs/BENCHMARK.md. #59
+- [ ] Raise the offline score past 72 of 154, and take the exam in real airplane mode on an iPhone rather than with the network stubbed out.
 - [ ] Packs by topic (science, history, geography), so a phone carries what it needs. #60
 
 ### v41-v50 Follow-ups: a short conversation, kept on the device
