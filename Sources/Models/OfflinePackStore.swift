@@ -35,11 +35,12 @@ final class OfflinePackStore {
     /// Left behind by `remove()`, so a pack the user deleted never comes back on its own.
     private var removedMarker: URL { directory.appendingPathComponent("offline-pack-removed") }
 
-    /// Reads a pack already on disk. The decode runs off the main thread.
-    func load() {
+    /// Reads a pack already on disk. The decode runs off the main thread; await the returned task to use it at once.
+    @discardableResult
+    func load() -> Task<Void, Never>? {
         let url = fileURL
-        guard FileManager.default.fileExists(atPath: url.path) else { return }
-        Task.detached(priority: .utility) {
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return Task.detached(priority: .utility) {
             let loaded = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode(OfflinePack.File.self, from: $0) }
             await MainActor.run { [weak self] in
                 guard let self, let loaded else { return }
