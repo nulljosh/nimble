@@ -66,11 +66,12 @@ strong { color: var(--dark); }
   device fingerprint, no location, no contacts, no history of what you asked before.</p>
 
   <h2>What is kept</h2>
-  <p>The answering service keeps no log of who asked what. Three things live there briefly, and none is linked to a person:</p>
+  <p>The answering service keeps no log of who asked what. These live there, and none is linked to a person:</p>
   <ul>
     <li>A cached answer for a question, keyed by the question's text alone, kept for up to six hours (one hour for anything time-sensitive) so a repeat question costs nothing.</li>
     <li>A daily count of how many AI calls and cache hits it served, as numbers only, so the free AI lasts the day.</li>
     <li>A short-lived count of requests per network address, purely to enforce a rate limit. It expires on its own.</li>
+    <li>If you make a free API key at nimble.jaybulb.com/keys, a scrambled copy of it (a SHA-256 hash), so the service can recognise the key. The key itself is shown to you once and never stored. Revoke the key on the same page and the copy is deleted.</li>
   </ul>
   <p>Your recent searches, their answers and your settings are stored on your device. On iPhone and Mac,
   recent searches also sync between your own devices through your iCloud account. Clear them in History, or delete the app to remove them.</p>
