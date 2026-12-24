@@ -3,12 +3,13 @@
 // exposes t(key, vars) for dynamic strings. Keys are the English literal, so a missing
 // key or a failed load just leaves the English on the page. ?lang=fr overrides for one visit.
 (function () {
-  const SUPPORTED = ["en", "fr", "es", "zh", "pa", "de", "pt", "hi", "ja", "it", "ko", "ru", "nl", "tr", "pl", "ar", "he"];
+  const SUPPORTED = ["en", "fr", "es", "zh", "pa", "de", "pt", "hi", "ja", "it", "ko", "ru", "nl", "tr", "pl",
+    "uk", "sv", "da", "fi", "cs", "sk", "ro", "hu", "el", "bg", "hr", "id", "vi", "th", "bn", "ar", "he"];
   const RTL = ["ar", "he"];
   const FALLBACK = "en";
   const ATTRS = ["aria-label", "title", "placeholder"];
-  // Some browsers still report Hebrew by its old code, "iw".
-  const pick = (v) => (v || "").slice(0, 2).toLowerCase().replace("iw", "he");
+  // The whole language part, not two letters: "fil-PH" is Filipino, not Finnish. Some browsers still call Hebrew "iw".
+  const pick = (v) => (v || "").split(/[-_]/)[0].toLowerCase().replace(/^iw$/, "he");
   let stored = null;
   try { stored = localStorage.getItem("nimble.lang"); } catch (e) {}
   const asked = pick(new URLSearchParams(location.search).get("lang"));

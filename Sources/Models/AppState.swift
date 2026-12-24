@@ -170,6 +170,11 @@ final class AppState {
         askingAIConsent = p.aiConsent == nil && !QASandbox.launch
         cardShape = p.cardShape ?? "wide"
         privateMode = p.privateMode ?? false
+        #if os(iOS)
+        // Their switches are gone from iPhone Settings, so a saved "off" could never be turned back on.
+        mathEnabled = true
+        defaultSuggestions = true
+        #endif
         if movedKey { savePreferences() }
     }
 
