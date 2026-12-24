@@ -4,6 +4,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.timeout
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -124,6 +126,15 @@ class AnswerClient(
         // The Cloudflare Worker holds the key; nothing secret ships in the app.
         private const val PROXY = "https://nimble-answers.trommatic.workers.dev"
 
+        // The proxy can run up to three models and take 10 s or more: 15 s, the same as Swift and PROXY_TIMEOUT_MS on the web.
+        private const val PROXY_TIMEOUT_MS = 15_000L
+
+        // The socket limit is set too, or Android's OkHttp gives up on a silent connection after its own 10 s.
+        private fun HttpRequestBuilder.proxyTimeout() = timeout {
+            requestTimeoutMillis = PROXY_TIMEOUT_MS
+            socketTimeoutMillis = PROXY_TIMEOUT_MS
+        }
+
         private val lenientJson = Json { ignoreUnknownKeys = true; isLenient = true }
 
         fun defaultClient(): HttpClient = HttpClient {
@@ -240,6 +251,7 @@ class AnswerClient(
         return runCatchingNull {
             val res = http.post(PROXY) {
                 contentType(ContentType.Application.Json)
+                proxyTimeout()
                 setBody(ProxyBody(input, more = true))
             }
             moreAnswer(res.bodyAsText())
@@ -266,6 +278,7 @@ class AnswerClient(
     private suspend fun gemma(input: String, aiFailures: MutableList<String>): Answer? = runCatchingNull {
         val res = http.post(PROXY) {
             contentType(ContentType.Application.Json)
+            proxyTimeout()
             setBody(ProxyBody(input, turns = turns.list()))
         }
         val body = res.bodyAsText()
