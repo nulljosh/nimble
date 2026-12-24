@@ -296,7 +296,7 @@ a:hover { text-decoration: underline; }
 .news { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
 .news li { line-height: var(--lh-md); }
 .news a { color: inherit; text-decoration: underline; text-decoration-color: var(--panel-gold); text-underline-offset: 3px; }
-.news-src { display: block; font-size: var(--fs-13); opacity: .75; margin-top: var(--space-1); }
+.news-src { display: block; font-size: var(--fs-13); color: var(--text-mid); margin-top: var(--space-1); }
 .market-title { font-size: var(--fs-15); line-height: var(--lh-md); color: var(--text-mid); margin: 0; }
 .market-price { font-size: var(--fs-22); line-height: var(--lh-lg); font-weight: var(--fw-semibold); margin: var(--space-1) 0 0; }
 .market-change { font-size: var(--fs-15); line-height: var(--lh-md); color: var(--text-mid); margin: var(--space-1) 0 0; }
@@ -325,7 +325,7 @@ a:hover { text-decoration: underline; }
 .news li.has-thumb { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-3); align-items: start; }
 .news-thumb { width: 56px; height: 56px; border-radius: var(--radius); object-fit: cover; background: var(--bg2); opacity: 0; transition: opacity .25s ease; }
 .news-thumb.on { opacity: 1; }
-.why { margin-top: var(--space-4); font-size: var(--fs-13); opacity: .85; }
+.why { margin-top: var(--space-4); font-size: var(--fs-13); color: var(--text-mid); }
 .why summary { display: inline-block; cursor: pointer; padding-block: var(--tap-pad); margin-block: calc(var(--tap-pad) * -1); list-style: none; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
 .why summary::-webkit-details-marker { display: none; }
 .why.steps ol { margin: var(--space-2) 0 0; padding: 0; list-style: none; counter-reset: step; }
@@ -663,7 +663,7 @@ footer .foot-story img { animation: flit-bob 2.4s ease-in-out infinite alternate
 </form>
 <style>
 .jb-signup{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;max-width:460px;margin:0 auto;padding:var(--space-8) var(--gutter);font:inherit;color:inherit}
-.jb-signup label{flex-basis:100%;text-align:center;opacity:.7}
+.jb-signup label{flex-basis:100%;text-align:center;color:var(--text-mid)}
 .jb-signup input[type=email]{min-height:var(--control);border-radius:var(--radius-pill)!important;padding-inline:var(--space-5)!important;flex:1;min-width:200px;padding:var(--space-3) var(--space-3);border:1px solid currentColor;border-radius:var(--radius);background:transparent;color:inherit;font:inherit}
 .jb-signup button{min-height:var(--control);border-radius:var(--radius-pill)!important;padding-inline:var(--space-5)!important;padding:var(--space-3) var(--space-4);border:1px solid currentColor;border-radius:var(--radius);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .jb-hp{position:absolute;left:-9999px;width:1px;height:1px}
