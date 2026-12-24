@@ -29,7 +29,7 @@ enum NimbleTheme: String, CaseIterable, Codable {
         }
     }
 
-    /// The accent as text, links and the selected tab. Light mode gets a deep shade that reads on the cream
+    /// The accent as text, links and the selected tab. Light mode gets a deep shade that reads on the white
     /// (at least 4.5:1); dark mode keeps the bright color. Fills keep `color`.
     var ink: Color {
         switch self {

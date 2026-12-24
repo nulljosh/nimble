@@ -92,7 +92,7 @@ struct SearchView: View {
         .frame(width: 660)
         .fixedSize(horizontal: false, vertical: true)
         .background(Color.bg)
-        // Follows the system appearance; the cream palette adapts with it.
+        // Follows the system appearance; the white and grey palette adapts with it.
         .preferredColorScheme(state.theme.colorScheme)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.hairline, lineWidth: 1))
