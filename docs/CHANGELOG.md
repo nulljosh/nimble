@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
+- fix(worker): a question in another language is answered in that language, and an answer written only in Chinese, Japanese, Korean, Russian, Hindi or Punjabi letters is no longer thrown away
+- feat(web): 32 languages, up from 15. New: Arabic and Hebrew, with the page laid out right to left, Ukrainian, Swedish, Danish, Finnish, Czech, Slovak, Romanian, Hungarian, Greek, Bulgarian, Croatian, Indonesian, Vietnamese, Thai and Bengali
 - perf(worker): a question Wikipedia has no match for is no longer searched twice, which saves the 400 ms pause and the second search
 - fix(ios): What's New sums up what the versions so far bought you, with the right counts (15 languages, 14,000 offline articles)
 - feat(ios): a 3 second opening animation, the lightbulb coming on. A tap skips it

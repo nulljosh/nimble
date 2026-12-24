@@ -9,6 +9,10 @@ struct WatchAsk: View {
     @State private var answer: String?
     @State private var loading = false
     @State private var holding: String?
+    /// The credit under an answer from the offline pack (CC BY-SA asks for it). Nil for every other answer.
+    @State private var credit: String?
+    /// The same offline Wikipedia pack as the iPhone. Read from disk only when the network has no answer, to save memory.
+    @State private var offlinePack = OfflinePackStore()
     private let engine = QueryEngine()
 
     private let recipient = "Nimble's answer service (open models from OpenAI, Alibaba and Google, run on Groq and Cloudflare)"
@@ -29,6 +33,7 @@ struct WatchAsk: View {
                             .font(.body)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityLabel("Answer: \(answer)")
+                        if let credit { Text(credit).font(.footnote).foregroundStyle(.secondary) }
                         // Listen: the watch's own voice reads the answer; a second tap stops it.
                         let listening = Speaker.shared.speaking == answer
                         Button(listening ? String(localized: "Stop") : String(localized: "Listen")) { Speaker.shared.toggle(answer) }
@@ -39,6 +44,15 @@ struct WatchAsk: View {
             .padding(.horizontal, 4)
         }
         .navigationTitle("Nimble")
+        // Fetched once without a tap, as on iPhone, and never over cellular or in Low Data Mode. A failure waits for the
+        // next launch. No NWPathMonitor here: watchOS does not report a path to ordinary apps, so the session refuses.
+        .task {
+            guard !QASandbox.launch else { return }
+            let config = URLSessionConfiguration.default
+            config.allowsExpensiveNetworkAccess = false
+            config.allowsConstrainedNetworkAccess = false
+            await OfflinePackStore(session: URLSession(configuration: config)).downloadByDefault()
+        }
         // QA hook, like the other apps: `-shot "question"` asks it on launch so a screenshot can show an answer.
         .onAppear {
             let args = ProcessInfo.processInfo.arguments
@@ -65,8 +79,9 @@ struct WatchAsk: View {
         guard !text.isEmpty else { return }
         Speaker.shared.stop()  // a new question stops the last answer's reading
         answer = nil
+        credit = nil
         // Same first step as AppState.performQuery on iPhone and Mac: units, math, graphs, time zones and constants,
-        // all offline and instant. The offline exam runs this same chain. The offline pack is not on the watch yet.
+        // all offline and instant. The offline exam runs this same chain.
         if let local = engine.localAnswer(text) {
             answer = local.copyText ?? String(localized: "No answer")
             return
@@ -82,8 +97,20 @@ struct WatchAsk: View {
         Task {
             var result = card ? await engine.card(text) : nil
             if result == nil { result = await engine.query(text, useLLM: consent == 1) }
-            answer = result?.copyText ?? String(localized: "No answer")
+            // Nothing from the network (offline, most often): the offline pack answers, when it is on the watch.
+            if case .error? = result, let hit = await packAnswer(text) {
+                answer = hit.text
+                let asOf = OfflinePack.asOfLabel(hit.builtAt).map { " · as of \($0)" } ?? ""
+                credit = "Offline pack · Wikipedia (CC BY-SA)" + asOf
+            } else {
+                answer = result?.copyText ?? String(localized: "No answer")
+            }
             loading = false
         }
+    }
+
+    private func packAnswer(_ text: String) async -> OfflinePack.Answer? {
+        if offlinePack.pack == nil { await offlinePack.load()?.value }
+        return offlinePack.answer(text)
     }
 }

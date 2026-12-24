@@ -4,7 +4,8 @@ const fs = require("node:fs"), path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const master = JSON.parse(fs.readFileSync(path.join(root, "i18n/strings.json"), "utf8"));
-const { locales } = master._meta;
+const { locales, webLocales } = master._meta;
+const web = [...locales, ...webLocales];
 const keys = Object.keys(master).filter(k => k !== "_meta");
 const load = lng => JSON.parse(fs.readFileSync(path.join(root, "docs/locales", lng + ".json"), "utf8"));
 
@@ -12,7 +13,15 @@ test("the house locale set is there", () => {
   for (const l of ["en", "fr", "es", "zh", "pa", "de", "pt", "hi", "ja", "it", "ko", "ru", "nl", "tr", "pl"]) assert.ok(locales.includes(l), l);
 });
 
-for (const lng of locales) {
+test("the web has 32 languages, and the runtime offers each one", () => {
+  const all = [...web, "ar", "he"]; // these two come from i18n/rtl.json
+  assert.equal(new Set(all).size, 32);
+  const js = fs.readFileSync(path.join(root, "docs/i18n.js"), "utf8");
+  const supported = JSON.parse(js.match(/SUPPORTED = (\[[^\]]+\])/)[1]);
+  assert.deepEqual([...supported].sort(), all.sort());
+});
+
+for (const lng of web) {
   test(`${lng} has every master key, none empty`, () => {
     const d = load(lng);
     for (const k of keys) {
@@ -20,11 +29,27 @@ for (const lng of locales) {
       assert.ok(d[k].trim().length > 0, `${lng} has an empty "${k}"`);
     }
   });
-  test(`${lng} keeps the {s} slots the English has`, () => {
+  test(`${lng} keeps the {s} and {n} slots the English has`, () => {
     const d = load(lng);
-    for (const k of keys) assert.equal(d[k].includes("{s}"), k.includes("{s}"), `${lng} "${k}"`);
+    for (const k of keys) for (const s of ["{s}", "{n}"]) assert.equal(d[k].includes(s), k.includes(s), `${lng} "${k}"`);
   });
 }
+
+test("Arabic and Hebrew carry every master key, with the same {slots}, and are cached offline", () => {
+  const rtl = JSON.parse(fs.readFileSync(path.join(root, "i18n/rtl.json"), "utf8"));
+  const sw = fs.readFileSync(path.join(root, "docs/sw.js"), "utf8");
+  const braces = (t) => (t.match(/\{[a-z]+\}/g) || []).sort().join(",");
+  for (const l of ["ar", "he"]) {
+    const d = load(l);
+    assert.deepEqual(Object.keys(d), keys, l);
+    for (const k of keys) {
+      assert.ok(d[k].trim(), `${l} has an empty "${k}"`);
+      assert.equal(d[k], rtl[k][l], `${l} "${k}" is stale, run node scripts/i18n-gen.mjs`);
+      assert.equal(braces(d[k]), braces(k), `${l} "${k}" slots`);
+    }
+    assert.ok(sw.includes(`locales/${l}.json`), l);
+  }
+});
 
 test("locales are generated from the master, not hand edited", () => {
   const en = load("en");
@@ -41,7 +66,7 @@ test("every data-i18n key in the pages exists in the master", () => {
 test("the offline shell caches the runtime and every locale", () => {
   const sw = fs.readFileSync(path.join(root, "docs/sw.js"), "utf8");
   assert.match(sw, /"i18n\.js"/);
-  for (const l of locales) assert.ok(sw.includes(`locales/${l}.json`), l);
+  for (const l of web) assert.ok(sw.includes(`locales/${l}.json`), l);
 });
 
 // Android and desktop read the same master through a generated Kotlin table (scripts/i18n-gen.mjs).

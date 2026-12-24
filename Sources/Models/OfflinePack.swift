@@ -1,6 +1,6 @@
 import Foundation
 
-/// The offline Wikipedia pack: the opening sentences of 14,000 English articles.
+/// The offline Wikipedia pack: the opening sentences of at least 14,000 English articles.
 /// A port of the pack lookup in docs/engine.js (packTokens, packHits, packText, packAnswer). Same scores, same
 /// thresholds, same sentence breaks, so the web, iPhone and Mac give the same answer from the same pack.
 /// Format and license: docs/pack/README.md.

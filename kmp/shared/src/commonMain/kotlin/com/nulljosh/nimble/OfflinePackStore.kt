@@ -1,5 +1,8 @@
 package com.nulljosh.nimble
 
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
 /**
  * The downloaded pack on this device. The app fetches it once by default; Settings removes it or fetches it again.
  * Null from [platformOfflinePackStore] on platforms without offline answers yet (the section is then hidden).
@@ -8,8 +11,14 @@ interface OfflinePackStore {
     /** The installed pack, or null when none is downloaded. Read once, then kept in memory until [remove]. */
     suspend fun load(): OfflinePack?
 
-    /** The pack's size in bytes as the server lists it, or null when the list cannot be reached. */
-    suspend fun remoteBytes(): Long?
+    /** The server's list of packs and their sizes, or null when it cannot be reached. */
+    suspend fun remoteIndex(): PackIndex?
+
+    /** The chosen topic pack, or null for everything. One pack is kept at a time; [download] fetches this one. */
+    var topic: String?
+
+    /** The topic of the pack on this device, or null for everything. */
+    fun installedTopic(): String?
 
     /**
      * Fetches, gunzips, checks and stores the pack. [onProgress] gets bytes so far and the total (or -1 when unknown).
@@ -30,6 +39,26 @@ interface OfflinePackStore {
 /** The pack's public address: the same file the web and Mac/iPhone apps read. */
 const val OFFLINE_PACK_URL = "https://nimble.jaybulb.com/pack/wikipedia-top-v1.json.gz"
 const val OFFLINE_PACK_INDEX_URL = "https://nimble.jaybulb.com/pack/index.json"
+
+/** The topic packs the builder can write. index.json says which of them exist. */
+val PACK_TOPICS = listOf("science", "history", "geography")
+
+/** index.json: the full pack's size, and each topic pack's file and size. */
+@Serializable
+data class PackIndex(val bytes: Long? = null, val topics: Map<String, PackTopic> = emptyMap()) {
+    /** The topics to offer: those listed, plus the chosen one. Empty when none is listed. */
+    fun offered(chosen: String?): List<String> =
+        if (PACK_TOPICS.none { it in topics }) emptyList() else PACK_TOPICS.filter { it in topics || it == chosen }
+
+    fun bytesFor(topic: String?): Long? = topics[topic]?.bytes ?: bytes
+}
+
+@Serializable
+data class PackTopic(val file: String, val bytes: Long? = null)
+
+private val indexJson = Json { ignoreUnknownKeys = true }
+
+fun parsePackIndex(text: String): PackIndex? = runCatching { indexJson.decodeFromString<PackIndex>(text) }.getOrNull()
 
 /** True when the device has a network connection. Offline answers take over when it does not. */
 expect fun networkAvailable(): Boolean

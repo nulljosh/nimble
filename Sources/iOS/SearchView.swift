@@ -63,7 +63,7 @@ struct SearchView: View {
             .onChange(of: state.askingAIConsent) { _, asking in if asking { isInputFocused = false } }
             // New question puts the caret back in the field.
             .onChange(of: state.focusRequest) { _, _ in isInputFocused = true }
-            // Untitled bar, painted cream: it carries only the New question pencil, top right, once there is an answer.
+            // Untitled bar, painted white: it carries only the New question pencil, top right, once there is an answer.
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color.bg, for: .navigationBar)
@@ -83,7 +83,7 @@ struct SearchView: View {
             }
             // Light/dark follows the system, like the web app; the theme is only the accent.
             // Painted here, on the content: the NavigationStack's own system background
-            // sits above a background set on the stack and turned the cream white.
+            // sits above a background set on the stack and hid it.
             .background(Color.bg.ignoresSafeArea())
         }
         .preferredColorScheme(state.theme.colorScheme)

@@ -66,8 +66,18 @@ class AndroidOfflinePackStore(context: Context, private val http: HttpClient) : 
     private val file = File(dir, "wikipedia-top-v1.json")
     /** Left by [remove], so a pack the user deleted never comes back on its own. */
     private val removed = File(dir, "removed")
+    /** The installed pack's topic, or with no pack yet the chosen one. Empty means everything. */
+    private val topicFile = File(dir, "topic")
     private val downloading = Mutex()
     @Volatile private var cached: OfflinePack? = null
+
+    @Volatile override var topic: String? = installedTopic()
+        set(value) {
+            field = value
+            if (!file.exists()) { dir.mkdirs(); topicFile.writeText(value ?: "") }
+        }
+
+    override fun installedTopic(): String? = if (topicFile.exists()) topicFile.readText().ifEmpty { null } else null
 
     override suspend fun load(): OfflinePack? {
         cached?.let { return it }
@@ -77,9 +87,8 @@ class AndroidOfflinePackStore(context: Context, private val http: HttpClient) : 
         return pack
     }
 
-    override suspend fun remoteBytes(): Long? = try {
-        val text = http.get(OFFLINE_PACK_INDEX_URL).bodyAsText()
-        Regex("\"bytes\"\\s*:\\s*(\\d+)").find(text)?.groupValues?.get(1)?.toLongOrNull()
+    override suspend fun remoteIndex(): PackIndex? = try {
+        parsePackIndex(http.get(OFFLINE_PACK_INDEX_URL).bodyAsText())
     } catch (e: Exception) {
         null
     }
@@ -97,11 +106,22 @@ class AndroidOfflinePackStore(context: Context, private val http: HttpClient) : 
 
     /** One download at a time: a tap during the default download waits for it and gets the same pack. */
     override suspend fun download(onProgress: (Long, Long) -> Unit): OfflinePack =
-        downloading.withLock { load() ?: fetch(onProgress) }
+        downloading.withLock {
+            val want = topic
+            load()?.takeIf { installedTopic() == want } ?: fetch(want, onProgress)
+        }
 
-    private suspend fun fetch(onProgress: (Long, Long) -> Unit): OfflinePack {
+    private suspend fun fetch(want: String?, onProgress: (Long, Long) -> Unit): OfflinePack {
+        var name = want
+        var url = OFFLINE_PACK_URL
+        if (want != null) {
+            val index = remoteIndex() ?: error("The pack list could not be read.")
+            val listed = index.topics[want]
+            // No longer offered: fetch everything.
+            if (listed == null) name = null else url = OFFLINE_PACK_URL.substringBeforeLast('/') + "/" + listed.file
+        }
         // A 3 MB body on a slow connection can outrun the client's 8 s default, so this one request gets 2 minutes.
-        val gz: ByteArray = http.prepareGet(OFFLINE_PACK_URL) {
+        val gz: ByteArray = http.prepareGet(url) {
             timeout { requestTimeoutMillis = 120_000 }
             onDownload { sent, total -> onProgress(sent, total ?: -1L) }
         }.execute { it.readRawBytes() }
@@ -113,6 +133,8 @@ class AndroidOfflinePackStore(context: Context, private val http: HttpClient) : 
             tmp.writeText(text)
             if (!tmp.renameTo(file)) { tmp.copyTo(file, overwrite = true); tmp.delete() }
             removed.delete()
+            topicFile.writeText(name ?: "")
+            if (topic == want) topic = name
             cached = pack
             pack
         }

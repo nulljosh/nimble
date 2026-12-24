@@ -17,6 +17,23 @@
       "nl",
       "tr",
       "pl"
+    ],
+    "webLocales": [
+      "uk",
+      "sv",
+      "da",
+      "fi",
+      "cs",
+      "sk",
+      "ro",
+      "hu",
+      "el",
+      "bg",
+      "hr",
+      "id",
+      "vi",
+      "th",
+      "bn"
     ]
   },
   "Ask anything.": {
