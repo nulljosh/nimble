@@ -55,7 +55,7 @@ Closed.
 
 ### v71-v80 Developers: the engine as a service
 
-- [ ] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Left: the $1 unlock, which needs a payment account and a decision on what it buys. #72
+- [x] Self-serve API keys with a free tier, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Only the free tier is offered for now, so there is no $1 unlock (owner's answer, 2026-12-24). #72
 - [ ] MCP server listed in the public registries with the four tools. #73
 
 ### v81-v90 Every language, every person
