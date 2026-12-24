@@ -29,7 +29,7 @@ enum NimbleTheme: String, CaseIterable, Codable {
         }
     }
 
-    /// The accent as text, links and the selected tab. Light mode gets a deep shade that reads on the cream
+    /// The accent as text, links and the selected tab. Light mode gets a deep shade that reads on the white
     /// (at least 4.5:1); dark mode keeps the bright color. Fills keep `color`.
     var ink: Color {
         switch self {
@@ -170,6 +170,11 @@ final class AppState {
         askingAIConsent = p.aiConsent == nil && !QASandbox.launch
         cardShape = p.cardShape ?? "wide"
         privateMode = p.privateMode ?? false
+        #if os(iOS)
+        // Their switches are gone from iPhone Settings, so a saved "off" could never be turned back on.
+        mathEnabled = true
+        defaultSuggestions = true
+        #endif
         if movedKey { savePreferences() }
     }
 

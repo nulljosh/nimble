@@ -53,7 +53,7 @@ Answer pipeline:
 | `docs/engine.js` | JavaScript port of QueryEngine: tryMath, tryConvert, tryGraph, fallback to answer proxy; `listenLabel` words for the web mic |
 | `docs/sw.js` | Service worker: network first, cached shell when offline; precaches `i18n.js` and every locale |
 | `docs/i18n.js` | Web i18n runtime: picks the language (`?lang=`, saved choice, browser), swaps `data-i18n` text and `data-i18n-aria-label`/`title`/`placeholder` attributes, sets `<html lang>`, exposes `I18N.t` for dynamic strings |
-| `docs/locales/*.json` | Generated per-language strings for en, fr, es, zh, pa; never hand edited |
+| `docs/locales/*.json` | Per-language strings, 32 languages. The 15 in `_meta.locales` are generated, never hand edited; the 15 in `_meta.webLocales` are web only for now and edited here; `ar` and `he` come from `i18n/rtl.json` |
 | `docs/privacy.html` | Privacy policy: no accounts, no tracking, no data retention |
 | `docs/splash.html` | Static splash screen (used by early PWA or app opening) |
 | `docs/tokens.css` | Nimble design tokens: imports shared Jaybulb palette, adds theme aliases |
@@ -77,8 +77,9 @@ Answer pipeline:
 | `Tests/QueryEngineTests.swift` | Query evaluation: 150+ cases (arithmetic, trig, functions, edge cases) |
 | `Tests/QuickAskTests.swift` | App group round trip for the widget, plus an ImageRenderer snapshot of the menu bar quick ask |
 | `test/engine.test.js` | Node tests for JavaScript QueryEngine: math evaluation, unit conversion, currency parsing, graph expression parsing, first-sentence extraction, safe JSON fetching (offline by default, LIVE=1 for real API) |
-| `i18n/strings.json` | The one master of every UI string, keyed by the English literal, translated for en, fr, es, zh, pa |
+| `i18n/strings.json` | The master of every UI string, keyed by the English literal, translated for the 15 languages in `_meta.locales`; a new string also needs a line in each `_meta.webLocales` file in `docs/locales/` |
 | `Resources/Localizable.xcstrings` | Generated String Catalog both app targets build; `Text("literal")` resolves against it |
+| `i18n/rtl.json` | Arabic and Hebrew for the web only; the generator writes `ar.json` and `he.json` from it, and `i18n.js` mirrors the page |
 | `scripts/i18n-gen.mjs` | Zero-dependency generator: `i18n/strings.json` to `docs/locales/*.json` and `Resources/Localizable.xcstrings` |
 | `test/i18n.test.js` | Every locale has every master key with real text, markup keys exist, the offline shell caches the locales |
 | `scripts/build-site.sh` | Site assembly: copies `docs/` to `dist/` for static deployment (no bundler) |

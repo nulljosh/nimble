@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,10 +33,23 @@ import kotlinx.coroutines.launch
 /** The Offline answers section's state: what is on the device, or what the download is doing. */
 private sealed class PackUi {
     data object Checking : PackUi()
-    data class NotInstalled(val bytes: Long?) : PackUi()
+    data object NotInstalled : PackUi()
     data class Downloading(val sent: Long, val total: Long) : PackUi()
     data class Ready(val count: Int, val builtAt: String) : PackUi()
-    data object Failed : PackUi()
+    /** [installed]: an earlier pack is still on the device. */
+    data class Failed(val installed: Boolean) : PackUi()
+}
+
+@Composable
+private fun TopicRow(label: String, selected: Boolean, theme: NimbleTheme, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(vertical = 12.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(label, color = theme.text, fontSize = 16.sp)
+    }
 }
 
 @Composable
@@ -42,8 +59,17 @@ fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (Nimbl
     var ui by remember { mutableStateOf<PackUi>(PackUi.Checking) }
     var privateOn by remember { mutableStateOf(loadPrivateMode()) }
 
+    var index by remember { mutableStateOf<PackIndex?>(null) }
+    var topic by remember { mutableStateOf(store?.topic) }
+
     LaunchedEffect(store) {
-        if (store != null) ui = store.load()?.let { PackUi.Ready(it.count, it.builtAt) } ?: PackUi.NotInstalled(store.remoteBytes())
+        if (store != null) {
+            val pack = store.load()
+            if (pack != null) store.topic = store.installedTopic()
+            topic = store.topic
+            ui = pack?.let { PackUi.Ready(it.count, it.builtAt) } ?: PackUi.NotInstalled
+            index = store.remoteIndex()
+        }
     }
 
     fun download() {
@@ -54,16 +80,25 @@ fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (Nimbl
                 val pack = store.download { sent, total -> ui = PackUi.Downloading(sent, total) }
                 PackUi.Ready(pack.count, pack.builtAt)
             } catch (e: Exception) {
-                PackUi.Failed
+                PackUi.Failed(store.load() != null)
             }
+            topic = store.topic
         }
+    }
+
+    /** With no pack yet the choice is only remembered; otherwise the new pack replaces the old one. */
+    fun choose(name: String?) {
+        if (store == null || name == topic) return
+        store.topic = name
+        topic = name
+        if (ui != PackUi.NotInstalled) download()
     }
 
     fun remove() {
         store ?: return
         scope.launch {
             store.remove()
-            ui = PackUi.NotInstalled(store.remoteBytes())
+            ui = PackUi.NotInstalled
         }
     }
 
@@ -97,17 +132,36 @@ fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (Nimbl
         if (store != null) {
         Text(tr("Offline answers"), color = theme.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text(
-            tr("The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time."),
+            if (topic == null) tr("The opening lines of 14,000 Wikipedia articles, so answers work with no network. Downloaded once, on Wi-Fi. Remove them any time.")
+            else tr("The opening lines of Wikipedia articles on one topic, so answers work with no network. Remove them any time."),
             color = theme.muted,
             fontSize = 15.sp,
         )
 
+        val topics = index?.offered(topic).orEmpty()
+        if (topics.isNotEmpty() && ui != PackUi.Checking && ui !is PackUi.Downloading) {
+            Column {
+                TopicRow(tr("Everything"), topic == null, theme) { choose(null) }
+                topics.forEach { name ->
+                    val label = when (name) {
+                        "science" -> tr("Science")
+                        "history" -> tr("World history")
+                        else -> tr("Geography")
+                    }
+                    TopicRow(label, topic == name, theme) { choose(name) }
+                }
+            }
+        }
+
         when (val s = ui) {
             PackUi.Checking -> Unit
-            is PackUi.NotInstalled -> ToolButton(
-                if (s.bytes != null) tr("Download ({s})", "s" to megabytes(s.bytes)) else tr("Download"),
-                theme,
-            ) { download() }
+            PackUi.NotInstalled -> {
+                val bytes = index?.bytesFor(topic)
+                ToolButton(
+                    if (bytes != null) tr("Download ({s})", "s" to megabytes(bytes)) else tr("Download"),
+                    theme,
+                ) { download() }
+            }
             is PackUi.Downloading -> {
                 if (s.total > 0) {
                     LinearProgressIndicator(
@@ -134,13 +188,14 @@ fun SettingsScreen(store: OfflinePackStore?, theme: NimbleTheme, onTheme: (Nimbl
                 Spacer(Modifier.height(4.dp))
                 ToolButton(tr("Remove"), theme) { remove() }
             }
-            PackUi.Failed -> {
+            is PackUi.Failed -> {
                 Text(
                     tr("Download failed. Check the connection and try again."),
                     color = theme.muted,
                     fontSize = 15.sp,
                 )
                 ToolButton(tr("Download"), theme) { download() }
+                if (s.installed) ToolButton(tr("Remove"), theme) { remove() }
             }
         }
     }

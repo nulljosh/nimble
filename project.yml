@@ -165,6 +165,7 @@ targets:
       - path: Watch
       - path: Sources/Models/AIEngine.swift
       - path: Sources/Models/OfflinePack.swift
+      - path: Sources/Models/OfflinePackStore.swift
       - path: Sources/Models/Preferences.swift
       - path: Sources/Models/QASandbox.swift
       - path: Sources/Models/SharedAnswer.swift

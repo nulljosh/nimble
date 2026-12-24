@@ -26,6 +26,14 @@ const translated = (lng) => keys.filter((k) => lng === sourceLanguage || (src[k]
 console.log(`i18n-gen: ${keys.length} keys -> docs/locales/*.json`);
 for (const lng of locales) console.log(`  ${lng}: ${translated(lng)}/${keys.length} translated`);
 
+// Right-to-left locales are on the web only so far: i18n/rtl.json is {key: {ar, he}}.
+const rtl = JSON.parse(readFileSync(resolve(root, "i18n/rtl.json"), "utf8"));
+for (const lng of ["ar", "he"]) {
+  const out = Object.fromEntries(keys.filter((k) => rtl[k]?.[lng]).map((k) => [k, rtl[k][lng]]));
+  writeFileSync(resolve(outDir, `${lng}.json`), JSON.stringify(out, null, 2) + "\n");
+  console.log(`  ${lng} (web): ${Object.keys(out).length}/${keys.length} translated`);
+}
+
 // Native String Catalog. SwiftUI's key for `Text("Score: \(n)")` is "Score: %lld", so the
 // web's {n}/{s} tokens are rewritten to the printf specifiers Swift generates.
 const swiftKey = (k) => k.replace(/\{n\d*\}/g, "%lld").replace(/\{s\}/g, "%@");

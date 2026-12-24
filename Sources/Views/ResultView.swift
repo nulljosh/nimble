@@ -261,7 +261,7 @@ struct TextAnswerView: View {
                    showWrong: !state.privateMode) {
             VStack(alignment: .leading, spacing: 16) {
                 if let photo, let url = URL(string: photo.url) {
-                    // 16:9 box reserved up front, the cream placeholder until the picture loads, so nothing jumps.
+                    // 16:9 box reserved up front, the grey placeholder until the picture loads, so nothing jumps.
                     // Fill and anchor to the top: the picture covers the box and crops from the bottom, so heads stay in frame.
                     Color.clear
                         .aspectRatio(16.0 / 9.0, contentMode: .fit)
