@@ -51,6 +51,14 @@ test("Arabic and Hebrew carry every master key, with the same {slots}, and are c
   }
 });
 
+test("the Apple apps' String Catalog has Arabic and Hebrew for every key", () => {
+  const rtl = JSON.parse(fs.readFileSync(path.join(root, "i18n/rtl.json"), "utf8"));
+  const { strings } = JSON.parse(fs.readFileSync(path.join(root, "Resources/Localizable.xcstrings"), "utf8"));
+  const swift = (t) => t.replace(/\{n\d*\}/g, "%lld").replace(/\{s\}/g, "%@");
+  for (const k of keys.filter((k) => !/^Download for (Windows|Android)$/.test(k)))
+    for (const l of ["ar", "he"]) assert.equal(strings[swift(k)]?.localizations[l]?.stringUnit.value, swift(rtl[k][l]), `${l} "${k}", run node scripts/i18n-gen.mjs`);
+});
+
 test("locales are generated from the master, not hand edited", () => {
   const en = load("en");
   for (const k of keys) assert.equal(en[k], master[k].en);
