@@ -45,7 +45,7 @@ call goes straight to that vendor.
 ## The public API
 
 `POST /` takes `{q}` and returns `{answer, source, refs}`. Without a key it is 20 questions
-a minute per IP; a key from `API_KEYS` gets its own 60 a minute. Keys are issued by hand.
+a minute per IP; a free key from `nimble.jaybulb.com/keys` gets 60 a minute, shared by all free keys on one IP.
 The contract is in `docs/API.md`. `brew install nulljosh/tap/nimble` gives the CLI.
 
 ## Offline pack
