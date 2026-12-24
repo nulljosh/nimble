@@ -463,7 +463,7 @@ struct LooseText: Decodable {
     init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
         if let s = try? c.decode(String.self) { text = s }
-        else if let n = try? c.decode(Double.self) { text = n.rounded() == n ? String(Int(n)) : String(n) }
+        else if let n = try? c.decode(Double.self) { text = Int(exactly: n).map { String($0) } ?? String(n) }
         else { text = "" }
     }
 }

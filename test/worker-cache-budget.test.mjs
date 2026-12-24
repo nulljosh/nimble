@@ -66,6 +66,11 @@ test("normalize: trims, lowercases and collapses whitespace", () => {
   assert.equal(normalizeQuestion("what is"), "what is", "nothing after it, nothing folded");
   assert.equal(normalizeQuestion("who is the ceo of apple"), "who is the ceo of apple", "only a leading what is");
   assert.equal(normalizeQuestion("Who's the PM of Canada."), "who is the pm of canada");
+  // A polite opening folds away, but only in front of a question word.
+  assert.equal(normalizeQuestion("Can you tell me who wrote Hamlet?"), "who wrote hamlet");
+  assert.equal(normalizeQuestion("please tell me what's the capital of France"), "capital of france");
+  assert.equal(normalizeQuestion("do you know how far is the moon"), "how far is the moon");
+  assert.equal(normalizeQuestion("tell me a joke"), "tell me a joke");
   // Words that only start like a question word are left alone.
   assert.equal(normalizeQuestion("whatsapp founder"), "whatsapp founder");
   assert.equal(normalizeQuestion("1.5 + 2.5"), "1.5 + 2.5");

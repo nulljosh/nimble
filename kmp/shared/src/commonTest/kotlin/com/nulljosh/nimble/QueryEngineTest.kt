@@ -73,6 +73,14 @@ class QueryEngineTest {
         assertEquals("30", math("split 120 four ways"))
         assertNull(math("triple h"))
         assertEquals("22", math("twenty one plus one"))
+        assertEquals("2000001", math("two million plus one"))
+    }
+
+    // Regression: a number too long for a Long threw, and nothing caught it.
+    @Test
+    fun hugeNumberTimesAMillionDoesNotCrash() {
+        assertEquals("1.0E19", math("10000000000000 million plus 1"))
+        assertEquals("0", math("99999999999999999999 million times 0"))
     }
 
     @Test

@@ -107,15 +107,27 @@ async function vitalPages() {
   const r = await cachedGet("vital:pages", "https://en.wikipedia.org/w/api.php?action=query&list=allpages&apnamespace=4&apprefix=Vital_articles/Level_4/&apfilterredir=nonredirects&aplimit=max&format=json&formatversion=2");
   return (r.body?.query?.allpages || []).map((p) => p.title).filter((t) => !/alert|removed|draft|candidates/i.test(t));
 }
+// Topic packs: which of those pages (by the name after "Level 4/") feed each one.
+const TOPICS = {
+  science: /^(Physical sciences|Biology and health sciences|Mathematics)/,
+  history: /^History/,
+  geography: /^Geography/,
+};
+const topicTitles = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, new Set()]));
 async function vitalTitles() {
   const out = [];
   for (const page of await vitalPages()) {
+    const topic = Object.keys(TOPICS).find((k) => TOPICS[k].test(page.split("Level 4/")[1] || ""));
     let cont = "";
     for (let i = 0; i < 20; i++) {
       const url = `https://en.wikipedia.org/w/api.php?action=query&prop=links&plnamespace=0&pllimit=max&format=json&formatversion=2&titles=${encodeURIComponent(page)}${cont ? "&plcontinue=" + encodeURIComponent(cont) : ""}`;
       const r = await cachedGet(`vital:${page}:${cont}`, url);
       if (r.status !== 200) break;
-      for (const l of r.body?.query?.pages?.[0]?.links || []) out.push(l.title.replace(/ /g, "_"));
+      for (const l of r.body?.query?.pages?.[0]?.links || []) {
+        const title = l.title.replace(/ /g, "_");
+        out.push(title);
+        if (topic) topicTitles[topic].add(title);
+      }
       cont = r.body?.continue?.plcontinue || "";
       if (!cont) break;
     }
@@ -212,6 +224,7 @@ async function build() {
   const today = new Date().toISOString().slice(0, 10);
   let misses = 0, disambig = 0, failed = 0, processed = 0;
   // A batch stops itself after PACK_BUDGET_MS (default 9 minutes) so a foreground run always returns.
+  const topics = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, new Set()])); // canonical titles per topic
   const deadline = Date.now() + Number(process.env.PACK_BUDGET_MS || 9 * 60 * 1000);
   for (const title of queue) {
     if (Date.now() > deadline) { console.log("batch time budget reached"); break; }
@@ -233,13 +246,15 @@ async function build() {
   const seen = new Set();
   for (const title of pool) { // back in rank order
     const entry = fresh.has(title) ? fresh.get(title) : oldFor(title);
-    if (!entry || seen.has(entry.t)) continue;
+    if (!entry) continue;
+    for (const k in topics) if (topicTitles[k].has(title)) topics[k].add(entry.t);
+    if (seen.has(entry.t)) continue;
     seen.add(entry.t);
     entries.push(entry);
   }
   console.log(`kept ${entries.length}; fetched ${processed}, missing ${misses}, disambiguation/no extract ${disambig}, failed ${failed}`);
   // Never publish a pack that lost more than a few entries.
-  return { entries, ym, complete: entries.length >= 0.95 * Math.min(CAP, previous.size) };
+  return { entries, topics, ym, complete: entries.length >= 0.95 * Math.min(CAP, previous.size) };
 }
 
 function pack(entries, ym) {
@@ -255,7 +270,7 @@ function pack(entries, ym) {
   return gzipSync(Buffer.from(JSON.stringify(obj)), { level: 9 });
 }
 
-const { entries, ym, complete } = await build();
+const { entries, topics, ym, complete } = await build();
 if (!complete) {
   // Too many entries lost: nothing is written. The cache holds the progress; run again to continue.
   console.log(`not done: only ${entries.length} entries. Run again to resume from the cache.`);
@@ -274,9 +289,23 @@ if (gz.length >= SIZE_BUDGET) {
   console.log(`over budget; trimmed to ${n} entries, ${(gz.length / 1024 / 1024).toFixed(2)} MB`);
 }
 mkdirSync(OUT_DIR, { recursive: true });
-const tmp = OUT + ".tmp";
-writeFileSync(tmp, gz);
-renameSync(tmp, OUT);
+function write(path, data) {
+  writeFileSync(path + ".tmp", data);
+  renameSync(path + ".tmp", path);
+}
+write(OUT, gz);
+// Topic packs: the same entries and format, cut down to one subject, in the same order.
+const topicIndex = {};
+for (const [name, titles] of Object.entries(topics)) {
+  const subset = entries.filter((e) => titles.has(e.t));
+  if (!subset.length) { console.log(`topic ${name}: no entries, not written`); continue; }
+  const file = `wikipedia-${name}-v1.json.gz`;
+  const data = pack(subset, ym);
+  write(join(OUT_DIR, file), data);
+  topicIndex[name] = { file, bytes: data.length, count: subset.length };
+  console.log(`topic ${name}: ${subset.length} entries, ${data.length} bytes`);
+}
 // index.json: the small file the app reads to label the download size, without fetching the pack.
-writeFileSync(join(OUT_DIR, "index.json"), JSON.stringify({ version: 1, file: "wikipedia-top-v1.json.gz", bytes: gz.length, count: entries.length, builtAt: new Date().toISOString().slice(0, 10), pageviews: ym }, null, 2) + "\n");
+// The full pack's "bytes" stays ahead of "topics": the Android app reads the first one it finds.
+write(join(OUT_DIR, "index.json"), JSON.stringify({ version: 1, file: "wikipedia-top-v1.json.gz", bytes: gz.length, count: entries.length, builtAt: new Date().toISOString().slice(0, 10), pageviews: ym, topics: topicIndex }, null, 2) + "\n");
 console.log(`wrote ${OUT}: ${entries.length} entries, ${gz.length} bytes`);

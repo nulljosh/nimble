@@ -240,6 +240,13 @@ final class QueryEngineTests: XCTestCase {
         XCTAssertNil(engine.evaluateMath("* 4"))
     }
 
+    // Regression: the number times a million overflowed Int, crashing the app.
+    func testHugeNumberTimesAMillionDoesNotCrash() {
+        XCTAssertEqual(engine.evaluateMath("two million plus one"), "2000001")
+        XCTAssertEqual(engine.evaluateMath("10000000000000 million plus 1"), "10000000000000000000")
+        XCTAssertEqual(engine.evaluateMath("99999999999999999999 million times 0"), "0")
+    }
+
     func testValidExpressionsStillEvaluate() {
         XCTAssertEqual(engine.evaluateMath("2 + 2"), "4")
         XCTAssertEqual(engine.evaluateMath("2 x 3"), "6")

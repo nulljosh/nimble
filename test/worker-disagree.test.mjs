@@ -2,7 +2,7 @@
 // answer route is tested with Wikipedia and both models stubbed: a clash adds disagree and alts, and no photo.
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { agree, disagreement, groundedBy } from "../worker/worker.js";
+import worker, { agree, disagreement, groundedBy, groundedNow } from "../worker/worker.js";
 
 const QWEN = "@cf/qwen/qwen3.8-27b";
 const GEMMA = "@cf/google/gemma-4-26b-a4b-it";
@@ -124,6 +124,30 @@ test("a page that already names the answer's facts returns it without waiting on
   });
   assert.equal(j.answer, "1912.");
   assert.equal(j.source, "Qwen");
+});
+
+test("groundedNow: one sentence must name the holder as current", () => {
+  const q = "who is the prime minister of canada";
+  const a = "Mark Carney is the prime minister of Canada.";
+  assert.equal(groundedNow(a, "The office dates to 1867. The current prime minister is Mark Carney.", q), true);
+  assert.equal(groundedNow("Tim Cook is the CEO of Apple.", "Tim Cook has been the chief executive since 2011.", "who is the ceo of apple"), true);
+  assert.equal(groundedNow(a, "Mark Carney is a politician. The current prime minister leads the cabinet.", q), false, "two sentences do not add up");
+  assert.equal(groundedNow("Justin Trudeau.", "The current prime minister, Mark Carney, succeeded Justin Trudeau.", q), false, "a past holder in the sentence");
+});
+
+test("a changing fact skips the second opinion only when the page names it as current", async () => {
+  const run = async (extract) => {
+    const calls = [];
+    const j = await ask("who is the prime minister of canada", {
+      wiki: [{ title: "Prime Minister of Canada", index: 1, extract }],
+      calls,
+      answers: { [QWEN]: "Mark Carney is the prime minister of Canada.", [GEMMA]: "Justin Trudeau is the prime minister of Canada." },
+    });
+    assert.equal(j.answer, "Mark Carney is the prime minister of Canada.");
+    return calls.length;
+  };
+  assert.equal(await run("The current prime minister is Mark Carney."), 2, "the clash is not taken to Llama");
+  assert.equal(await run("Mark Carney is a politician."), 3, "no current holder named: Llama is asked as before");
 });
 
 test("a slow second model past its deadline leaves the first answer standing", async () => {

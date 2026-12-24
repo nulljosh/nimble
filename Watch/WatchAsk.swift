@@ -65,13 +65,10 @@ struct WatchAsk: View {
         guard !text.isEmpty else { return }
         Speaker.shared.stop()  // a new question stops the last answer's reading
         answer = nil
-        // Same order as AppState.performQuery on iPhone and Mac: units, then math, both offline and instant.
-        if let converted = engine.convert(text) {
-            answer = converted.copyText
-            return
-        }
-        if engine.classifyQuery(text) == .math, let value = engine.evaluateMath(text) {
-            answer = value
+        // Same first step as AppState.performQuery on iPhone and Mac: units, math, graphs, time zones and constants,
+        // all offline and instant. The offline exam runs this same chain. The offline pack is not on the watch yet.
+        if let local = engine.localAnswer(text) {
+            answer = local.copyText ?? String(localized: "No answer")
             return
         }
         // Weather, currency and local time are plain lookups with no AI, so they never need permission.

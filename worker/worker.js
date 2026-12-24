@@ -321,6 +321,8 @@ export const normalizeQuestion = (q) => String(q).trim().toLowerCase()
   .replace(/[\u2018\u2019]/g, "'")
   .replace(/\b(what|who|where|when|how)(?:'s|s)\b/g, "$1 is")
   .replace(/\s+/g, " ")
+  // A polite opening before a question word asks the same thing: "can you tell me who wrote hamlet" is "who wrote hamlet".
+  .replace(/^(?:please )?(?:(?:(?:can|could) you (?:please )?)?tell me|do you know) (?=(?:what|who|where|when|why|how|which)\b)/, "")
   // A leading "what is the" adds nothing to the answer: "what is the capital of france" is "capital of france".
   .replace(/^what (?:is|are) (?:the |a |an )?(?=\S)/, "")
   .replace(/[\s?!.]+$/, "");
@@ -786,8 +788,8 @@ async function handle(req, env, ctx) {
     if (overBudget(counts)) return resting();
     const grounding = pages.map((p) => p.extract || "").join(" ");
     // Live Wikipedia already names every key fact of the first answer ("1989"): a second model cannot change the
-    // reply, so it is not waited on. A changing fact still waits, the page may lag the news.
-    if (first !== "UNKNOWN" && !isTimeSensitive(q) && groundedBy(first, grounding, q)) return finish({ answer: first, source: house });
+    // reply, so it is not waited on. A changing fact needs more: one sentence that names them as current. Without it, it waits.
+    if (first !== "UNKNOWN" && (isTimeSensitive(q) ? groundedNow : groundedBy)(first, grounding, q)) return finish({ answer: first, source: house });
     // Otherwise the second model gets a short deadline once the first has answered; late counts as UNKNOWN,
     // so the first answer stands. Gemma on Workers AI took 0.6 to 2.3 s on dates (2026-11-15) and never changed one.
     const pending = early ?? askCounted(GEMMA);
@@ -909,6 +911,14 @@ export function groundedBy(answer, grounding, q = "") {
   if (!nums.size && !names.size) return false;
   const words = new Set(String(grounding).replace(/(\d),(?=\d{3}\b)/g, "$1").toLowerCase().match(/[a-z0-9]+(?:\.\d+)?/g) || []);
   return [...nums, ...names].every((t) => words.has(t));
+}
+// The same for a changing fact ("who is the prime minister of canada"): one sentence names every key token and says it
+// holds now. A page also names past holders, so a sentence that mentions one does not count.
+const HOLDS_NOW = /\b(current|currently|incumbent)\b|\bhas (been|served|led|held)\b.*\bsince\b/i;
+const HELD_BEFORE = /\b(former|formerly|previous|previously|until|predecessor|succeeded|succeeding|replaced|replacing)\b/i;
+export function groundedNow(answer, grounding, q = "") {
+  return String(grounding).split(/(?<=[.!?])\s+|\n+/)
+    .some((s) => HOLDS_NOW.test(s) && !HELD_BEFORE.test(s) && groundedBy(answer, s, q));
 }
 // The fields to add to a reply: {} when the answers agree, or when a reference names one of the tokens
 // they clash on (the reference settles it). Otherwise both answers with their model names, and no pick.

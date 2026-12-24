@@ -68,7 +68,7 @@ final class PreferencesTests: XCTestCase {
     }
 
     func testThemeAllCases() {
-        XCTAssertEqual(NimbleTheme.allCases.count, 8)
+        XCTAssertEqual(NimbleTheme.allCases.count, 7)
         for theme in NimbleTheme.allCases {
             XCTAssertFalse(theme.displayName.isEmpty)
         }
