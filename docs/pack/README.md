@@ -2,7 +2,7 @@
 
 `wikipedia-top-v1.json.gz` is a short list of Wikipedia article intros. Nimble downloads it once, on your tap, and answers from it when there is no network.
 
-It holds the opening sentences of the 9,000 most-viewed English Wikipedia articles over the last 120 days, plus a link to each article. It is rebuilt by `scripts/build-offline-pack.mjs`. `index.json` next to it says when it was built and how big it is.
+It holds the opening sentences of up to 28,000 English Wikipedia articles (the vital articles first, then the most viewed over the last 120 days), plus a link to each article. It is rebuilt monthly by `scripts/build-offline-pack.mjs`. One run cannot fetch them all, so it takes new articles first, then the oldest, and keeps the rest from the last pack. `index.json` next to it says when it was built and how big it is.
 
 ## Topic packs
 
@@ -18,15 +18,16 @@ Gzipped plain JSON. Any client can read it: decompress, then parse.
   "builtAt": "2026-10-12",
   "source": "Wikipedia, CC BY-SA 4.0",
   "pageviews": "2026-09 plus 120 daily lists",
-  "count": 9000,
+  "count": 14000,
   "entries": [
-    { "t": "title", "d": "short description", "e": "first sentences", "u": "article link", "a": ["aliases"], "i": "thumbnail URL, optional" }
+    { "t": "title", "d": "short description", "e": "first sentences", "u": "article link", "a": ["aliases"], "f": "day fetched", "i": "thumbnail URL, optional" }
   ]
 }
 ```
 
 - `t` title, `d` the Wikipedia short description, `e` the opening sentences, whole sentences up to 1,000 characters, `u` the canonical article URL. Lookup picks the sentence or two that answer the question.
 - `a` lowercase aliases: the title without parentheses, and the "the X" form.
+- `f` the day the entry was fetched. The pack's `builtAt` is the oldest of these.
 - `i` a thumbnail URL as text. Images are not stored in the pack.
 
 ## License
@@ -36,7 +37,7 @@ The text comes from Wikipedia and is licensed CC BY-SA 4.0 by the Wikipedia cont
 ## What it cannot answer
 
 - Live facts: today's prices, scores, weather, news.
-- Anything outside the top 9,000 articles. If it is not in the pack, Nimble says so and does not guess.
+- Anything outside the articles in the pack. If it is not in the pack, Nimble says so and does not guess.
 - Facts further down a long article than about 1,000 characters.
 
 Math, unit conversions and graphs need no pack. They are computed on the device and always work offline.

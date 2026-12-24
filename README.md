@@ -21,7 +21,7 @@ iPhone and Mac on the [App Store](https://apps.apple.com/app/nimble-answers/id68
 
 Weather, currency, local time, word origins, markets and scores come back as cards. Follow-ups work: ask "and in celsius?" and it remembers. Ask out loud, hear the answer read back, or share it as a card. Siri, Spotlight, widgets, the Watch and the Mac menu bar (⌥Space) all answer too. Nine languages.
 
-An offline pack holds 14,000 Wikipedia intros in about 3 MB. Private mode keeps every question on the device.
+An offline pack holds at least 14,000 Wikipedia intros in under 15 MB. Private mode keeps every question on the device.
 
 On a 154-question exam the free models score 154 of 154, with a median answer in 0.94 s. The exam badge above is the weekly run of a bigger 1,049-question exam against the live app. Method in [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
