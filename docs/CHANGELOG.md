@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
-- test: 40 exam questions in all 15 languages, `npm run exam:languages`
+- test: 147 of the 154 exam questions in all 15 languages, `npm run exam:languages`
 - feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed
 - fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
 - fix(kotlin): "define" questions on Android, Windows and Linux are answered by a dictionary, like the web, instead of the AI or a loose Wikipedia match

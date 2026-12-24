@@ -1,8 +1,11 @@
-// The exam in all 15 UI languages: the same 40 stable facts from the English exams, asked in each language.
+// The exam in all 15 UI languages: the same 147 questions in each, covering 147 of the 154 in test/exam.js.
+// Left out: four about English words, and three whose English key takes any answer (the last Super Bowl, Vancouver's mayor, the UN's head).
 // Hits the real sources, so it is not part of `npm test`.  Run:  LNG=fr npm run exam:languages
-// No LNG asks one language, a different one each day, so the free Groq caps hold. LNG=all asks all 600 (over half an hour).
+// No LNG asks one language, a different one each day, so the free Groq caps hold. LNG=all asks all 2,205 (about two hours).
 // Hindi, Punjabi, Chinese, Japanese, Korean and Russian must answer in their own script; the Latin-script languages share one key.
-// Exit code 1 when a language is under 95% (38 of 40).
+// Exit code 1 when a language is under 95% (140 of 147).
+// Questions 1 to 40 are here. 41 to 147 are in test/languages, with their key in test/languages/keys.js.
+const MORE = require("./languages/keys.js");
 const num = (n) => new RegExp(`(?<!\\d)${n}(?!\\d)`);
 // Questions 1 to 22 have one answer in every language.
 const SHARED = [...[1945, 1989, 1912, 1969, 1789, 1867, 1492, 1914, 1991, 1776, 206, 46, 118, 366, 212, 50, 32, 79, 32, 100].map(num), /\bAu\b/, /H2O|H₂O/];
@@ -78,9 +81,13 @@ const QUESTIONS = {
     "Jaki jest symbol chemiczny złota?", "Jaki jest wzór chemiczny wody?", "Jakie miasto jest stolicą Francji?", "Jakie miasto jest stolicą Japonii?", "Jakie miasto jest stolicą Kanady?", "Jakie miasto jest stolicą Australii?", "Jakie miasto jest stolicą Egiptu?", "Kto napisał Hamleta?", "Kto napisał Wojnę i pokój?", "Kto napisał powieść Rok 1984?",
     "Kto namalował Mona Lisę?", "Kto namalował Gwiaździstą noc?", "Kto odkrył penicylinę?", "Kto opracował ogólną teorię względności?", "Kto był pierwszym prezydentem Stanów Zjednoczonych?", "Kto był pierwszym człowiekiem na Księżycu?", "Jaka jest największa planeta w Układzie Słonecznym?", "Która planeta jest nazywana czerwoną planetą?", "Który ocean jest największy?", "Jaka jest waluta Japonii?"],
 };
+for (const lng of Object.keys(QUESTIONS)) QUESTIONS[lng].push(...MORE.SUMS.map(([q]) => q), ...require(`./languages/${lng}.js`));
 // [question, regex] pairs for one language. NFC on both sides, so a letter and its accent typed apart still match.
+const nfc = (s) => new RegExp(s.normalize("NFC"));
 const examFor = (lng) => {
-  const keys = [...SHARED, ...(NAMES[lng] || LATIN).map((s) => new RegExp(s.normalize("NFC")))];
+  const keys = [...SHARED, ...(NAMES[lng] || LATIN).map(nfc), ...MORE.SUMS.map(([, re]) => re),
+    ...MORE.SHARED.map((re) => new RegExp(re.source.normalize("NFC"), re.flags)), ...(MORE.NAMES[lng] || MORE.LATIN).map(nfc)];
+  if (keys.length !== QUESTIONS[lng].length) throw new Error(`${lng}: ${QUESTIONS[lng].length} questions, ${keys.length} answers`);
   return QUESTIONS[lng].map((q, i) => [q, keys[i]]);
 };
 // Hindi and Punjabi have digits of their own: १९४५ is 1945.

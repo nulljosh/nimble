@@ -60,7 +60,7 @@ Closed.
 
 ### v81-v90 Every language, every person
 
-- [ ] The exam translated into all 15 UI languages, each at 95%. 40 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language, translate the rest. #34 #74
+- [ ] The exam translated into all 15 UI languages, each at 95%. 147 of the 154 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language. #34 #74
 - [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
 - [ ] 30 UI languages. The web has 32, Arabic and Hebrew included. Left: the 17 new ones on iPhone, Mac, Android and desktop. #76
 - [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77
