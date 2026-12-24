@@ -43,14 +43,14 @@ a { color: inherit; }
   padding: var(--space-2) 0; background: var(--color-bg2); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .top.open { z-index: 6; background: var(--bg); }
 .top.open nav { display: flex; }
-.top nav > * { width: 100%; min-height: var(--tap); padding: 0 var(--space-4); justify-content: flex-start; text-align: left; }
+.top nav > * { width: 100%; min-height: var(--tap); padding: 0 var(--space-4); justify-content: flex-start; text-align: start; }
 .top nav > * + * { border-top: 1px solid var(--line); }
 /* The scrim dims the page under the sheet and closes the menu on tap. It sits under the header, which stays above it. */
 .scrim { display: none; position: fixed; inset: 0; z-index: 4; background: rgba(0, 0, 0, 0.4); }
 .top.open ~ .scrim { display: block; }
 @media (min-width: 640px) {
   .menu-btn { display: none; }
-  .top nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2) var(--space-4); margin-left: auto; padding: 0; background: none; border: 0; border-radius: 0; }
+  .top nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2) var(--space-4); margin-inline-start: auto; padding: 0; background: none; border: 0; border-radius: 0; }
   .top nav > * { width: auto; min-height: var(--tap); padding: 0; }
   .top nav > * + * { border-top: 0; }
   .top.open { z-index: auto; background: none; }
@@ -69,7 +69,7 @@ form { position: relative; }
   background: color-mix(in srgb, var(--color-bg2) 60%, transparent); border: 1px solid var(--line); border-radius: 999px;
   -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 24px rgba(0,0,0,.08);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  padding-block: var(--space-1); padding-inline: var(--space-4) var(--space-1);
 }
 @media (prefers-color-scheme: dark) { .field { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.35); } }
 .field svg { flex: none; }
@@ -194,7 +194,7 @@ form { position: relative; }
 .why { margin-top: var(--space-4); font-size: var(--fs-13); color: var(--text-light); }
 .why summary { display: inline-block; cursor: pointer; padding-block: var(--tap-pad); margin-block: calc(var(--tap-pad) * -1); color: var(--text-mid); text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; list-style: none; }
 .why summary::-webkit-details-marker { display: none; }
-.why summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 var(--space-1) var(--space-2); border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); vertical-align: middle; }
+.why summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-block: 0 var(--space-1); margin-inline: var(--space-2) 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); vertical-align: middle; }
 .why[open] summary::after { transform: rotate(-135deg); margin-bottom: 0; }
 .why.steps ol { margin: var(--space-2) 0 0; padding: 0; list-style: none; counter-reset: step; }
 .why.steps li { counter-increment: step; margin: 0 0 var(--space-1); }
@@ -234,7 +234,7 @@ form { position: relative; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .recent-list button:hover { color: var(--text); }
-.hint { text-align: left; font-size: var(--fs-13); color: var(--text-mid); margin-top: var(--space-6); }
+.hint { text-align: start; font-size: var(--fs-13); color: var(--text-mid); margin-top: var(--space-6); }
 .flit { display: block; width: 96px; height: 96px; margin: var(--space-5) auto 0; opacity: 0.9; }
 .flit[hidden] { display: none; }
 /* While an answer is on its way, the lightbulb bobs in the card. Stops the moment

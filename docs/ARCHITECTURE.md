@@ -79,6 +79,7 @@ Answer pipeline:
 | `test/engine.test.js` | Node tests for JavaScript QueryEngine: math evaluation, unit conversion, currency parsing, graph expression parsing, first-sentence extraction, safe JSON fetching (offline by default, LIVE=1 for real API) |
 | `i18n/strings.json` | The one master of every UI string, keyed by the English literal, translated for en, fr, es, zh, pa |
 | `Resources/Localizable.xcstrings` | Generated String Catalog both app targets build; `Text("literal")` resolves against it |
+| `i18n/rtl.json` | Arabic and Hebrew for the web only; the generator writes `ar.json` and `he.json` from it, and `i18n.js` mirrors the page |
 | `scripts/i18n-gen.mjs` | Zero-dependency generator: `i18n/strings.json` to `docs/locales/*.json` and `Resources/Localizable.xcstrings` |
 | `test/i18n.test.js` | Every locale has every master key with real text, markup keys exist, the offline shell caches the locales |
 | `scripts/build-site.sh` | Site assembly: copies `docs/` to `dist/` for static deployment (no bundler) |
