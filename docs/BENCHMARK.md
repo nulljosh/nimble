@@ -38,6 +38,8 @@ Apple's own model (Foundation Models, macOS 27, Apple Intelligence on) took the 
 
 Fed the top Wikipedia hit as a reference, it fell to 75%: a loose intro sends it to UNKNOWN or the wrong page (the Puerto Rico Trench, Murder, She Wrote for 1984). Reference first and bare on UNKNOWN gets back to 87%, no better than bare alone. So it stays bare.
 
+To grade it again, on a Mac with Apple Intelligence on: `TEST_RUNNER_NIMBLE_LIVE=1 xcodebuild test -scheme Nimble -destination platform=macOS -only-testing:NimbleTests/OnDeviceExamTests/testOnDeviceFullExam`. It asks the questions that need a model, prints every miss, and fails under 90%. The number of questions can differ a little from 130, since more math now answers without a model.
+
 Apple's bigger Private Cloud Compute model needs a managed entitlement, so it is not graded yet.
 
 ## Offline, 2026-10-19
