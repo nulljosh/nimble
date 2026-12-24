@@ -88,7 +88,7 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 ## Blocked on Joshua
 
 - **User accounts?** Login and register, plus a privacy policy change. Nimble has no accounts today, so this needs a yes first. #95
-- **Launch posts.** Product Hunt and Hacker News, from launch/. #39
+- **Launch posts.** Product Hunt text and release notes are in launch/. No Hacker News post (owner's decision, 2026-12-24). Posting timing is Joshua's call. #39
 
 - **Apple Private Cloud Compute.** Apple's bigger cloud model is free for Small Business Program apps (iOS/macOS 27, `PrivateCloudComputeLanguageModel`). It needs the managed entitlement `com.apple.developer.private-cloud-compute`: request it at https://developer.apple.com/contact/request/private-cloud-compute/. Once granted: grade it on the exam, and if it clears 95% it becomes an answer tier on Apple builds (never in Private mode, since it leaves the device).
 
