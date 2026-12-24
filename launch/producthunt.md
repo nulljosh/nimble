@@ -7,7 +7,7 @@ Nimble Answers
 Ask a question. Get one sentence back.
 
 ## Description (<=260 chars)
-Nimble skips the ten blue links. Type a question and get the answer: math evaluated offline on your device, facts and definitions from DuckDuckGo and Wikipedia, two AI models on standby for the rest. No account, no tracking, no subscription.
+Nimble skips the ten blue links. Ask a question and get the answer: math runs offline on your device, facts come from DuckDuckGo and Wikipedia, and two AI models handle the rest. No account, no tracking. Free. An optional Pro plan removes the daily AI limit.
 
 ## Topics (3)
 - Productivity
@@ -21,10 +21,10 @@ It works out what you're asking before it answers. Math (arithmetic, trig, roots
 
 It's native SwiftUI on macOS and iOS, with a global hotkey (⌥Space) and a menu bar item on Mac, plus a web version at nimble.jaybulb.com. There's a terminal version too. No API keys anywhere, not in the binary, not in the repo. No accounts, no telemetry, no query logging.
 
-Nimble Answers is free. No subscription, no paywall, nothing planned. Free is the whole model: it's the front door to everything else I'm building, so it stays open.
+Nimble Answers is free to download, and the web version is free with no Pro. From version 10.3 there is an optional Pro subscription, $1.99 a month or $14.99 a year after 3 free days, for unlimited AI answers. The free plan gives you 20 AI answers a day, and everything else stays free. Anyone who had Nimble before 10.3 keeps everything, with no limit.
 
 ## Pricing line
-Free. No subscription, no paid tier.
+Free to download. Optional Nimble Pro from 10.3: $1.99 a month or $14.99 a year, after 3 free days, for unlimited AI answers.
 
 ## Links
 - Web: https://nimble.jaybulb.com
