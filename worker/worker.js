@@ -18,7 +18,9 @@ const SYSTEM =
   // Round 4: "Planck's constant" got a definition and no number; "the 50th president" got "Donald Trump" (he is the 47th).
   "When the question names a constant, a quantity or an amount, give its value with its unit, not a definition. " +
   "If the question rests on something false (a 50th president when there have been 47, a second prize never won), say so instead of answering it. " +
-  "If you do not know, reply exactly UNKNOWN.";
+  // The reference is always English Wikipedia, which pulls the answer to a French question into English.
+  "Answer in the language the question is written in, even when the reference text is in another. " +
+  "If you do not know, reply exactly UNKNOWN, in any language.";
 // "Tell me more": three sentences, still prose, never a wall of text.
 const SYSTEM_MORE = SYSTEM.replace("one short factual sentence", "three short factual sentences of plain prose, no lists");
 // Model weights are frozen at their training cutoff, so "who is the current president"
@@ -309,7 +311,10 @@ export const isTimeSensitive = (q) => TIMELY.test(q);
 // wrong one does not ride the long TTL.
 export const TTL_STABLE = 3 * 86400;
 const CHANGING = /\b(time|tonight|tomorrow|yesterday|weekend|this (week|month|year|season)|next|last (week|month|year|night)|upcoming|recent(ly)?|newest|live|trending|weather|forecast|temperature|rain|snow|stocks?|shares?|bitcoin|crypto|market|election|polls?|won|wins?|winner|champions?|ceo|president|prime minister|premier|chancellor|leader|mayor|governor|king|queen|pope|population|age|old|rank(ing)?|record|richest|net worth|salary|released?|season|playoffs|standings|odds|schedule|open|closed|hours)\b|\bwhat day\b|\bhow many (people|users|subscribers|followers)\b/i;
-export const ttlFor = (q) => (isTimeSensitive(q) ? TTL_TIMELY : CHANGING.test(q) ? TTL_CACHE : TTL_STABLE);
+// CHANGING reads English only, so a question with any other letter ("谁是美国总统", "qui est le président") may be about
+// a changing fact and keeps six hours.
+const NOT_ENGLISH = /[^\P{L}A-Za-z]/u;
+export const ttlFor = (q) => (isTimeSensitive(q) ? TTL_TIMELY : CHANGING.test(q) || NOT_ENGLISH.test(q) ? TTL_CACHE : TTL_STABLE);
 // Question shapes where two models clashing is worth a second call (see the flow below).
 // "Who was the first president of South Africa" came back "F.W. de Klerk" from one model: firsts and lasts are where a
 // lone model guesses, so they get the second opinion (and the Sources disagree card when the two clash).
@@ -327,7 +332,7 @@ export const normalizeQuestion = (q) => String(q).trim().toLowerCase()
   .replace(/^what (?:is|are) (?:the |a |an )?(?=\S)/, "")
   .replace(/[\s?!.]+$/, "");
 // Bump PROMPT_V when the prompt changes: answers written under the old prompt must not outlive it in the cache.
-const PROMPT_V = 4;
+const PROMPT_V = 5;
 export const cacheUrl = (origin, q) => `${origin}/__nimble/answer?v=${PROMPT_V}&q=${encodeURIComponent(normalizeQuestion(q))}`;
 const statsUrl = (origin, day) => `${origin}/__nimble/stats/${day}`;
 const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
@@ -754,10 +759,10 @@ async function handle(req, env, ctx) {
       // repeated whole, so "Bora Bora" stays.
       const clean = text.trim().replace(/^as of (today,? )?(\w+ \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2}|\d{4})?,?\s*/i, "")
         .replace(/^(.{3,}?[.!?])\s*\1$/s, "$1");
-      // A reply with no letter or digit (a stray "*" from a reasoning trace) is no answer.
+      // A reply with no letter or digit in any script (a stray "*" from a reasoning trace) is no answer; "东京。" is one.
       // Math keeps its case: "x = 3", "x^2 + x + 1", "sin x", "log(2)", "f⁻¹(x)" are not sentences to capitalize.
       const math = /^(?:[a-z](?=\s*[=^<>≤≥+\-*/²³]|\d|$)|(?:sin|cos|tan|csc|sec|cot|log|ln)\b|f\s*[(⁻])/.test(clean);
-      return /[a-z0-9]/i.test(clean) ? (math ? clean : clean[0].toUpperCase() + clean.slice(1)) : "UNKNOWN";
+      return /[\p{L}\p{N}]/u.test(clean) ? (math ? clean : clean[0].toUpperCase() + clean.slice(1)) : "UNKNOWN";
     };
 
     // Every model call goes through askCounted so the day's estimate sees it, failures included.

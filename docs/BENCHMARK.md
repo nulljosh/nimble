@@ -472,6 +472,10 @@ Calculus 12's symbolic engine already did 16 of form A. The new solver is mostly
 
 First run, 2026-10-18: offline half 810 of 810; a 60-question AI slice (dates and facts) 60 of 60.
 
+## The exam in other languages
+
+`test/exam-languages.js` asks the same six facts in each of the 14 UI languages besides English, 84 questions in all, and the answer has to name the fact in that language. `npm run exam:languages`, or `ONLY=fr,ja` for some of them. It has not been run yet, and a native speaker has not checked the questions.
+
 ## What it does not measure
 
 Speed is not in the exam. Live latency is at `/stats` on the Worker: Groq answers in about 650 ms at the median. The exam is also ours, so it can flatter us. The 1,000-question exam is the start of the fix; its facts are still ours.

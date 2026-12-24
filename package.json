@@ -5,6 +5,7 @@
     "test": "node --test 'test/*.test.*js'",
     "exam": "node test/exam.js",
     "exam:1000": "node test/exam-1000.js",
+    "exam:languages": "node test/exam-languages.js",
     "exam:offline": "node test/exam-offline.js",
     "exam:alone": "node test/exam-alone.js"
   },
