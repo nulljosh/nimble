@@ -6,7 +6,7 @@ It holds the opening sentences of the 9,000 most-viewed English Wikipedia articl
 
 ## Topic packs
 
-The builder also writes `wikipedia-science-v1.json.gz`, `wikipedia-history-v1.json.gz` and `wikipedia-geography-v1.json.gz`. Each has the same format as the full pack and holds only its entries that are on Wikipedia's Vital Articles lists for that subject. Science includes mathematics. `index.json` lists their size and count under `topics`. They first appear after the next full rebuild. The apps do not offer them yet.
+The builder also writes `wikipedia-science-v1.json.gz`, `wikipedia-history-v1.json.gz` and `wikipedia-geography-v1.json.gz`. Each has the same format as the full pack and holds only its entries that are on Wikipedia's Vital Articles lists for that subject. Science includes mathematics. `index.json` lists their size and count under `topics`. They first appear after the next full rebuild. The iPhone, Mac and Android apps then offer the listed topics under Offline answers in Settings, and keep one pack at a time.
 
 ## Format
 

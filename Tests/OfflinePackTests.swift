@@ -124,6 +124,34 @@ final class OfflinePackTests: XCTestCase {
         XCTAssertEqual(store.phase, .ready, "the button still works after a remove")
     }
 
+    /// A listed topic fetches its own file; one index.json does not list falls back to everything.
+    @MainActor
+    func testTopicChoice() async throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "wikipedia-top-v1.json", withExtension: "gz"))
+        PackServer.body = try Data(contentsOf: url)
+        PackServer.status = 200
+        PackServer.index = Data(#"{"bytes": 2, "topics": {"science": {"file": "wikipedia-science-v1.json.gz", "bytes": 1}}}"#.utf8)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [PackServer.self]
+        let session = URLSession(configuration: config)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("offline-pack-topic-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = OfflinePackStore(directory: dir, session: session)
+
+        await store.loadIndex()
+        XCTAssertEqual(store.topics, ["science"])
+        await store.choose("science")
+        XCTAssertEqual(store.downloadBytes, 1)
+        await store.download()
+        XCTAssertEqual(PackServer.lastFile, "wikipedia-science-v1.json.gz")
+        XCTAssertEqual(OfflinePackStore(directory: dir, session: session).topic, "science")
+
+        await store.choose("history")
+        XCTAssertEqual(PackServer.lastFile, "wikipedia-top-v1.json.gz")
+        XCTAssertNil(store.topic)
+        XCTAssertEqual(store.phase, .ready)
+    }
+
     /// Same title rule as docs/engine.js packHits, on four entries.
     func testStrayTitleWordIsNotTheAnswer() throws {
         let json = #"{"builtAt": "2026-10-19", "entries": [{"t": "Alexander the Great", "d": "King of Macedon", "e": "Alexander III of Macedon, most commonly known as Alexander the Great, was a king of ancient Macedon. He was a great general.", "u": "https://en.wikipedia.org/wiki/Alexander_the_Great", "a": []}, {"t": "Pacific Ocean", "d": "Largest ocean", "e": "The Pacific Ocean is the largest and deepest of Earth's five oceanic divisions.", "u": "https://en.wikipedia.org/wiki/Pacific_Ocean", "a": []}, {"t": "Don (river)", "d": "River in Russia", "e": "The Don is the fifth-longest river in Europe. It flows into the Sea of Azov.", "u": "https://en.wikipedia.org/wiki/Don_(river)", "a": []}, {"t": "Jaws (film)", "d": "1975 film", "e": "Jaws is a 1975 American thriller film directed by Steven Spielberg.", "u": "https://en.wikipedia.org/wiki/Jaws_(film)", "a": []}]}"#
@@ -140,6 +168,8 @@ private final class PackServer: URLProtocol {
     nonisolated(unsafe) static var body = Data()
     nonisolated(unsafe) static var status = 200
     nonisolated(unsafe) static var requests = 0
+    nonisolated(unsafe) static var index = Data()
+    nonisolated(unsafe) static var lastFile = ""
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -147,7 +177,8 @@ private final class PackServer: URLProtocol {
         Self.requests += 1
         let response = HTTPURLResponse(url: request.url!, statusCode: Self.status, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: Self.body)
+        Self.lastFile = request.url!.lastPathComponent
+        client?.urlProtocol(self, didLoad: Self.lastFile == "index.json" ? Self.index : Self.body)
         client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
