@@ -17,7 +17,8 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
 - [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
 - [x] Home screen: what can be improved? A code read (2026-12-22; the screenshot is not in the repo) found that Clear deleted all history on one tap, and that Clear and the question rows were too small to tap easily. Fixed on iPhone, in the next store build. #105
-- [ ] New App Store screenshots without the primitive.dev example. #90 #93
+- [x] Take the primitive.dev example out of the App Store screenshots and the newest listing text in the repo. Both ask about wikipedia.org now, and the "Store screenshots" run under Actions takes the iPhone and iPad pictures. #93
+- [ ] Look over the new screenshots and upload them to App Store Connect, which Joshua does. #90
 
 ## The road to v100
 
