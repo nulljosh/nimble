@@ -92,6 +92,12 @@ final class SportsTests: XCTestCase {
 
     private func isSports(_ query: String) -> Bool { QueryEngine.sportsAsk(query) != nil }
 
+    /// Regression: a score too large for Int crashed the app while the reply was being read.
+    func testNumericScoreOfAnySizeDecodes() throws {
+        let scores = try JSONDecoder().decode([LooseText].self, from: Data("[19, 1e300]".utf8))
+        XCTAssertEqual(scores.map(\.text), ["19", "1e+300"])
+    }
+
     // MARK: - Detection
 
     func testTeamAndLeagueDetection() {

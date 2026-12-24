@@ -2,14 +2,13 @@ package com.nulljosh.nimble
 
 import androidx.compose.ui.graphics.Color
 
-/** The 8 themes, RGB values lifted from NimbleTheme in Sources/Models/AppState.swift. */
+/** The 7 themes, RGB values lifted from NimbleTheme in Sources/Models/AppState.swift. No purple (brand/BRAND.md). */
 enum class NimbleTheme(val accent: Color) {
     Orange(Color(1.0f, 0.55f, 0.07f)),
     Red(Color(0.86f, 0f, 0f)),
     Yellow(Color(1.0f, 0.79f, 0.19f)),
     Green(Color(0.46f, 0.75f, 0.13f)),
     Blue(Color(0.16f, 0.49f, 0.91f)),
-    Purple(Color(0.38f, 0.02f, 0.69f)),
     Pink(Color(0.82f, 0.02f, 0.63f)),
     Contrast(Color.White),
     // Not a swatch: the start theme when the system is dark (brand yellow on near-black).
