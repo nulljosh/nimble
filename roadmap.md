@@ -87,7 +87,7 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 
 ## Blocked on Joshua
 
-- **User accounts?** Login and register, plus a privacy policy change. Nimble has no accounts today, so this needs a yes first. #95
+- **User accounts.** Joshua said yes. Register, sign in, sign out and delete are at `docs/account.html`, with the privacy policy drafted to match. Left: deploy the Worker, read the policy, and decide what an account should hold before it goes in the apps. #95
 - **Launch posts.** Product Hunt and Hacker News, from launch/. #39
 
 - **Apple Private Cloud Compute.** Apple's bigger cloud model is free for Small Business Program apps (iOS/macOS 27, `PrivateCloudComputeLanguageModel`). It needs the managed entitlement `com.apple.developer.private-cloud-compute`: request it at https://developer.apple.com/contact/request/private-cloud-compute/. Once granted: grade it on the exam, and if it clears 95% it becomes an answer tier on Apple builds (never in Private mode, since it leaves the device).

@@ -12,7 +12,7 @@ The deployed version and the tip of `main`. Nothing else.
 
 ## What keeps you safe
 
-Nimble keeps no account and no profile. A question goes to the answer service only to be answered. Private mode keeps every question on the device.
+Nimble needs no account and keeps no profile. An optional website account holds a username and hashes of the password and sign-ins; the password never leaves the browser, and questions are never linked to the account. A question goes to the answer service only to be answered. Private mode keeps every question on the device.
 
 The answer service rate-limits each address, refuses oversized requests before reading them, and gives every outside call a time limit, so one slow source cannot hang an answer. Anything that breaks comes back as a plain "unknown" and the app moves on to its next source. "This is wrong" reports keep only the question and the answer, never who sent them, and only the review key can read them.
 

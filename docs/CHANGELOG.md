@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
 - test: 40 exam questions in all 15 languages, `npm run exam:languages`
 - feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed

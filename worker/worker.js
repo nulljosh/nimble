@@ -397,6 +397,24 @@ export class NimbleCounts {
       if (req.method === "DELETE") await this.state.storage.delete(id);
       return json({ known });
     }
+    // Accounts, one entry each: a hash of the stretched password, the day it was made and up to ten sign-ins (hashes too).
+    if (new URL(req.url).pathname === "/account") {
+      const { op, name, pass, session } = await req.json();
+      const id = `account/${name}`, now = Date.now();
+      let a = await this.state.storage.get(id);
+      if (op === "register") {
+        if (a) return json({ ok: false });
+        a = { pass, made: dayKey(), sessions: [] };
+      } else if (!a || (op === "login" ? a.pass !== pass : !a.sessions.some((s) => s.id === session && s.until > now))) {
+        return json({ ok: false });
+      }
+      if (op === "delete") await this.state.storage.delete(id);
+      if (op === "delete" || op === "me") return json({ ok: true, made: a.made });
+      const sessions = a.sessions.filter((s) => s.until > now && s.id !== session);
+      if (op !== "logout") sessions.push({ id: session, until: now + 30 * 86400_000 });
+      await this.state.storage.put(id, { ...a, sessions: sessions.slice(-10) });
+      return json({ ok: true });
+    }
     let s = (await this.state.storage.get("c")) || fresh();
     if (req.method === "POST") {
       const inc = await req.json();
@@ -491,6 +509,7 @@ async function handle(req, env, ctx) {
     if (url.pathname === "/report") return report(req, url, env);
     if (url.pathname === "/exam") return examScore(req, url, env);
     if (url.pathname === "/keys") return selfServeKeys(req, env);
+    if (url.pathname.startsWith("/account")) return account(req, url, env);
     if (req.method !== "POST" && !isDDG && !isSite && !isNews && !isQuote) return new Response("POST only", { status: 405, headers: CORS });
     // The free lookups (DDG, site, news, quote) cost no AI but each one is a request against the Worker's daily cap and
     // an outbound fetch, so an IP gets 60 a minute (API_LIMITER's bucket, keyed apart from API keys). A page load uses two.
@@ -1090,11 +1109,12 @@ export async function report(req, url, env) {
 const FREE_KEY = /^nimble_[0-9a-f]{40}$/;
 const sentKey = (req) => (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || req.headers.get("x-api-key") || "";
 const hex = (bytes) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha256 = async (text) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
 // GET says whether the key is known, POST adds it, DELETE removes it. Null without the Durable Object.
 async function keyStore(env, key, method = "GET") {
   const box = env.COUNTS?.get(env.COUNTS.idFromName("global"));
   if (!box) return null;
-  const id = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
+  const id = await sha256(key);
   return (await box.fetch(`https://counts/key/${id}`, { method })).json();
 }
 // POST /keys makes a key and shows it once. DELETE /keys, with the key sent as usual, revokes it at once.
@@ -1108,6 +1128,38 @@ async function selfServeKeys(req, env) {
   if (!kept) return json({ error: "no store" }, 503);
   if (!kept.known) return json({ error: "bad key" }, 401);
   return json(req.method === "POST" ? { key } : { ok: true });
+}
+
+// Accounts, used by docs/account.html. The page stretches the password (PBKDF2, 600,000 rounds, salted with the name)
+// and sends only the 64 hex digits that come out, so the password itself never arrives here. Only a hash of those is stored.
+// POST /account/register and /account/login {name, pass} return a token, "name.secret", good for 30 days.
+// With "Authorization: Bearer <token>": GET /account says who it is, POST /account/logout ends it, DELETE /account removes everything.
+const ACCOUNT_OPS = { "POST /account/register": "register", "POST /account/login": "login", "GET /account": "me", "POST /account/logout": "logout", "DELETE /account": "delete" };
+const ACCOUNT_NAME = /^[a-z0-9_]{3,20}$/;
+async function account(req, url, env) {
+  const op = ACCOUNT_OPS[`${req.method} ${url.pathname}`];
+  if (!op) return json({ error: "not found" }, 404);
+  const limited = async (key) => !(await env.RATE_LIMITER.limit({ key })).success;
+  if (await limited("account:" + (req.headers.get("cf-connecting-ip") || "unknown"))) return json({ error: "rate limited" }, 429);
+  const box = env.COUNTS?.get(env.COUNTS.idFromName("global"));
+  if (!box) return json({ error: "no store" }, 503);
+  let name, pass, secret;
+  if (op === "register" || op === "login") {
+    const b = await req.json().catch(() => null);
+    name = String(b?.name ?? "").trim().toLowerCase();
+    if (!ACCOUNT_NAME.test(name) || !/^[0-9a-f]{64}$/.test(b?.pass)) return json({ error: "bad name or password" }, 400);
+    // Guesses at one account share a bucket, whatever address they come from.
+    if (op === "login" && (await limited("login:" + name))) return json({ error: "rate limited" }, 429);
+    pass = await sha256(b.pass);
+    secret = hex(crypto.getRandomValues(new Uint8Array(32)));
+  } else {
+    [name, secret] = sentKey(req).split(".");
+    if (!ACCOUNT_NAME.test(name) || !secret) return json({ error: "signed out" }, 401);
+  }
+  const r = await (await box.fetch("https://counts/account", { method: "POST", body: JSON.stringify({ op, name, pass, session: await sha256(secret) }) })).json();
+  if (!r.ok) return op === "register" ? json({ error: "name taken" }, 409) : json({ error: op === "login" ? "wrong name or password" : "signed out" }, 401);
+  if (op === "me") return json({ name, made: r.made });
+  return json(pass ? { name, token: `${name}.${secret}` } : { ok: true });
 }
 
 // POST /exam {score, total}, with the review key as a Bearer header: CI's exam run. /stats shows the last one.

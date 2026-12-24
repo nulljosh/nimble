@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimble Account</title>
+<meta name="description" content="Make a Nimble account, sign in, or delete your account. Nimble works without one.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); }
+.container { max-width: var(--max-text); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+h1 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
+h2 { font-size: 1.15rem; margin: var(--space-7) 0 var(--space-3); }
+p { color: var(--text-mid); margin-bottom: var(--space-4); }
+label { display: block; margin-bottom: var(--space-2); }
+input { width: 100%; padding: 0 var(--space-4); margin-bottom: var(--space-4); font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--text-light); border-radius: var(--radius-sm); }
+button { padding: 0 var(--space-5); font: inherit; font-weight: var(--fw-semibold); color: var(--bg); background: var(--text); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.quiet { color: var(--text); background: var(--bg); border: 1px solid var(--text-light); }
+.msg { margin-top: var(--space-4); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-7); }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>Account</h1>
+  <p>Nimble works without an account, and having one does not change your answers. Your questions and history stay on this device and are not added to your account. <a href="privacy.html">Privacy policy</a></p>
+
+  <div id="out" hidden>
+    <h2>Sign in</h2>
+    <form id="login" method="post">
+      <label for="login-name">Username</label>
+      <input id="login-name" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <h2>Register</h2>
+    <p>We don't ask for your email, so we cannot reset a lost password. Save it somewhere safe. Accounts are for people 13 and older.</p>
+    <form id="register" method="post">
+      <label for="register-name">Username (3 to 20 letters, numbers or underscores)</label>
+      <input id="register-name" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,20}" title="3 to 20 letters, numbers or underscores" required>
+      <label for="register-pass">Password (at least 10 characters)</label>
+      <input id="register-pass" type="password" autocomplete="new-password" minlength="10" required>
+      <button type="submit">Make an account</button>
+    </form>
+  </div>
+
+  <div id="in" hidden>
+    <h2>Signed in as <span id="who"></span></h2>
+    <button id="logout" type="button">Sign out</button>
+    <button id="delete" type="button" class="quiet">Delete account</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+
+  <a class="back" href="./">&larr; Back to Nimble Answers</a>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const TOKEN = "nimble.account";
+const ERRORS = { 400: "That username or password cannot be used.", 401: "That username and password do not match.", 409: "That username is taken. Try another.", 429: "Too many tries. Wait a minute and try again." };
+
+function show(name) {
+  $("who").textContent = name || "";
+  $("in").hidden = !name;
+  $("out").hidden = !!name;
+}
+// The password never leaves this page: it is stretched here, and only the result is sent.
+// Changing the salt or the rounds locks everyone out of their account.
+async function stretch(name, password) {
+  const text = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", text.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: text.encode("nimble-account:" + name), iterations: 600000 }, key, 256);
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function api(path, method, body) {
+  const token = localStorage.getItem(TOKEN);
+  return fetch("https://nimble-answers.trommatic.workers.dev/account" + path, {
+    method,
+    headers: body ? { "content-type": "application/json" } : { authorization: "Bearer " + token },
+    body: body && JSON.stringify(body),
+    signal: AbortSignal.timeout(8000),
+  });
+}
+// The button rests while its call runs, so a double tap never sends two.
+async function run(button, work) {
+  button.disabled = true;
+  $("msg").textContent = "One moment...";
+  try {
+    $("msg").textContent = await work();
+  } catch {
+    $("msg").textContent = "The service did not reply. Try again later.";
+  }
+  button.disabled = false;
+}
+for (const op of ["login", "register"]) $(op).addEventListener("submit", (e) => {
+  e.preventDefault();
+  run(e.target.querySelector("button"), async () => {
+    const name = $(op + "-name").value.trim().toLowerCase();
+    const r = await api("/" + op, "POST", { name, pass: await stretch(name, $(op + "-pass").value) });
+    if (!r.ok) return ERRORS[r.status] || "That did not work. Try again later.";
+    localStorage.setItem(TOKEN, (await r.json()).token);
+    e.target.reset();
+    show(name);
+    return op === "login" ? "You are signed in." : "Your account is ready.";
+  });
+});
+// A 401 here means the sign-in had already ended, so this browser forgets it.
+function leave(button, path, method, done) {
+  run(button, async () => {
+    const r = await api(path, method);
+    if (!r.ok && r.status !== 401) return ERRORS[r.status] || "That did not work. Try again later.";
+    localStorage.removeItem(TOKEN);
+    show("");
+    return r.ok ? done : "Your sign-in had ended. Sign in again.";
+  });
+}
+$("logout").addEventListener("click", () => leave($("logout"), "/logout", "POST", "You are signed out."));
+$("delete").addEventListener("click", () => {
+  if (confirm("Delete your account? This cannot be undone.")) leave($("delete"), "", "DELETE", "Your account is deleted.");
+});
+
+// The token starts with the username. Show it at once, then check the sign-in still stands.
+show((localStorage.getItem(TOKEN) || "").split(".")[0]);
+if (localStorage.getItem(TOKEN)) api("", "GET").then((r) => {
+  if (r.status !== 401) return;
+  localStorage.removeItem(TOKEN);
+  show("");
+  $("msg").textContent = "Your sign-in has ended. Sign in again.";
+}).catch(() => {});
+</script>
+</body>
+</html>

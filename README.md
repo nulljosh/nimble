@@ -4,7 +4,7 @@
 
 Ask a question. Get one sentence back.
 
-Math, units and graphs answer on the device. Everything else goes to an open model, and a second model checks dates, numbers and fresh facts. Every answer names its source. No API keys, no accounts, no telemetry.
+Math, units and graphs answer on the device. Everything else goes to an open model, and a second model checks dates, numbers and fresh facts. Every answer names its source. No API key or account needed, no telemetry.
 
 <p>
 <img src="docs/screenshots/ios-site.png" width="180" alt="Ask about a website">
