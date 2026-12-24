@@ -51,7 +51,7 @@ a { color: inherit; }
 @media (min-width: 640px) {
   .menu-btn { display: none; }
   .top nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2) var(--space-4); margin-left: auto; padding: 0; background: none; border: 0; border-radius: 0; }
-  .top nav > * { width: auto; min-height: var(--tap); padding: 0; }
+  .top nav > * { width: auto; min-width: var(--tap); min-height: var(--tap); padding: 0; }
   .top nav > * + * { border-top: 0; }
   .top.open { z-index: auto; background: none; }
   .top.open ~ .scrim { display: none; }
@@ -167,7 +167,7 @@ form { position: relative; }
 .hist-empty { font-size: var(--fs-17); line-height: var(--lh-md); color: var(--text-mid); margin-top: var(--space-5); text-align: center; }
 .hist-list { list-style: none; border-top: 1px solid var(--line); }
 .hist-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
-.hist-ask { flex: 1; min-width: 0; min-height: var(--tap); padding: var(--space-3) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.hist-ask { position: relative; flex: 1; min-width: 0; min-height: var(--tap); padding: var(--space-3) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .hist-ask:hover .hist-q { text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
 .hist-text { display: block; flex: 1; min-width: 0; }
 .hist-q { display: block; font-size: var(--fs-15); line-height: var(--lh-md); color: var(--text); overflow-wrap: anywhere; }
@@ -539,7 +539,9 @@ var T=I18N.t;
   packReady.then(function(){ packPaint(); if(!OFFLINE_PACK) packSizeLabel(); packByDefault(); });
   // Phone menu: the links sit in a sheet behind one 44px button. Esc or a tap outside closes it and returns focus to the button.
   var top=document.getElementById('top'), menuBtn=document.getElementById('menu-btn');
-  function setMenu(on){ top.classList.toggle('open',on); menuBtn.setAttribute('aria-expanded',on?'true':'false'); }
+  // The page behind the open menu can't be reached by keyboard or screen reader. A wide window has no menu, so it closes.
+  function setMenu(on){ top.classList.toggle('open',on); menuBtn.setAttribute('aria-expanded',on?'true':'false'); document.querySelector('main').inert=on; }
+  matchMedia('(min-width: 640px)').addEventListener('change',function(e){ if(e.matches) setMenu(false); });
   menuBtn.addEventListener('click',function(){ setMenu(!top.classList.contains('open')); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && top.classList.contains('open')){ setMenu(false); menuBtn.focus(); } });
   document.addEventListener('click',function(e){ if(top.classList.contains('open') && !top.contains(e.target)) setMenu(false); });
@@ -599,7 +601,8 @@ var T=I18N.t;
       } else {
         var ask=document.createElement('button'); ask.type='button'; ask.className='hist-ask';
         ask.appendChild(histRowText(e));
-        ask.setAttribute('aria-label', e.q+'. '+T('Ask again'));
+        // Added to the words on screen, not in place of them, so voice control still finds the row by what it says.
+        var again=document.createElement('span'); again.className='sr-only'; again.textContent='. '+T('Ask again'); ask.appendChild(again);
         ask.onclick=function(){ histRestore=false; showHistory(false); run(e.q); };
         var del=document.createElement('button'); del.type='button'; del.className='hist-del';
         del.textContent=T('Delete'); del.setAttribute('aria-label', T('Delete')+': '+e.q);
