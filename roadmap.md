@@ -43,7 +43,7 @@ Closed.
 
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
-- [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. #30
+- [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. They can now take the live exam (docs/BENCHMARK.md). Left: run it and fix any miss. #30
 - [ ] Apple Watch answers by voice with the same exam score as the phone. #66
 
 ### v61-v70 Voice: ask and hear it, hands free
@@ -55,12 +55,12 @@ Closed.
 
 ### v71-v80 Developers: the engine as a service
 
-- [ ] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page. #72
+- [ ] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Left: the $1 unlock, which needs a payment account and a decision on what it buys. #72
 - [ ] MCP server listed in the public registries with the four tools. #73
 
 ### v81-v90 Every language, every person
 
-- [ ] The exam translated into all 15 UI languages, each at 95%. #34 #74
+- [ ] The exam translated into all 15 UI languages, each at 95%. 40 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language, translate the rest. #34 #74
 - [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
 - [ ] 30 UI languages. The web has 32, Arabic and Hebrew included. Left: the 17 new ones on iPhone, Mac, Android and desktop. #76
 - [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77

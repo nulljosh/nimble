@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
+- test: 40 exam questions in all 15 languages, `npm run exam:languages`
+- feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed
+- fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
+- test(kotlin): the live question exam runs on the engine Android, Windows and Linux share, with the same questions and pass bar as the web
 - fix(worker): a question in another language is answered in that language, and an answer written only in Chinese, Japanese, Korean, Russian, Hindi or Punjabi letters is no longer thrown away
 - feat(web): 32 languages, up from 15. New: Arabic and Hebrew, with the page laid out right to left, Ukrainian, Swedish, Danish, Finnish, Czech, Slovak, Romanian, Hungarian, Greek, Bulgarian, Croatian, Indonesian, Vietnamese, Thai and Bengali
 - perf(worker): a question Wikipedia has no match for is no longer searched twice, which saves the 400 ms pause and the second search

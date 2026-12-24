@@ -14,6 +14,12 @@ LAST=45 node test/exam.js            # only the newest 45
 
 Free-engine questions are paced 3.2 seconds apart because the proxy allows 20 AI calls a minute per IP. Math and unit questions are answered offline and cost nothing. The exit code is 1 on any miss.
 
+Windows, Android and Linux share one Kotlin engine, and it can take the same live exam with the same bar: any miss fails. No score is recorded yet. Run this in kmp/; the report goes to `shared/build/live-exam.txt`.
+
+```
+NIMBLE_LIVE=1 ./gradlew :shared:jvmTest --rerun --tests "*LiveExamJvmTest"
+```
+
 ## Results, 2026-10-18
 
 | Engine | Score | Notes |
@@ -30,15 +36,11 @@ Confirmed at 22:20 PDT the same day, after the Worker changes (vitamin D, Canada
 |---|---|---|---|---|
 | Groq chain, 2026-10-18 22:20 | 154 of 154 | 0.94 s | 2.0 s | Latency on 12 uncached questions, measured from Vancouver. |
 
-Samantha's 147 of 154 is not a score for the model alone: `test/exam.js` runs the whole app, so math, units and live cards count, and her prompt carries Wikipedia text. `npm run exam:alone` asks only the questions that need a model, with no help. She ships inside the Mac app only if that clears 95%. It has not been run yet.
-
 ## Apple's on-device model, 2026-10-18
 
 Apple's own model (Foundation Models, macOS 27, Apple Intelligence on) took the same 154 questions alone: no reference text, no math engine, no cards. It answered 113 of the 130 questions that need a model (87%) at 0.42 s median, all on the device. The misses fall in two groups. It names the office holders from its training (Biden, Trudeau, Sunak, Horgan), and it says UNKNOWN to easy facts like who wrote the Odyssey or created Linux. That is fine for the offline fallback it already is, and short of the 90% bar to become the default.
 
 Fed the top Wikipedia hit as a reference, it fell to 75%: a loose intro sends it to UNKNOWN or the wrong page (the Puerto Rico Trench, Murder, She Wrote for 1984). Reference first and bare on UNKNOWN gets back to 87%, no better than bare alone. So it stays bare.
-
-To grade it again, on a Mac with Apple Intelligence on: `TEST_RUNNER_NIMBLE_LIVE=1 xcodebuild test -scheme Nimble -destination platform=macOS -only-testing:NimbleTests/OnDeviceExamTests/testOnDeviceFullExam`. It asks the questions that need a model, prints every miss, and fails under 90%. The number of questions can differ a little from 130, since more math now answers without a model.
 
 Apple's bigger Private Cloud Compute model needs a managed entitlement, so it is not graded yet.
 
@@ -472,9 +474,9 @@ Calculus 12's symbolic engine already did 16 of form A. The new solver is mostly
 
 First run, 2026-10-18: offline half 810 of 810; a 60-question AI slice (dates and facts) 60 of 60.
 
-## The exam in other languages
+## The exam in 15 languages
 
-`test/exam-languages.js` asks the same six facts in each of the 14 UI languages besides English, 84 questions in all, and the answer has to name the fact in that language. `npm run exam:languages`, or `ONLY=fr,ja` for some of them. It has not been run yet, and a native speaker has not checked the questions.
+`test/exam-languages.js` asks the same 40 stable facts in each of the 15 UI languages, 600 questions in all. The pass mark is 95%, 38 of 40, for each language. `LNG=fr npm run exam:languages` runs one language, no `LNG` runs a different one each day, and `LNG=all` runs them all. Not scored yet. The translations still need a check by native speakers.
 
 ## What it does not measure
 
