@@ -5,6 +5,7 @@
 - fix(ios, macos): a new graph starts at the normal view instead of where the last one was dragged or zoomed
 - fix(ios): History no longer gets stuck in Edit, with no tabs, when it is cleared on the Mac while you are editing
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
+- feat(watch): social studies, geography, history, law, economics, First Peoples, citizenship and driving test questions are answered on Apple Watch by itself, with no iPhone in range and no internet
 - feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
 - fix(ios, macos, android, desktop): a sum with thousands of brackets, minus signs or powers in a row no longer overflows the calculator, which could close the app

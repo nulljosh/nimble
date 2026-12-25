@@ -22,13 +22,15 @@ extension QueryEngine {
 
     /// Pre-Calculus answers from `precalc()` in docs/engine.js, run in JavaScriptCore so the web and the apps share
     /// one solver (log bases, series, quadratics, trig equations, identities). engine.js is bundled as a resource.
-    /// Its `tryMath` covers what the Swift calculator does not ("3 log(10)"). Nil on watchOS, which has no JavaScriptCore
-    /// and asks the paired iPhone instead (Watch/PhoneSolver.swift).
+    /// Its `tryMath` covers what the Swift calculator does not ("3 log(10)"). watchOS has no JavaScriptCore: it asks the
+    /// paired iPhone first (Watch/PhoneSolver.swift), and alone it answers only the text courses (TextCourses.swift).
     static func precalc(_ text: String) -> QueryResult? {
         #if canImport(JavaScriptCore)
         return PrecalcJS.shared.answer(text)
         #else
-        return nil
+        return TextCourses.shared?.answer(text).map {
+            .text(heading: nil, body: $0, source: "Nimble math", sourceURL: nil, imageURL: nil)
+        }
         #endif
     }
 
