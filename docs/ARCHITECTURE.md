@@ -54,7 +54,8 @@ Answer pipeline:
 | `docs/sw.js` | Service worker: network first, cached shell when offline; precaches `i18n.js` and every locale |
 | `docs/i18n.js` | Web i18n runtime: picks the language (`?lang=`, saved choice, browser), swaps `data-i18n` text and `data-i18n-aria-label`/`title`/`placeholder` attributes, sets `<html lang>`, exposes `I18N.t` for dynamic strings |
 | `docs/locales/*.json` | Per-language strings, 32 languages. The 15 in `_meta.locales` are generated, never hand edited; the 15 in `_meta.webLocales` are web only for now and edited here; `ar` and `he` come from `i18n/rtl.json` |
-| `docs/privacy.html` | Privacy policy: no accounts, no tracking, no data retention |
+| `docs/account.html` | Optional account: register, sign in, sign out, delete. Stretches the password in the browser and calls the Worker's `/account` routes |
+| `docs/privacy.html` | Privacy policy: no account needed, what an optional one keeps, no tracking |
 | `docs/splash.html` | Static splash screen (used by early PWA or app opening) |
 | `docs/tokens.css` | Nimble design tokens: imports shared Jaybulb palette, adds theme aliases |
 | `docs/devices.css` | CSS for device frames in mockups (iphone, android, windows, mac windows) |

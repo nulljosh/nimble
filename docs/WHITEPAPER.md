@@ -66,7 +66,7 @@ page live in `docs/`. The lightbulb, the mascot, waves, thinks and dozes on ever
 ## Privacy
 
 Math never leaves the device. Other questions go to Nimble's Worker, and from there to
-Groq, Cloudflare, DuckDuckGo and Wikipedia. There are no accounts and no query logging.
+Groq, Cloudflare, DuckDuckGo and Wikipedia. No account is needed, an optional one never sees questions, and there is no query logging.
 History stays on the device; iCloud only gets questions and times.
 
 ## Checked
