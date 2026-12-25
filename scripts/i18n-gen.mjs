@@ -26,7 +26,7 @@ const translated = (lng) => keys.filter((k) => lng === sourceLanguage || (src[k]
 console.log(`i18n-gen: ${keys.length} keys -> docs/locales/*.json`);
 for (const lng of locales) console.log(`  ${lng}: ${translated(lng)}/${keys.length} translated`);
 
-// Right-to-left locales (web and Apple apps): i18n/rtl.json is {key: {ar, he}}.
+// Right-to-left locales (web and every app): i18n/rtl.json is {key: {ar, he}}, the Compose-only strings last.
 const rtl = JSON.parse(readFileSync(resolve(root, "i18n/rtl.json"), "utf8"));
 for (const lng of ["ar", "he"]) {
   const out = Object.fromEntries(keys.filter((k) => rtl[k]?.[lng]).map((k) => [k, rtl[k][lng]]));

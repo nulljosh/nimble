@@ -6,6 +6,7 @@
 - fix(ios): History no longer gets stuck in Edit, with no tabs, when it is cleared on the Mac while you are editing
 - feat: the capital of almost any country with no network or in Private mode, even without the offline pack, on web, iPhone, Mac, Android, Windows and Linux
 - feat: the offline pack can grow to about 50,000 articles over its next monthly rebuilds, up from 28,000, and looking something up in it takes less memory in the apps and less work on the web
+- feat(android, desktop): Arabic and Hebrew, with the screens laid out right to left. Each question and answer follows the direction of its own text
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
 - feat(watch): social studies, geography, history, law, economics, First Peoples, citizenship and driving test questions are answered on Apple Watch by itself, with no iPhone in range and no internet
 - feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet

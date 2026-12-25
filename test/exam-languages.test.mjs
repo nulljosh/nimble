@@ -52,5 +52,7 @@ test("the worker keeps an answer with no Latin letter or digit", async () => {
   assert.equal(await ask("法国的首都是哪里？", "巴黎。"), "巴黎。");
   assert.equal(await ask("जापान की राजधानी क्या है?", "टोक्यो।"), "टोक्यो।");
   assert.equal(await ask("Какой город является столицей Японии?", "Токио."), "Токио.");
+  assert.equal(await ask("ما هي عاصمة فرنسا؟", "باريس."), "باريس.");
+  assert.equal(await ask("מהי בירת צרפת?", "פריז."), "פריז.");
   assert.equal(await ask("法国的首都是哪里？", "*"), "UNKNOWN");
 });
