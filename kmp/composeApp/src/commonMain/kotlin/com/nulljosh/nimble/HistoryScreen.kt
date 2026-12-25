@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -74,7 +75,7 @@ fun HistoryScreen(
                 tr("History"),
                 color = theme.text,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
             )
         }
 
@@ -105,7 +106,13 @@ fun HistoryScreen(
         Spacer(Modifier.height(12.dp))
 
         if (entries.isEmpty()) {
-            Text(tr("No questions yet. Ask one and it lands here."), color = theme.muted, fontSize = 16.sp)
+            Text(
+                tr("No questions yet."),
+                color = theme.muted,
+                fontSize = 17.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            )
             return@Column
         }
 
@@ -138,13 +145,13 @@ fun HistoryScreen(
                         Spacer(Modifier.width(12.dp))
                     }
                     Column(Modifier.weight(1f)) {
-                        Text(e.q, color = theme.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                        Text(e.q, color = theme.text, fontSize = 15.sp, maxLines = 2)
                         e.answer?.let {
                             Spacer(Modifier.height(4.dp))
-                            Text(it, color = theme.muted, fontSize = 14.sp, maxLines = 2)
+                            Text(it, color = theme.muted, fontSize = 13.sp, maxLines = 2)
                         }
                         Spacer(Modifier.height(4.dp))
-                        Text(relativeAge(e.t, now), color = theme.muted, fontSize = 12.sp)
+                        Text(relativeAge(e.t, now), color = theme.muted, fontSize = 13.sp)
                     }
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(theme.muted.copy(alpha = 0.2f)))
