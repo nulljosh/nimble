@@ -11,20 +11,14 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 
 ## Now: what people asked for (before any step below)
 
-- [x] Liam Blaine's feedback (mail 2026-10-12): the accent colour saves, a used-up free AI says so, and a background article is labelled as background. Fixed in 5.18.1, live on iPhone since 9.4.4. #98
-- [x] Remove the mascot picker (Bulb/Fen). One mascot, no choice. 2026-12-18, web live, in the next store build. #96
 - [ ] Simplify Settings, fewer questions for the user. The accent picker is first in Settings on iPhone and Mac (#124), and the mascot picker is gone (2026-12-18). iPhone Preferences keeps only Private mode; Offline Math and Default Suggestions are off the iPhone screen and always on there. #94
-- [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
 - [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
-- [x] Home screen: what can be improved? A code read (2026-12-22; the screenshot is not in the repo) found that Clear deleted all history on one tap, and that Clear and the question rows were too small to tap easily. Fixed on iPhone, in the next store build. #105
-- [x] Take the primitive.dev example out of the App Store screenshots and the newest listing text in the repo. Both ask about wikipedia.org now, and the "Store screenshots" run under Actions takes the iPhone and iPad pictures. #93
 - [ ] Look over the new screenshots and upload them to App Store Connect, which Joshua does. #90
 
 ## The road to v100
 
 ### v11-v20 Trust: every answer shows why
 
-- [x] The exam grows to 1,000 questions and holds 99% on the free engine. 1,007 or 1,008 of 1,010 every week from 2026-11-08 to 2026-12-14. #55
 
 ### v21-v30 Live: the numbers people check every day
 
@@ -34,7 +28,6 @@ Closed.
 
 - [ ] The offline pack grows from 14,000 to 50,000 articles under 15 MB. One CI run fits about 14,000 in its two hours, so this needs a split build. #57
 - [ ] An on-device model clears 90% of the exam, then answers from the pack with no network. Apple's scored 87% alone on 2026-10-18 and 75% with a raw Wikipedia reference, so it stays the offline fallback. #26 #58
-- [x] Offline exam scored on every platform. 72 of 154 with 3 wrong on web, Kotlin and Apple (2026-10-20); the runs and the title rule behind them are written up in docs/BENCHMARK.md. #59
 - [ ] Raise the offline score past 72 of 154, and take the exam in real airplane mode on an iPhone rather than with the network stubbed out.
 - [ ] Packs by topic (science, history, geography), so a phone carries what it needs. #60
 
@@ -49,14 +42,12 @@ Closed.
 
 ### v61-v70 Voice: ask and hear it, hands free
 
-- [x] Spoken answers in the device's voice on every surface, one tap to listen. #69
 - [ ] Hands-free on Mac and iPhone: hold a key or the Action button, ask, hear the answer. #70
 - [ ] Samantha's own voice as an option on the Mac, local, no network. #71
 - [ ] Samantha answers first on the Mac without oMLX running, if the 9B or a distilled model clears 95% of the exam alone. Next: run `npm run exam:alone` on the Mac mini. #29
 
 ### v71-v80 Developers: the engine as a service
 
-- [x] Self-serve API keys with a free tier, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Only the free tier is offered for now, so there is no $1 unlock (owner's answer, 2026-12-24). #72
 - [ ] MCP server listed in the public registries with the four tools. #73
 
 ### v81-v90 Every language, every person
