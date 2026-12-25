@@ -7,6 +7,7 @@
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
 - test: 147 of the 154 exam questions in all 15 languages, `npm run exam:languages`
 - feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed
+- fix(kotlin): when the free AI is out, "when was the printing press invented" on Android, Windows and Linux needs a Wikipedia sentence that says "invented" as well as a year, and a sentence is no longer cut after "U.S.", like the web
 - fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
 - fix(kotlin): "define" questions on Android, Windows and Linux are answered by a dictionary, like the web, instead of the AI or a loose Wikipedia match
 - fix(kotlin): when DuckDuckGo has a sourced number, Android, Windows and Linux show it instead of the AI's own number, like iPhone, Mac and web

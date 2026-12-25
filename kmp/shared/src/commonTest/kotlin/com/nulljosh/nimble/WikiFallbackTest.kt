@@ -79,6 +79,21 @@ class WikiFallbackTest {
     }
 
     @Test
+    fun whenWasXInventedNeedsTheVerbBesideTheYear() = runBlockingTest {
+        val screwPress = "Screw presses were common in Europe by 1300."
+        val gutenberg = "Johannes Gutenberg invented the movable-type printing press around 1440."
+        val q = "when was the printing press invented"
+        assertEquals(gutenberg, WikiFallback.answer(q, stub(emptyList(), mapOf("Printing press" to "$screwPress $gutenberg")))?.body)
+        assertNull(WikiFallback.answer(q, stub(emptyList(), mapOf("Printing press" to screwPress))))
+    }
+
+    @Test
+    fun relationSentenceIsNotCutAfterAnAbbreviation() = runBlockingTest {
+        val service = "The U.S. Postal Service was founded by Congress."
+        assertEquals(service, WikiFallback.answer("who founded the postal service", stub(emptyList(), mapOf("Postal Service" to service)))?.body)
+    }
+
+    @Test
     fun listOnlyResultsGiveNoAnswer() = runBlockingTest {
         assertNull(WikiFallback.answer("capital of france", stub(hits = listOf("List of capitals of France", "List of French capitals"))))
     }
