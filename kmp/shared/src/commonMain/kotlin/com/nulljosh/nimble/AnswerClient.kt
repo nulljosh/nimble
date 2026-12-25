@@ -187,27 +187,32 @@ class AnswerClient(
         // AI answers have no source page; give them a web search so every answer opens somewhere.
         // An AI answer with no proxy photo takes the picture and intro of the Wikipedia topic it names (TopicPhoto).
         val aiFailures = mutableListOf<String>()
-        // The topic's Wikipedia search needs only the question, so it runs next to the AI instead of after it (up to 0.7 s).
-        val (reply, searched) = coroutineScope {
+        val (ddgQuery, wikiQuery) = QueryEngine.preprocess(input)
+        // The topic's Wikipedia search and DuckDuckGo need only the question, so they run next to the AI instead of after it (up to 0.7 s).
+        val (reply, searched, dd) = coroutineScope {
             val search = async { TopicPhoto.search(input) { fetchText(it) } }
-            gemma(input, aiFailures) to search.await()
+            val sourced = async { ddg(ddgQuery) }
+            Triple(gemma(input, aiFailures), search.await(), sourced.await())
         }
         when (val ai = reply) {
             is Answer.Text -> {
+                sourcedNumber(ai, dd)?.let { sourced ->
+                    turns.add(input, sourced.body)
+                    return sourced.copy(sourceUrl = sourced.sourceUrl ?: "https://duckduckgo.com/?q=${input.encodeURLParameter()}", asOf = asOfForText(input))
+                }
                 turns.add(input, ai.body)
                 val answer = ai.copy(sourceUrl = ai.sourceUrl ?: "https://duckduckgo.com/?q=${input.encodeURLParameter()}", asOf = asOfForText(input))
                 return TopicPhoto.withTopic(answer, input, get = { fetchText(it) }, searched = searched)
             }
             // The split stands unless DDG's sourced answer backs one of the two; then the normal path below runs (the web's rule).
             is Answer.Disagree -> {
-                val backing = ddg(QueryEngine.preprocess(input).first)?.let { it.grounding ?: it.body }.orEmpty()
+                val backing = dd?.let { it.grounding ?: it.body }.orEmpty()
                 if (ai.alts.none { backsAnswer(it.answer, backing) }) return ai
             }
             else -> Unit
         }
 
-        val (ddgQuery, wikiQuery) = QueryEngine.preprocess(input)
-        ddg(ddgQuery)?.let { return it.copy(asOf = asOfForText(input)) }
+        dd?.let { return it.copy(asOf = asOfForText(input)) }
         WikiFallback.answer(wikiQuery) { fetchText(it) }?.let { wiki ->
             // A page's own lead photo stays; otherwise the photo is the one of the entity the sentence names (TopicPhoto).
             val pic = if (wiki.photoUrl != null) wiki else TopicPhoto.lookup(input, wiki.body, get = { fetchText(it) })
@@ -467,6 +472,16 @@ internal fun proxyAiError(body: String): String? =
 internal fun moreAnswer(body: String): String? =
     runCatching { rich.decodeFromString<ProxyReply>(body).answer?.trim() }.getOrNull()
         ?.takeIf { it.isNotEmpty() && it.uppercase() != "UNKNOWN" }
+
+/**
+ * A model's number is a guess with no source, so DuckDuckGo's answer wins when it has a number of its own. The AI's photo
+ * fills in when DuckDuckGo has none. Null keeps the AI answer. Same rule as `answer()` in docs/engine.js and Swift's query().
+ */
+internal fun sourcedNumber(ai: Answer.Text, dd: Answer.Text?): Answer.Text? {
+    fun hasNumber(s: String) = s.any { it in '0'..'9' }
+    if (dd == null || !hasNumber(ai.body) || !hasNumber(dd.body)) return null
+    return if (dd.photoUrl != null) dd else dd.copy(photoUrl = ai.photoUrl, photoCredit = ai.photoCredit)
+}
 
 /** The worker's `/?q=` reply. `image` is an object `{url, width, height}`; a string here would drop the whole answer. */
 internal fun proxyAnswer(body: String, query: String? = null): Answer.Text? {

@@ -49,6 +49,20 @@ class AnswerClientTest {
     }
 
     @Test
+    fun aSourcedNumberBeatsTheModelsNumber() {
+        val ai = Answer.Text(null, "The Moon is 400,000 km away.", "Nimble", photoUrl = "https://example.org/moon.jpg", photoCredit = "Moon · Wikipedia")
+        val dd = Answer.Text("Moon", "The Moon orbits at 384,399 km.", "Wikipedia", "https://en.wikipedia.org/wiki/Moon")
+        val a = sourcedNumber(ai, dd)
+        assertEquals(dd.body, a?.body)
+        assertEquals(dd.sourceUrl, a?.sourceUrl)
+        assertEquals(ai.photoUrl, a?.photoUrl, "the AI's photo fills in")
+        // No number on one side, or no DuckDuckGo answer: the AI answer stands.
+        assertNull(sourcedNumber(ai, dd.copy(body = "The Moon orbits Earth.")))
+        assertNull(sourcedNumber(ai.copy(body = "Neil Armstrong."), dd))
+        assertNull(sourcedNumber(ai, null))
+    }
+
+    @Test
     fun siteHostMatchesBareDomainQuestions() {
         assertEquals("primitive.dev", siteHost("What's primitive.dev?"))
         assertEquals("primitive.dev", siteHost("What’s primitive.dev?"))

@@ -25,6 +25,8 @@ class LiveExamJvmTest {
         for ((question, re) in q) {
             // The proxy allows 20 AI calls a minute per IP, so pace the exam like test/exam.js does.
             if (QueryEngine.evaluateMath(question) == null && Units.convert(question) == null) delay(3_200)
+            // Each question stands alone, as in test/exam.js: no earlier answers go along, and the proxy's cache can answer.
+            client.turns.clear()
             val a = client.query(question)
             val shown = when (a) {
                 is Answer.Math -> a.value
