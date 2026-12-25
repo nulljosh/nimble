@@ -178,8 +178,12 @@ targets:
       - path: Sources/Models/QueryResult.swift
       - path: Sources/Models/SearchHistory.swift
       - path: Sources/Models/Speaker.swift
+      - path: Sources/Models/TextCourses.swift
       - path: Sources/Models/Turns.swift
       - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+      # Read as data by TextCourses.swift: watchOS has no JavaScriptCore to run it
+      - path: docs/courses.js
         buildPhase: resources
       - path: Nimble.icon
     settings:

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
+- feat(watch): social studies, geography, history, law, economics, First Peoples, citizenship and driving test questions are answered on Apple Watch by itself, with no iPhone in range and no internet
 - feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
 - test: 147 of the 154 exam questions in all 15 languages, `npm run exam:languages`

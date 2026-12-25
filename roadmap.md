@@ -45,7 +45,7 @@ Closed.
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
 - [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. They can now take the live exam (docs/BENCHMARK.md). Left: run it and fix any miss. #30
-- [ ] Apple Watch answers by voice with the same exam score as the phone. The offline pack is on the watch, and course questions are solved by the paired iPhone. Left: solving them with no iPhone in range. #66
+- [ ] Apple Watch answers by voice with the same exam score as the phone. The offline pack is on the watch, course questions are solved by the paired iPhone, and the text courses (docs/courses.js) are answered by the watch alone. Left: the math and science courses with no iPhone in range. #66
 
 ### v61-v70 Voice: ask and hear it, hands free
 
