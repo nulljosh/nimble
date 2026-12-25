@@ -20,8 +20,9 @@ final class OfflineExamTests: XCTestCase {
         var pass = 0
         var wrong: [String] = [], missed: [String] = []
         for (question, grade) in questions {
-            let local = engine.localAnswer(question)
+            var local = engine.localAnswer(question)
             let hit = local == nil ? pack.answer(question) : nil
+            if local == nil, hit == nil { local = QueryEngine.capitalAnswer(question) }
             let shown: String
             switch local {
             case .math(let v, _): shown = v

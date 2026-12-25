@@ -32,6 +32,16 @@ extension QueryEngine {
         #endif
     }
 
+    /// A country's capital from `capitalAnswer()` in docs/engine.js. Asked only with no network, after the offline pack:
+    /// online the answer has a photo and a source. Nil on watchOS, like `precalc`.
+    static func capitalAnswer(_ text: String) -> QueryResult? {
+        #if canImport(JavaScriptCore)
+        return PrecalcJS.shared.capital(text)
+        #else
+        return nil
+        #endif
+    }
+
     // MARK: - Units
 
     /// ponytail: flat table in base units (m, kg, L, m/s, B, s); add rows, not code.
@@ -159,6 +169,13 @@ final class PrecalcJS: @unchecked Sendable {
         if let courses = Bundle.main.url(forResource: "courses", withExtension: "js"),
            let text = try? String(contentsOf: courses, encoding: .utf8) { ctx.evaluateScript(text) }
         context = ctx
+    }
+
+    func capital(_ text: String) -> QueryResult? {
+        lock.lock(); defer { lock.unlock() }
+        guard let hit = context?.objectForKeyedSubscript("capitalAnswer")?.call(withArguments: [text]), hit.isObject,
+              let body = hit.objectForKeyedSubscript("body")?.toString() else { return nil }
+        return .text(heading: nil, body: body, source: "Nimble", sourceURL: nil, imageURL: nil)
     }
 
     func answer(_ text: String) -> QueryResult? {
