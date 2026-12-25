@@ -63,6 +63,20 @@ class AnswerClientTest {
     }
 
     @Test
+    fun theWholeAbstractCanSettleASplit() {
+        val dd = AnswerClient().ddgAnswer(
+            """{"Heading":"Eiffel Tower","AbstractText":"The Eiffel Tower is a tower in Paris. It was completed in 1889.","AbstractSource":"Wikipedia"}"""
+        )
+        assertEquals("The Eiffel Tower is a tower in Paris.", dd?.body)
+        assertTrue(backsAnswer("The tower was completed in 1889.", dd?.grounding.orEmpty()))
+    }
+
+    @Test
+    fun firstSentenceDoesNotStopAtAnAbbreviation() {
+        assertEquals("The U.S. Senate has 100 members.", firstSentence("The U.S. Senate has 100 members. It meets in Washington."))
+    }
+
+    @Test
     fun siteHostMatchesBareDomainQuestions() {
         assertEquals("primitive.dev", siteHost("What's primitive.dev?"))
         assertEquals("primitive.dev", siteHost("What’s primitive.dev?"))

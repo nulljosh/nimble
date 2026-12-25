@@ -10,6 +10,8 @@
 - fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
 - fix(kotlin): "define" questions on Android, Windows and Linux are answered by a dictionary, like the web, instead of the AI or a loose Wikipedia match
 - fix(kotlin): when DuckDuckGo has a sourced number, Android, Windows and Linux show it instead of the AI's own number, like iPhone, Mac and web
+- fix(kotlin): when two AI models disagree, Android, Windows and Linux check both answers against all of DuckDuckGo's text, like iPhone, Mac and web, instead of only its first sentence
+- fix(kotlin): an answer on Android, Windows and Linux is no longer cut off after "U.S." or "Dr.", like the web
 - test(kotlin): the live question exam asks each question on its own, like the web exam, instead of sending the last three answers along
 - test(kotlin): the live question exam runs on the engine Android, Windows and Linux share, with the same questions and pass bar as the web
 - fix(worker): a question in another language is answered in that language, and an answer written only in Chinese, Japanese, Korean, Russian, Hindi or Punjabi letters is no longer thrown away
