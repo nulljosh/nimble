@@ -83,6 +83,18 @@ class QueryEngineTest {
         assertEquals("0", math("99999999999999999999 million times 0"))
     }
 
+    // Regression: the parser calls itself for each bracket, sign and power, so a long run overflowed the stack.
+    @Test
+    fun veryDeepNestingDoesNotCrash() {
+        fun nested(n: Int) = "(".repeat(n) + "1+1" + ")".repeat(n)
+        assertEquals(2.0, Expr.eval(nested(50)))
+        assertNull(Expr.eval(nested(50_000)))
+        assertNull(Expr.eval("-".repeat(50_000) + "1"))
+        assertNull(Expr.eval("1^".repeat(50_000) + "1"))
+        // Only depth is limited: a long flat sum still adds up.
+        assertEquals(501.0, Expr.eval("1+".repeat(500) + "1"))
+    }
+
     @Test
     fun classification() {
         assertEquals(QueryType.MATH, QueryEngine.classify("2 + 2"))
