@@ -5,6 +5,7 @@
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
 - feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
+- fix(ios, macos, android, desktop): a sum with thousands of brackets, minus signs or powers in a row no longer overflows the calculator, which could close the app
 - test: 147 of the 154 exam questions in all 15 languages, `npm run exam:languages`
 - feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed
 - fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8

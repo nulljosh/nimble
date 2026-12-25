@@ -247,6 +247,17 @@ final class QueryEngineTests: XCTestCase {
         XCTAssertEqual(engine.evaluateMath("99999999999999999999 million times 0"), "0")
     }
 
+    // Regression: the parser calls itself for each bracket, sign and power, so a long run overflowed the stack.
+    func testVeryDeepNestingDoesNotCrash() {
+        func nested(_ n: Int) -> String { String(repeating: "(", count: n) + "1+1" + String(repeating: ")", count: n) }
+        XCTAssertEqual(QueryEngine.evaluateExpression(nested(50)), 2)
+        XCTAssertNil(QueryEngine.evaluateExpression(nested(50_000)))
+        XCTAssertNil(QueryEngine.evaluateExpression(String(repeating: "-", count: 50_000) + "1"))
+        XCTAssertNil(QueryEngine.evaluateExpression(String(repeating: "1^", count: 50_000) + "1"))
+        // Only depth is limited: a long flat sum still adds up.
+        XCTAssertEqual(QueryEngine.evaluateExpression(String(repeating: "1+", count: 500) + "1"), 501)
+    }
+
     func testValidExpressionsStillEvaluate() {
         XCTAssertEqual(engine.evaluateMath("2 + 2"), "4")
         XCTAssertEqual(engine.evaluateMath("2 x 3"), "6")
