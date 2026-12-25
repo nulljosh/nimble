@@ -93,16 +93,20 @@ test("kotlin.json carries every locale for every key, with the same {slots}", ()
 
 test("every tr(\"...\") in the Kotlin UI is in the catalog, and the generated table has it", () => {
   const all = { ...master, ...kotlin }, table = fs.readFileSync(path.join(root, "kmp/shared/src/commonMain/kotlin/com/nulljosh/nimble/I18nTable.kt"), "utf8");
+  const rtl = JSON.parse(fs.readFileSync(path.join(root, "i18n/rtl.json"), "utf8"));
+  const rtlTable = fs.readFileSync(path.join(root, "kmp/shared/src/commonMain/kotlin/com/nulljosh/nimble/I18nRtlTable.kt"), "utf8");
   const dir = path.join(root, "kmp");
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (["build", ".kotlin", ".gradle"].includes(e.name) || /Test$/.test(e.name) ? [] : walk(path.join(d, e.name))) : e.name.endsWith(".kt") ? [path.join(d, e.name)] : []);
   let used = 0;
   for (const f of walk(dir)) {
-    if (f.endsWith("I18nTable.kt") || f.endsWith("I18n.kt")) continue;
+    if (/I18n(Rtl)?(Table)?\.kt$/.test(f)) continue;
     for (const m of fs.readFileSync(f, "utf8").matchAll(/\btr\("((?:[^"\\]|\\.)*)"/g)) {
       used++;
       const key = m[1];
       assert.ok(all[key], `${path.basename(f)}: tr("${key}") is not in i18n/strings.json or i18n/kotlin.json`);
       assert.ok(table.includes(`"${key}" to mapOf`), `I18nTable.kt is stale for "${key}", run node scripts/i18n-gen.mjs`);
+      for (const l of ["ar", "he"]) assert.equal(slots(rtl[key]?.[l] ?? ""), slots(key), `"${key}" ${l} slots`);
+      assert.ok(rtlTable.includes(`    "${key}" to mapOf("ar" to "${rtl[key]?.ar}", "he" to "${rtl[key]?.he}"),`), `I18nRtlTable.kt is stale for "${key}", run node scripts/i18n-gen.mjs`);
     }
   }
   assert.ok(used > 30, `expected the Compose UI to use tr(), found ${used}`);

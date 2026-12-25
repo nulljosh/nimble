@@ -27,9 +27,11 @@ class MainActivity : ComponentActivity() {
         val history = SearchHistory(PrefsHistoryStorage(this), System::currentTimeMillis)
         setContent {
             MaterialTheme {
-                WebOnlyLinks {
-                    SearchScreen(history, voice = rememberVoice(), speech = rememberSpeech(), packStore = remember { platformOfflinePackStore() },
-                        sharedQuestion = shared, resumed = resumed)
+                LanguageDirection {
+                    WebOnlyLinks {
+                        SearchScreen(history, voice = rememberVoice(), speech = rememberSpeech(), packStore = remember { platformOfflinePackStore() },
+                            sharedQuestion = shared, resumed = resumed)
+                    }
                 }
             }
         }
