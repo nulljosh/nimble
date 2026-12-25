@@ -53,7 +53,7 @@ Answer pipeline:
 | `docs/engine.js` | JavaScript port of QueryEngine: tryMath, tryConvert, tryGraph, fallback to answer proxy; `listenLabel` words for the web mic |
 | `docs/sw.js` | Service worker: network first, cached shell when offline; precaches `i18n.js` and every locale |
 | `docs/i18n.js` | Web i18n runtime: picks the language (`?lang=`, saved choice, browser), swaps `data-i18n` text and `data-i18n-aria-label`/`title`/`placeholder` attributes, sets `<html lang>`, exposes `I18N.t` for dynamic strings |
-| `docs/locales/*.json` | Per-language strings, 32 languages. The 15 in `_meta.locales` are generated, never hand edited; the 15 in `_meta.webLocales` are web only for now and edited here; `ar` and `he` come from `i18n/rtl.json` |
+| `docs/locales/*.json` | Per-language strings, 32 languages. The 15 in `_meta.locales` are generated, never hand edited; the 15 in `_meta.webLocales` are edited here, and the generator reads them for the apps; `ar` and `he` come from `i18n/rtl.json` |
 | `docs/account.html` | Optional account: register, sign in, sign out, delete. Stretches the password in the browser and calls the Worker's `/account` routes |
 | `docs/privacy.html` | Privacy policy: no account needed, what an optional one keeps, no tracking |
 | `docs/splash.html` | Static splash screen (used by early PWA or app opening) |
@@ -81,6 +81,7 @@ Answer pipeline:
 | `i18n/strings.json` | The master of every UI string, keyed by the English literal, translated for the 15 languages in `_meta.locales`; a new string also needs a line in each `_meta.webLocales` file in `docs/locales/` |
 | `Resources/Localizable.xcstrings` | Generated String Catalog both app targets build; `Text("literal")` resolves against it |
 | `i18n/rtl.json` | Arabic and Hebrew for the web and the Apple apps; the generator writes `ar.json`, `he.json` and the String Catalog from it, `i18n.js` mirrors the page and SwiftUI mirrors the apps |
+| `i18n/kotlin-more.json` | The 15 `webLocales`, `ar` and `he` for the strings in `i18n/kotlin.json` |
 | `scripts/i18n-gen.mjs` | Zero-dependency generator: `i18n/strings.json` to `docs/locales/*.json` and `Resources/Localizable.xcstrings` |
 | `test/i18n.test.js` | Every locale has every master key with real text, markup keys exist, the offline shell caches the locales |
 | `scripts/build-site.sh` | Site assembly: copies `docs/` to `dist/` for static deployment (no bundler) |
