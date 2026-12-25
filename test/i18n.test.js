@@ -91,6 +91,17 @@ test("kotlin.json carries every locale for every key, with the same {slots}", ()
   }
 });
 
+test("kotlin-more.json carries the web-only and right-to-left languages for every Compose string", () => {
+  const more = JSON.parse(fs.readFileSync(path.join(root, "i18n/kotlin-more.json"), "utf8"));
+  assert.deepEqual(Object.keys(more), Object.keys(kotlin));
+  for (const [k, row] of Object.entries(more)) {
+    for (const l of [...webLocales, "ar", "he"]) {
+      assert.ok(typeof row[l] === "string" && row[l].trim(), `"${k}" has no ${l}`);
+      assert.equal(slots(row[l]), slots(k), `"${k}" ${l} slots`);
+    }
+  }
+});
+
 test("every tr(\"...\") in the Kotlin UI is in the catalog, and the generated table has it", () => {
   const all = { ...master, ...kotlin }, table = fs.readFileSync(path.join(root, "kmp/shared/src/commonMain/kotlin/com/nulljosh/nimble/I18nTable.kt"), "utf8");
   const dir = path.join(root, "kmp");
