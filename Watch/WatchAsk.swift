@@ -80,6 +80,21 @@ struct WatchAsk: View {
         Speaker.shared.stop()  // a new question stops the last answer's reading
         answer = nil
         credit = nil
+        // Units and plain math are instant here. Anything else goes to the iPhone's solver first, the same place in the
+        // order as `precalc` in localAnswer; with no iPhone in range the watch carries on alone.
+        if engine.convert(text) != nil || engine.evaluateMath(text) != nil {
+            answerHere(text)
+            return
+        }
+        loading = true
+        Task {
+            let solved = await PhoneSolver.shared.solve(text)
+            loading = false
+            if let solved { answer = solved } else { answerHere(text) }
+        }
+    }
+
+    private func answerHere(_ text: String) {
         // Same first step as AppState.performQuery on iPhone and Mac: units, math, graphs, time zones and constants,
         // all offline and instant. The offline exam runs this same chain.
         if let local = engine.localAnswer(text) {
