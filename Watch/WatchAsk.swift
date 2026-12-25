@@ -16,7 +16,7 @@ struct WatchAsk: View {
     private let engine = QueryEngine()
 
     private let recipient = "Nimble's answer service (open models from OpenAI, Alibaba and Google, run on Groq and Cloudflare)"
-    private let ink = Color(red: 0.54, green: 0.39, blue: 0.07)
+    private let ink = Color(red: 1.0, green: 0.79, blue: 0.19)  // brand yellow, as AppState.theme
 
     var body: some View {
         ScrollView {
