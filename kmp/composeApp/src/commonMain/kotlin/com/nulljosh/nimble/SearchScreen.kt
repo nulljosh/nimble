@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -338,7 +339,7 @@ private fun RecentList(
                 color = theme.accent,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
+                letterSpacing = if (isRightToLeft()) 0.sp else 1.sp, // Arabic letters join up
                 modifier = Modifier.weight(1f)
             )
             Text(
@@ -394,7 +395,7 @@ private fun SearchField(
             value = query,
             onValueChange = onChange,
             singleLine = true,
-            textStyle = TextStyle(color = theme.text, fontSize = 18.sp),
+            textStyle = TextStyle(color = theme.text, fontSize = 18.sp, textDirection = TextDirection.Content),
             cursorBrush = SolidColor(theme.accent),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
@@ -544,8 +545,12 @@ private fun ShowSteps(steps: List<String>, theme: NimbleTheme) {
         Modifier.defaultMinSize(minHeight = 48.dp).clickable(onClickLabel = tr("Show steps")) { open = !open },
         contentAlignment = Alignment.CenterStart,
     ) { Text(tr("Show steps"), color = theme.accent, fontSize = 14.sp) }
-    if (open) steps.forEachIndexed { i, line -> Text("${i + 1}. $line", color = theme.text, fontSize = 14.sp) }
+    if (open) steps.forEachIndexed { i, line -> Text("${i + 1}. $line", color = theme.text, fontSize = 14.sp, style = mathStyle()) }
 }
+
+/** Math reads left to right in every language: "-5" has no letter to say so, and would show as "5-" on a mirrored screen. */
+@Composable
+private fun mathStyle(): TextStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr)
 
 @Composable
 private fun WhyThisAnswer(text: String, pageUrl: String?, theme: NimbleTheme) {
@@ -583,7 +588,8 @@ private fun ResultCard(answer: Answer, theme: NimbleTheme, client: AnswerClient)
                     answer.value,
                     color = theme.accent,
                     fontSize = if (answer.steps.isEmpty()) 44.sp else 28.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    style = mathStyle(),
                 )
                 if (answer.steps.isNotEmpty()) ShowSteps(answer.steps, theme)
             }
@@ -610,7 +616,7 @@ private fun ResultCard(answer: Answer, theme: NimbleTheme, client: AnswerClient)
                         color = theme.muted,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.sp,
+                        letterSpacing = if (isRightToLeft()) 0.sp else 1.sp, // Arabic letters join up
                     )
                     QueryEngine.leadLines(answer.background, answer.aiNote).forEach { line ->
                         Spacer(Modifier.height(4.dp))
