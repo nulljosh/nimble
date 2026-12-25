@@ -34,9 +34,9 @@ a { color: inherit; }
 /* The offline pack buttons are long labels; the header keeps every tap target at 44px or more. */
 .top nav #ai, .top nav #private, .top nav #pack-get, .top nav #pack-drop { flex: none; white-space: nowrap; }
 .menu-btn { display: grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text); cursor: pointer; }
-.menu-btn:hover { color: var(--yellow-deep); }
+.menu-btn:hover { background: var(--color-bg2); }
 .menu-btn svg { width: 20px; height: 20px; }
-.menu-btn[aria-expanded="true"] { color: var(--yellow-deep); }
+.menu-btn[aria-expanded="true"] { background: var(--yellow); color: var(--black); }
 /* Phone: the links sit in a full-width sheet under the header. Hidden until the menu button opens it. */
 /* The open sheet is opaque (bg2 surface, hairline edge, soft radius), so nothing under it shows through. Rows are full width, 44px. */
 .top nav { display: none; position: absolute; top: calc(100% + var(--space-2)); left: var(--gutter); right: var(--gutter); z-index: 5; flex-direction: column; align-items: stretch;
@@ -79,15 +79,16 @@ form { position: relative; }
 }
 /* The ring sits on the whole field, not the text inside it. */
 .field input:focus-visible { outline: none; }
-.field:focus-within { border-color: var(--yellow-deep); box-shadow: 0 0 0 2px var(--yellow-deep), 0 8px 24px rgba(0,0,0,.08); }
-:focus-visible { outline: 2px solid var(--yellow-deep); outline-offset: 2px; }
+/* Focus rings are ink: yellow on white is too faint to see. */
+.field:focus-within { border-color: var(--text); box-shadow: 0 0 0 2px var(--text), 0 8px 24px rgba(0,0,0,.08); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .field input::placeholder { color: var(--text-light); text-overflow: ellipsis; }
 .mic {
   flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 calc(-1 * var(--space-1)); padding: 0;
   border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-light); cursor: pointer;
 }
 .mic:hover { color: var(--text); }
-.mic.on { color: var(--yellow-deep); }
+.mic.on { background: var(--yellow); color: var(--black); }
 .go {
   flex: none; min-height: 48px; border: 0; border-radius: 999px; padding: 0 var(--space-4); cursor: pointer;
   background: var(--yellow); color: var(--black); font: inherit; font-weight: 700; font-size: var(--fs-15);
@@ -103,6 +104,8 @@ form { position: relative; }
 .card p { font-size: var(--fs-22); line-height: var(--lh-lg); color: var(--text); }
 .card h3 { font-size: var(--fs-15); font-weight: 700; letter-spacing: -0.02em; color: var(--text-mid); margin-bottom: var(--space-2); }
 .card svg { width: 100%; height: auto; color: var(--yellow-deep); }
+/* Light mode: a yellow graph on white is too faint, so it takes ink. */
+@media (prefers-color-scheme: light) { .card svg { color: var(--text); } }
 .mockup-link { display: block; text-decoration: none; }
 .mockup-icon { display: block; width: 24px; height: 24px; border-radius: var(--radius-sm); margin-bottom: var(--space-2); }
 .mockup-link p { text-decoration: none; color: var(--text); }
@@ -184,7 +187,7 @@ form { position: relative; }
 .hist-dot::after { content: ""; position: absolute; left: 7px; top: 2px; width: 5px; height: 10px; border: solid var(--black); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); opacity: 0; }
 .hist-box input:checked + .hist-dot { background: var(--yellow-deep); border-color: var(--yellow-deep); }
 .hist-box input:checked + .hist-dot::after { opacity: 1; }
-.hist-box input:focus-visible + .hist-dot { outline: 2px solid var(--yellow-deep); outline-offset: 2px; }
+.hist-box input:focus-visible + .hist-dot { outline: 2px solid var(--text); outline-offset: 2px; }
 /* Edit mode's bottom bar: Select all, Copy selected, Delete selected, each a 44px button. */
 .hist-foot { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-3) 0 max(var(--space-3), env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); }
 .hist-foot[hidden] { display: none; }
@@ -319,7 +322,7 @@ var T=I18N.t;
       li.appendChild(b); recentList.appendChild(li);
     });
   }
-  document.getElementById('clear').addEventListener('click',function(){ hist.clear(); paintRecent(); });
+  document.getElementById('clear').addEventListener('click',function(){ hist.clear(); paintRecent(); q.focus(); });
   async function run(query, opts){
     query=(query||q.value||q.placeholder).trim(); if(!query) return;
     q.value=query; r.hidden=false; paintFlit();
@@ -589,7 +592,7 @@ var T=I18N.t;
     histAll.disabled=!items.length;
     paintHistoryBar();
     histList.textContent='';
-    items.forEach(function(e){
+    items.forEach(function(e,i){
       var li=document.createElement('li'); li.className='hist-row';
       if(histEditing){
         var lab=document.createElement('label'); lab.className='hist-pick';
@@ -606,7 +609,12 @@ var T=I18N.t;
         ask.onclick=function(){ histRestore=false; showHistory(false); run(e.q); };
         var del=document.createElement('button'); del.type='button'; del.className='hist-del';
         del.textContent=T('Delete'); del.setAttribute('aria-label', T('Delete')+': '+e.q);
-        del.onclick=function(){ hist.remove(e.q); histPicked.delete(e.q); paintHistory(); paintRecent(); };
+        // The pressed button is gone after the repaint: focus moves to the row that took its place, else Back.
+        del.onclick=function(){
+          hist.remove(e.q); histPicked.delete(e.q); paintHistory(); paintRecent();
+          var left=histList.querySelectorAll('.hist-del');
+          (left[Math.min(i,left.length-1)]||document.getElementById('hist-back')).focus();
+        };
         li.appendChild(ask); li.appendChild(del);
       }
       histList.appendChild(li);
