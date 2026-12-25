@@ -1,8 +1,25 @@
 {
   "version": 1,
   "file": "wikipedia-top-v1.json.gz",
-  "bytes": 3216037,
-  "count": 14000,
-  "builtAt": "2026-12-04",
-  "pageviews": "2026-11 plus 120 daily lists, vital articles first"
+  "bytes": 6060164,
+  "count": 27112,
+  "builtAt": "2026-12-25",
+  "pageviews": "2026-11 plus 120 daily lists, vital articles first",
+  "topics": {
+    "science": {
+      "file": "wikipedia-science-v1.json.gz",
+      "bytes": 671631,
+      "count": 2913
+    },
+    "history": {
+      "file": "wikipedia-history-v1.json.gz",
+      "bytes": 183124,
+      "count": 701
+    },
+    "geography": {
+      "file": "wikipedia-geography-v1.json.gz",
+      "bytes": 265909,
+      "count": 1196
+    }
+  }
 }
