@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.nulljosh/nimble",
-  "description": "Instant answers from Nimble: convert units, do math, plot a graph, and answer questions from live sources. Four tools: answer, convert, math and graph.",
+  "description": "Convert units, do math, plot graphs and answer questions. Tools: answer, convert, math, graph.",
   "repository": {
     "url": "https://github.com/nulljosh/nimble",
     "source": "github"
