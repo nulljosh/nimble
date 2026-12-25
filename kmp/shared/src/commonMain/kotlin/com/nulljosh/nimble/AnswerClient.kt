@@ -319,26 +319,32 @@ class AnswerClient(
     private suspend fun ddg(input: String): Answer.Text? = runCatchingNull {
         val url = "https://api.duckduckgo.com/?q=${input.encodeURLParameter()}" +
             "&format=json&no_html=1&skip_disambig=1"
-        val d = lenientJson.decodeFromString<DdgResponse>(http.get(url).bodyAsText())
+        ddgAnswer(http.get(url).bodyAsText())
+    }
+
+    /** DuckDuckGo's reply as an answer. The whole abstract stays as the grounding: it can settle a split its first sentence cannot. */
+    internal fun ddgAnswer(body: String): Answer.Text? {
+        val d = lenientJson.decodeFromString<DdgResponse>(body)
 
         d.answer?.takeIf { it.isNotEmpty() }?.let {
-            return@runCatchingNull Answer.Text(null, it.replace(htmlTag, ""), "DuckDuckGo")
+            return Answer.Text(null, it.replace(htmlTag, ""), "DuckDuckGo")
         }
         d.definition?.takeIf { it.isNotEmpty() }?.let {
-            return@runCatchingNull Answer.Text(
+            return Answer.Text(
                 d.heading, it, d.definitionSource ?: "DuckDuckGo", d.definitionUrl
             )
         }
         d.abstractText?.takeIf { it.isNotEmpty() }?.let {
-            return@runCatchingNull Answer.Text(
+            return Answer.Text(
                 d.heading,
                 firstSentence(it),
                 d.abstractSource ?: "DuckDuckGo",
                 d.abstractUrl,
                 photoUrl = d.image?.takeIf { img -> img.isNotEmpty() }?.let { img -> "https://duckduckgo.com$img" },
+                grounding = it,
             )
         }
-        null
+        return null
     }
 
     /** Body text of a URL, or null on a network failure or any non-200 reply. */
@@ -642,5 +648,6 @@ private inline fun <T> runCatchingNull(block: () -> T?): T? =
     try { block() } catch (_: Throwable) { null }
 
 // ponytail: encyclopedia paragraphs are not answers; keep the first sentence.
-private val sentenceBreak = Regex("""(?<=[.!?])\s+(?=[A-Z0-9"(])""")
+// No break after a short capitalized abbreviation ("U.S.", "Dr."), as SENTENCE_BREAK in docs/engine.js.
+private val sentenceBreak = Regex("""(?<!\b[A-Z][a-z]{0,2}\.)(?<=[.!?])\s+(?=[A-Z0-9"(])""")
 internal fun firstSentence(text: String): String = text.trim().split(sentenceBreak, limit = 2)[0].replace(Regex("\\s{2,}"), " ")
