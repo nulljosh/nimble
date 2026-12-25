@@ -64,7 +64,6 @@ struct OfflinePack: Sendable {
         let titleWords: [String]   // stop words removed, duplicates kept
         let titleSet: Set<String>  // title and aliases, every word
         let descSet: Set<String>
-        let textSet: Set<String>
     }
 
     struct Hit {
@@ -82,8 +81,7 @@ struct OfflinePack: Sendable {
             return Indexed(
                 titleWords: Self.tokens(Self.coreTitle(e.t)).filter { !Self.stop.contains($0) && !Self.titleFiller.contains($0) },
                 titleSet: Set(titleTokens + (e.a ?? []).flatMap(Self.tokens)),
-                descSet: Set(Self.tokens(e.d ?? "")),
-                textSet: Set(Self.tokens(e.e)))
+                descSet: Set(Self.tokens(e.d ?? "")))
         }
     }
 
@@ -125,11 +123,13 @@ struct OfflinePack: Sendable {
                     if fits { score += 3; named = true } else { score += 1 }
                 } else if ix.descSet.contains(w) {
                     score += 2
-                } else if ix.textSet.contains(w) {
-                    score += 1
                 }
             }
-            if named && score >= Self.minScore {
+            guard named else { continue }
+            // The intro's words count only for a named entry, so they are read here, not kept in memory for every article.
+            let textSet = Set(Self.tokens(entries[i].e))
+            score += want.filter { !ix.titleSet.contains($0) && !ix.descSet.contains($0) && textSet.contains($0) }.count
+            if score >= Self.minScore {
                 out.append(Hit(entry: entries[i], score: score, index: i, len: ix.titleWords.count))
             }
         }

@@ -1112,16 +1112,16 @@ function packHits(query, pack){
     // the lead sentence says the title "is the largest". "The Don is the fifth-longest river" does not.
     const ok = extra === 0 || (extra === 1 && !!sup && new RegExp("\\bis the " + sup + "\\b", "i").test(String(e.e||"").split(/(?<=\.)\s/)[0]));
     const title = new Set(packTokens(e.t).concat((e.a||[]).flatMap(packTokens)));
+    // Only an entry whose title is about the query can be a hit, so the longer texts of the others are never split.
+    if(!ok || !wanted.some(w => title.has(w))) return;
     const desc = new Set(packTokens(e.d)), text = new Set(packTokens(e.e));
-    let score = 0, named = false;
+    let score = 0;
     for(const w of want){
-      if(title.has(w)){
-        if(ok){ score += 3; named = true; } else score += 1;
-      }
+      if(title.has(w)) score += 3;
       else if(desc.has(w)) score += 2;
       else if(text.has(w)) score += 1;
     }
-    if(named && score >= PACK_MIN) hits.push({entry:e, score, index:i, len:titleWords.length});
+    if(score >= PACK_MIN) hits.push({entry:e, score, index:i, len:titleWords.length});
   });
   // Ties go to the shorter title (the plainer article), then to the more-viewed entry (earlier in the pack).
   return hits.sort((a, b) => b.score - a.score || a.len - b.len || a.index - b.index);
