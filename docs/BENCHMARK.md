@@ -476,7 +476,7 @@ First run, 2026-10-18: offline half 810 of 810; a 60-question AI slice (dates an
 
 ## The exam in 15 languages
 
-`test/exam-languages.js` asks the same 40 stable facts in each of the 15 UI languages, 600 questions in all. The pass mark is 95%, 38 of 40, for each language. `LNG=fr npm run exam:languages` runs one language, no `LNG` runs a different one each day, and `LNG=all` runs them all. Not scored yet. The translations still need a check by native speakers.
+`test/exam-languages.js` asks the same 147 questions in each of the 15 UI languages, 2,205 in all. They cover 147 of the 154 in the English exam (95%). Left out are four about English words and three whose English key takes any answer. The pass mark is 95%, 140 of 147, for each language. `LNG=fr npm run exam:languages` runs one language, no `LNG` runs a different one each day, and `LNG=all` runs them all. Not scored yet. The translations still need a check by native speakers.
 
 ## What it does not measure
 

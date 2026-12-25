@@ -4,6 +4,18 @@
     "Ask anything.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل عن أي شيء."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאלו כל דבר."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -99,6 +111,18 @@
     "Ask": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאלה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -194,6 +218,18 @@
     "Ask Nimble": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل Nimble"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשאול את Nimble"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -289,6 +325,18 @@
     "Get the app": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على التطبيق"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להורדת האפליקציה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -384,6 +432,18 @@
     "Source": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصدر"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -479,6 +539,18 @@
     "Recent": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأخيرة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחרונות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -574,6 +646,18 @@
     "Recent searches": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات البحث الأخيرة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפושים אחרונים"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -669,6 +753,18 @@
     "Clear": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניקוי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -764,6 +860,18 @@
     "Answer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجابة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -859,6 +967,18 @@
     "Thinking…": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التفكير…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חושב…"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -954,6 +1074,18 @@
     "Share": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1049,6 +1181,18 @@
     "Math, units and graphs work offline. Everything else gets one sentence and a source.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب والوحدات والرسوم البيانية تعمل دون اتصال. وكل ما عدا ذلك يحصل على جملة واحدة ومصدر."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון, יחידות וגרפים עובדים בלי חיבור. כל השאר מקבל משפט אחד ומקור."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1144,6 +1288,18 @@
     "Stop listening": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الاستماع"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפסקת ההאזנה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1239,6 +1395,18 @@
     "Ask by voice": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل بالصوت"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשאול בקול"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1334,6 +1502,18 @@
     "Listening": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الاستماع"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקשיב"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1429,6 +1609,18 @@
     "AI: on": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكاء الاصطناعي: مفعّل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינה מלאכותית: פועלת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1524,6 +1716,18 @@
     "AI: off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكاء الاصطناعي: متوقف"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינה מלאכותית: כבויה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1619,6 +1823,18 @@
     "AI: ask": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكاء الاصطناعي: السؤال أولاً"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינה מלאכותית: לשאול קודם"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1714,6 +1930,18 @@
     "Not chosen yet. Click to choose.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم الاختيار بعد. انقر للاختيار."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוד לא נבחר. לחצו כדי לבחור."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1809,6 +2037,18 @@
     "Click to turn AI answers off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر لإيقاف إجابات الذكاء الاصطناعي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחצו לכיבוי תשובות הבינה המלאכותית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1904,6 +2144,18 @@
     "Click to turn AI answers on": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر لتفعيل إجابات الذكاء الاصطناعي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחצו להפעלת תשובות הבינה המלאכותית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1999,6 +2251,18 @@
     "Before I answer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل أن أجيب"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפני שאענה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2094,6 +2358,18 @@
     "Use AI to answer?": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل أستخدم الذكاء الاصطناعي للإجابة؟"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשתמש בבינה מלאכותית כדי לענות?"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2189,6 +2465,18 @@
     "Nimble sends your question text, and nothing else, to %@. No account or personal data, and no record is kept. Change this any time in settings.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل Nimble نص سؤالك فقط، دون أي شيء آخر، إلى %@. لا حساب ولا بيانات شخصية، ولا يُحتفظ بأي سجل. يمكنك تغيير هذا في أي وقت من الإعدادات."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimble שולח את טקסט השאלה שלכם, ושום דבר אחר, אל %@. בלי חשבון ובלי מידע אישי, ולא נשמר שום תיעוד. אפשר לשנות זאת בכל עת בהגדרות."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2284,6 +2572,18 @@
     "powered by %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بواسطة %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מופעל על ידי %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2379,6 +2679,18 @@
     "Allow": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سماح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאשר"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2474,6 +2786,18 @@
     "Don't allow": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم السماح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לאשר"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2569,6 +2893,18 @@
     "computed offline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُسب دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חושב ללא חיבור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2664,6 +3000,18 @@
     "You're offline. Math, units and graphs still work.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت غير متصل. الحساب والوحدات والرسوم البيانية ما زالت تعمل."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין חיבור. חשבון, יחידות וגרפים עדיין עובדים."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2759,6 +3107,18 @@
     "No instant answer. Try a question, a sum, or \"5 miles to km\".": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد إجابة فورية. جرّب سؤالاً أو عملية حسابية أو \"5 miles to km\"."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תשובה מיידית. נסו שאלה, תרגיל, או \"5 miles to km\"."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2854,6 +3214,18 @@
     "Features": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الميزات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תכונות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2949,6 +3321,18 @@
     "Download": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הורדה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3044,6 +3428,18 @@
     "Open app": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح التطبيق"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת האפליקציה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3139,6 +3535,18 @@
     "Ask a question. Get one sentence back.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطرح سؤالاً. واحصل على جملة واحدة."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שואלים שאלה. מקבלים משפט אחד."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3234,6 +3642,18 @@
     "Math and units answer on your device. Everything else, one sentence with a source.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب والوحدات تُجاب على جهازك. وكل ما عدا ذلك بجملة واحدة مع مصدر."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ויחידות נענים במכשיר שלכם. כל השאר, משפט אחד עם מקור."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3329,6 +3749,18 @@
     "Open the web app": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح تطبيق الويب"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת אפליקציית הרשת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3424,6 +3856,18 @@
     "Download for Mac": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل لنظام Mac"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הורדה ל-Mac"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3519,6 +3963,18 @@
     "Answers, not ten blue links.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجابات، لا عشرة روابط زرقاء."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובות, לא עשרה קישורים כחולים."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3614,6 +4070,18 @@
     "Math and units, offline": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب والوحدات دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ויחידות, ללא חיבור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3709,6 +4177,18 @@
     "Two models, one sentence": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نموذجان وجملة واحدة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שני מודלים, משפט אחד"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3804,6 +4284,18 @@
     "Graphs": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسوم البيانية"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרפים"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3899,6 +4391,18 @@
     "Every platform": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المنصات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל הפלטפורמות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3994,6 +4498,18 @@
     "About Nimble": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حول Nimble"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "על אודות Nimble"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4089,6 +4605,18 @@
     "Open Nimble": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح Nimble"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת Nimble"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4184,6 +4712,18 @@
     "Settings…": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות…"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4279,6 +4819,18 @@
     "Settings": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4374,6 +4926,18 @@
     "Quit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציאה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4469,6 +5033,18 @@
     "Quit Nimble": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء Nimble"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יציאה מ-Nimble"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4564,6 +5140,18 @@
     "Copy Result": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ النتيجة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת התוצאה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4659,6 +5247,18 @@
     "Copy result": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ النتيجة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת התוצאה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4754,6 +5354,18 @@
     "Copy Search Link": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ رابط البحث"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת קישור החיפוש"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4849,6 +5461,18 @@
     "Open in DuckDuckGo": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في DuckDuckGo"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחה ב-DuckDuckGo"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4944,6 +5568,18 @@
     "Search on DuckDuckGo →": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث في DuckDuckGo ←"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש ב-DuckDuckGo ←"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5039,6 +5675,18 @@
     "Preferences": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفضيلات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העדפות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5134,6 +5782,18 @@
     "Theme": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכת נושא"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5229,6 +5889,18 @@
     "THEME": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערכת נושא"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5324,6 +5996,18 @@
     "PREFERENCES": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفضيلات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העדפות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5419,6 +6103,18 @@
     "AI ENGINE": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محرك الذكاء الاصطناعي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנוע בינה מלאכותית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5514,6 +6210,18 @@
     "AI Engine": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محرك الذكاء الاصطناعي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנוע בינה מלאכותית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5609,6 +6317,18 @@
     "TRY": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסו"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5704,6 +6424,18 @@
     "RECENT": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأخيرة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחרונות"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5799,6 +6531,18 @@
     "RESULT": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النتيجة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5894,6 +6638,18 @@
     "Version": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5989,6 +6745,18 @@
     "Offline Math": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ללא חיבור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6084,6 +6852,18 @@
     "Offline math": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון ללא חיבור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6179,6 +6959,18 @@
     "Launch on Startup": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التشغيل عند بدء الجهاز"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלה עם עליית המחשב"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6274,6 +7066,18 @@
     "Default Suggestions": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاقتراحات الافتراضية"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות ברירת מחדל"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6369,6 +7173,18 @@
     "AI Answers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجابات الذكاء الاصطناعي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובות בינה מלאכותית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6464,6 +7280,18 @@
     "Model": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النموذج"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6559,6 +7387,18 @@
     "Server": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخادم"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שרת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6654,6 +7494,18 @@
     "Engine": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحرك"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מנוע"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6749,6 +7601,18 @@
     "Got it": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسناً"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבנתי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6844,6 +7708,18 @@
     "What's new in %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد في %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מה חדש ב-%@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -6939,6 +7815,18 @@
     "Don't Allow": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم السماح"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לאשר"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7034,6 +7922,18 @@
     "Share answer as image": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة الإجابة كصورة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף התשובה כתמונה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7129,6 +8029,18 @@
     "When on, the text you type is sent to %@. Nothing else is sent. When off, answers come from DuckDuckGo and Wikipedia only.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند التفعيل، يُرسل النص الذي تكتبه إلى %@. ولا يُرسل أي شيء آخر. وعند الإيقاف، تأتي الإجابات من DuckDuckGo وWikipedia فقط."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כשהאפשרות פועלת, הטקסט שאתם מקלידים נשלח אל %@. שום דבר אחר לא נשלח. כשהיא כבויה, התשובות מגיעות רק מ-DuckDuckGo ומ-Wikipedia."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7224,6 +8136,18 @@
     "To answer, Nimble sends the text you type, and nothing else, to %@. No account, contacts, location or identifiers are sent, and Nimble keeps no record of it. If you don't allow this, answers come from DuckDuckGo and Wikipedia only. You can change this in Settings.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للإجابة، يرسل Nimble النص الذي تكتبه فقط، دون أي شيء آخر، إلى %@. لا يُرسل أي حساب أو جهات اتصال أو موقع أو معرّفات، ولا يحتفظ Nimble بأي سجل لذلك. إذا لم تسمح بهذا، تأتي الإجابات من DuckDuckGo وWikipedia فقط. يمكنك تغيير هذا من الإعدادات."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדי לענות, Nimble שולח את הטקסט שאתם מקלידים, ושום דבר אחר, אל %@. לא נשלחים חשבון, אנשי קשר, מיקום או מזהים, ו-Nimble לא שומר תיעוד של כך. אם לא תאשרו זאת, התשובות יגיעו רק מ-DuckDuckGo ומ-Wikipedia. אפשר לשנות זאת בהגדרות."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7319,6 +8243,18 @@
     "Your key stays on this device and is sent only to %@.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى مفتاحك على هذا الجهاز ولا يُرسل إلا إلى %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח שלכם נשאר במכשיר הזה ונשלח רק אל %@."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7414,6 +8350,18 @@
     "Asks this again": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطرح هذا السؤال مجدداً"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שואל את זה שוב"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7509,6 +8457,18 @@
     "On device (Apple Intelligence)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على الجهاز (Apple Intelligence)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "במכשיר (Apple Intelligence)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7604,6 +8564,18 @@
     "Samantha is running": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samantha تعمل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samantha פועלת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7699,6 +8671,18 @@
     "Samantha is not running": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samantha لا تعمل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samantha לא פועלת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7794,6 +8778,18 @@
     "Checking Samantha": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحقق من Samantha"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בודק את Samantha"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7889,6 +8885,18 @@
     "Start": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעלה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7984,6 +8992,18 @@
     "Test": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8079,6 +9099,18 @@
     "Last answer: %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر إجابة: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התשובה האחרונה: %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8174,6 +9206,18 @@
     "Show steps": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الخطوات"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת השלבים"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8269,6 +9313,18 @@
     "Background": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلفية"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רקע"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8364,6 +9420,18 @@
     "The free AI is out of answers for today, so this is from Wikipedia. It resets in the evening.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفدت إجابات الذكاء الاصطناعي المجانية لهذا اليوم، لذا هذه من Wikipedia. تتجدد في المساء."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובות הבינה המלאכותית החינמיות להיום נגמרו, ולכן זה מ-Wikipedia. המכסה מתאפסת בערב."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8459,6 +9527,18 @@
     "Not a direct answer to your question. Background from Wikipedia:": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليست إجابة مباشرة عن سؤالك. خلفية من Wikipedia:"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זו לא תשובה ישירה לשאלה שלכם. רקע מ-Wikipedia:"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8554,6 +9634,18 @@
     "New question": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سؤال جديد"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שאלה חדשה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8649,6 +9741,18 @@
     "History": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היסטוריה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8744,6 +9848,18 @@
     "Back": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8839,6 +9955,18 @@
     "Edit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -8934,6 +10062,18 @@
     "Done": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9029,6 +10169,18 @@
     "Delete": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9124,6 +10276,18 @@
     "Delete selected": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف المحدد"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקת הנבחרים"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9219,6 +10383,18 @@
     "Copy selected": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ المحدد"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקת הנבחרים"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9314,6 +10490,18 @@
     "Copied": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم النسخ"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הועתק"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9409,6 +10597,18 @@
     "Ask again": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل مجدداً"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשאול שוב"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9504,6 +10704,18 @@
     "No questions yet.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد أسئلة بعد."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין אין שאלות."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9599,6 +10811,18 @@
     "Select all": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد الكل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת הכול"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9694,6 +10918,18 @@
     "Menu": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القائمة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תפריט"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9789,6 +11025,18 @@
     "Download offline answers": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل الإجابات دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הורדת תשובות ללא חיבור"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9884,6 +11132,18 @@
     "Download offline answers (about %lld MB)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل الإجابات دون اتصال (نحو %lld MB)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הורדת תשובות ללא חיבור (בערך %lld MB)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -9979,6 +11239,18 @@
     "Downloading offline answers…": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تنزيل الإجابات دون اتصال…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוריד תשובות ללא חיבור…"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10074,6 +11346,18 @@
     "Remove offline pack": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة حزمة دون اتصال"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת החבילה הלא מקוונת"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10169,6 +11453,18 @@
     "Could not download the offline pack. Try again on a connection.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تنزيل حزمة دون اتصال. حاول مجدداً عند توفر اتصال."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה להוריד את החבילה הלא מקוונת. נסו שוב כשיש חיבור."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10264,6 +11560,18 @@
     "Offline pack · Wikipedia (CC BY-SA)": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حزمة دون اتصال · Wikipedia (CC BY-SA)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חבילה לא מקוונת · Wikipedia (CC BY-SA)"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10359,6 +11667,18 @@
     "Not in the offline pack. Math, units and graphs still work offline.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير موجود في حزمة دون اتصال. الحساب والوحدات والرسوم البيانية ما زالت تعمل دون اتصال."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצא בחבילה הלא מקוונת. חשבון, יחידות וגרפים עדיין עובדים בלי חיבור."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10454,6 +11774,18 @@
     "Private: on": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوضع الخاص: مفعّل"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב פרטי: פועל"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10549,6 +11881,18 @@
     "Private: off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوضع الخاص: متوقف"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מצב פרטי: כבוי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10644,6 +11988,18 @@
     "Nothing leaves this device. Click to turn private mode off": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء يغادر هذا الجهاز. انقر لإيقاف الوضع الخاص"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שום דבר לא יוצא מהמכשיר. לחצו לכיבוי המצב הפרטי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10739,6 +12095,18 @@
     "Click to answer only from this device": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر للإجابة من هذا الجهاز فقط"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחצו כדי לענות רק מהמכשיר הזה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10834,6 +12202,18 @@
     "Private mode is on, so nothing leaves this device. Math, units and graphs work. Download the offline answers to look up facts.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوضع الخاص مفعّل، لذا لا شيء يغادر هذا الجهاز. الحساب والوحدات والرسوم البيانية تعمل. نزّل الإجابات دون اتصال للبحث عن المعلومات."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המצב הפרטי פועל, ולכן שום דבר לא יוצא מהמכשיר. חשבון, יחידות וגרפים עובדים. הורידו את התשובות ללא חיבור כדי לחפש עובדות."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -10929,6 +12309,18 @@
     "Listen": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استماع"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האזנה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11024,6 +12416,18 @@
     "Stop": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עצירה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11119,6 +12523,18 @@
     "Copy": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11214,6 +12630,18 @@
     "Card: %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطاقة: %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס: %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11309,6 +12737,18 @@
     "Wide": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عريضة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רחב"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11404,6 +12844,18 @@
     "Square": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مربعة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ריבוע"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11499,6 +12951,18 @@
     "Story": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قصة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סטורי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11594,6 +13058,18 @@
     "Card": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כרטיס"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11689,6 +13165,18 @@
     "Tell me more": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبرني المزيد"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספרו לי עוד"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11784,6 +13272,18 @@
     "Nothing more to add": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد ما يضاف"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מה להוסיף"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11879,6 +13379,18 @@
     "from %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתוך %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -11974,6 +13486,18 @@
     "This is wrong": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا خطأ"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה שגוי"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12069,6 +13593,18 @@
     "Thanks, we'll check it": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكراً، سنتحقق من ذلك"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תודה, נבדוק את זה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12164,6 +13700,18 @@
     "Get %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לרכישת %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12259,6 +13807,18 @@
     "You have %@": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لديك %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לכם %@"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12354,6 +13914,18 @@
     "AI answers with no daily limit": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجابات الذكاء الاصطناعي بلا حد يومي"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תשובות בינה מלאכותית ללא הגבלה יומית"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12449,6 +14021,18 @@
     "Tell me more, on every answer": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"أخبرني المزيد\" في كل إجابة"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"ספרו לי עוד\" בכל תשובה"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12544,6 +14128,18 @@
     "Math, units, graphs, live cards, offline answers, Private mode and your own AI key stay free, and so do %lld AI answers a day.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى الحساب والوحدات والرسوم البيانية والبطاقات المباشرة والإجابات دون اتصال والوضع الخاص ومفتاح الذكاء الاصطناعي الخاص بك مجانية، وكذلك %lld من إجابات الذكاء الاصطناعي يومياً."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון, יחידות, גרפים, כרטיסים חיים, תשובות ללא חיבור, מצב פרטי ומפתח הבינה המלאכותית שלכם נשארים בחינם, וכך גם %lld תשובות בינה מלאכותית ביום."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12639,6 +14235,18 @@
     "That was today's %lld free AI answers. Everything else still works, and they start again tomorrow.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُخدمت إجابات الذكاء الاصطناعي المجانية لليوم وعددها %lld. كل ما عدا ذلك ما زال يعمل، وتتجدد غداً."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אלה היו %lld תשובות הבינה המלאכותית החינמיות להיום. כל השאר ממשיך לעבוד, והן מתחדשות מחר."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -12734,6 +14342,18 @@
     "You had this app before it had plans, so you keep everything.": {
       "extractionState": "manual",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كان لديك هذا التطبيق قبل ظهور الخطط، لذا تحتفظ بكل شيء."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האפליקציה הייתה אצלכם לפני שהיו תוכניות, ולכן הכול נשאר שלכם."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",

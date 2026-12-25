@@ -10,6 +10,7 @@ struct NimbleApp: App {
         // QA only: `-shotStub YES` answers the free Worker with the quota-out reply (Sources/iOS/QAWorkerStub.swift).
         if UserDefaults.standard.bool(forKey: "shotStub") { QAWorkerStub.install() }
         #endif
+        WatchSolver.shared.start()
     }
 
     var body: some Scene {

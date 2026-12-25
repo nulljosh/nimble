@@ -12,12 +12,12 @@ const { locales } = JSON.parse(readFileSync(new URL("../i18n/strings.json", impo
 const realFetch = globalThis.fetch;
 test.after(() => { globalThis.fetch = realFetch; });
 
-test("every UI language has the same 40 questions, none empty or repeated", () => {
+test("every UI language has the same 147 questions, none empty or repeated", () => {
   assert.deepEqual(Object.keys(QUESTIONS).sort(), [...locales].sort());
   for (const l of locales) {
     const Q = examFor(l);
-    assert.equal(Q.length, 40, l);
-    assert.equal(new Set(Q.map(([q]) => q.trim()).filter(Boolean)).size, 40, l);
+    assert.equal(Q.length, 147, l);
+    assert.equal(new Set(Q.map(([q]) => q.trim()).filter(Boolean)).size, 147, l);
     for (const [q, re] of Q) assert.ok(re instanceof RegExp, `${l} "${q}" has no answer`);
   }
 });
@@ -34,6 +34,12 @@ test("an answer counts in its own script, with its own digits, and a wrong one d
   assert.ok(grade(key("pa", 1), "੧੯੪੫ ਵਿੱਚ।"));
   assert.ok(grade(key("pa", 39), "ਪ੍ਰਸ਼ਾਂਤ ਮਹਾਂਸਾਗਰ।"));
   assert.equal(grade(key("fr", 11), "Il y en a 2060."), false);
+  // Questions 41 to 147 live in test/languages: a few along the way show the questions and the key stay in step.
+  assert.ok(grade(key("de", 48), "7! = 5.040"));
+  assert.ok(grade(key("hi", 74), "लगभग 3,84,400 किलोमीटर।"));
+  assert.ok(grade(key("ja", 69), "約30万キロメートル毎秒です。"));
+  for (const [l, brasilia] of Object.entries({ fr: "Brasilia.", zh: "巴西利亚。", ja: "ブラジリアです。", ko: "브라질리아입니다.", ru: "Бразилиа.", hi: "ब्रासीलिया।", pa: "ਬ੍ਰਾਸੀਲੀਆ।" })) assert.ok(grade(key(l, 127), brasilia), l);
+  for (const [l, page] of Object.entries({ tr: "Larry Page.", zh: "拉里·佩奇。", ja: "ラリー・ペイジです。", ko: "래리 페이지입니다.", ru: "Ларри Пейдж.", hi: "लैरी पेज।", pa: "ਲੈਰੀ ਪੇਜ।" })) assert.ok(grade(key(l, 147), page), l);
 });
 
 test("the worker keeps an answer with no Latin letter or digit", async () => {

@@ -3,10 +3,12 @@
 ## [Unreleased]
 
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
+- feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app
-- test: 40 exam questions in all 15 languages, `npm run exam:languages`
+- test: 147 of the 154 exam questions in all 15 languages, `npm run exam:languages`
 - feat(web, worker): make a free API key, or revoke one, at nimble.jaybulb.com/keys. No account needed
 - fix(kotlin): Android, Windows and Linux wait 15 seconds for an AI answer, like iPhone, Mac and web, instead of giving up after 8
+- fix(kotlin): "define" questions on Android, Windows and Linux are answered by a dictionary, like the web, instead of the AI or a loose Wikipedia match
 - test(kotlin): the live question exam runs on the engine Android, Windows and Linux share, with the same questions and pass bar as the web
 - fix(worker): a question in another language is answered in that language, and an answer written only in Chinese, Japanese, Korean, Russian, Hindi or Punjabi letters is no longer thrown away
 - feat(web): 32 languages, up from 15. New: Arabic and Hebrew, with the page laid out right to left, Ukrainian, Swedish, Danish, Finnish, Czech, Slovak, Romanian, Hungarian, Greek, Bulgarian, Croatian, Indonesian, Vietnamese, Thai and Bengali

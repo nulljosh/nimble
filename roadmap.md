@@ -17,7 +17,8 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 - [x] Download offline answers by default; people can delete them in Settings. 2026-12-18: iPhone, Mac, Android and the installed web app, on Wi-Fi, never in Private mode. In the next store build. #97
 - [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
 - [x] Home screen: what can be improved? A code read (2026-12-22; the screenshot is not in the repo) found that Clear deleted all history on one tap, and that Clear and the question rows were too small to tap easily. Fixed on iPhone, in the next store build. #105
-- [ ] New App Store screenshots without the primitive.dev example. #90 #93
+- [x] Take the primitive.dev example out of the App Store screenshots and the newest listing text in the repo. Both ask about wikipedia.org now, and the "Store screenshots" run under Actions takes the iPhone and iPad pictures. #93
+- [ ] Look over the new screenshots and upload them to App Store Connect, which Joshua does. #90
 
 ## The road to v100
 
@@ -44,7 +45,7 @@ Closed.
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
 - [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. They can now take the live exam (docs/BENCHMARK.md). Left: run it and fix any miss. #30
-- [ ] Apple Watch answers by voice with the same exam score as the phone. #66
+- [ ] Apple Watch answers by voice with the same exam score as the phone. The offline pack is on the watch, and course questions are solved by the paired iPhone. Left: solving them with no iPhone in range. #66
 
 ### v61-v70 Voice: ask and hear it, hands free
 
@@ -55,12 +56,12 @@ Closed.
 
 ### v71-v80 Developers: the engine as a service
 
-- [ ] Self-serve API keys with a free tier and the $1 unlock, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Left: the $1 unlock, which needs a payment account and a decision on what it buys. #72
+- [x] Self-serve API keys with a free tier, issued and revoked from a page. Free keys are made and revoked at `docs/keys.html`. Only the free tier is offered for now, so there is no $1 unlock (owner's answer, 2026-12-24). #72
 - [ ] MCP server listed in the public registries with the four tools. #73
 
 ### v81-v90 Every language, every person
 
-- [ ] The exam translated into all 15 UI languages, each at 95%. 40 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language, translate the rest. #34 #74
+- [ ] The exam translated into all 15 UI languages, each at 95%. 147 of the 154 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language. #34 #74
 - [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
 - [ ] 30 UI languages. The web has 32, Arabic and Hebrew included. Left: the 17 new ones on iPhone, Mac, Android and desktop. #76
 - [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77
@@ -87,7 +88,7 @@ Each bullet is one PR. Bugs, features, and UI/UX are mixed together, grab any on
 
 ## Blocked on Joshua
 
-- **User accounts.** Joshua said yes. Register, sign in, sign out and delete are at `docs/account.html`, with the privacy policy drafted to match. Left: deploy the Worker, read the policy, and decide what an account should hold before it goes in the apps. #95
+- **User accounts?** Login and register, plus a privacy policy change. Nimble has no accounts today, so this needs a yes first. #95
 - **Launch posts.** Product Hunt and Hacker News, from launch/. #39
 
 - **Apple Private Cloud Compute.** Apple's bigger cloud model is free for Small Business Program apps (iOS/macOS 27, `PrivateCloudComputeLanguageModel`). It needs the managed entitlement `com.apple.developer.private-cloud-compute`: request it at https://developer.apple.com/contact/request/private-cloud-compute/. Once granted: grade it on the exam, and if it clears 95% it becomes an answer tier on Apple builds (never in Private mode, since it leaves the device).

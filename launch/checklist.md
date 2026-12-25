@@ -1,7 +1,7 @@
 # Launch checklist, Nimble Answers (Joshua's manual steps)
 
 - [ ] Product Hunt: create the post from launch/producthunt.md, pick a launch day, submit for a hunter if not self-hunting.
-- [ ] Hacker News: post launch/hn.md manually to Show HN when ready (never auto-posted).
+- No Hacker News post. Owner's decision (2026-12-24). launch/hn.md stays as an unposted draft.
 - [ ] Reddit: post each file in launch/reddit/ on its own day, per launch/reddit/checklist.md. Check karma/flair gates first, don't guess.
 - [ ] X: post launch/x.md as a thread.
 - [ ] Gallery: launch/gallery/03-mac-hud.png is 1280x800, not exactly PH's 1270x760/3:2 spec. Left as-is since it's close and composing an exact crop risked cropping the HUD; recrop by hand if PH flags it.

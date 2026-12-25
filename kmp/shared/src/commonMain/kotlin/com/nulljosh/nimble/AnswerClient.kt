@@ -178,6 +178,9 @@ class AnswerClient(
         // Pattern-gated live cards come before the AI, same order as the web: etymology, weather, time, currency.
         cards.card(input)?.let { return Answer.CardAnswer(it) }
 
+        // "define X" is a dictionary's answer, before any AI or encyclopedia, as on the web.
+        Definitions.answer(input) { fetchText(it) }?.let { return it }
+
         // News is gated before the AI so "news" never gets an invented answer. A failed feed falls through.
         newsPlace(input)?.let { place -> news(place)?.let { return it } }
 

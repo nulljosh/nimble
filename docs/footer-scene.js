@@ -142,8 +142,8 @@
     gl.uniform2f(u("res"), w, h);
     gl.uniform1f(u("time"), still ? 0 : (performance.now() - t0) / 1000);
     gl.uniform1f(u("dpr"), dpr);
-    gl.uniform3fv(u("paper"), rgb(css.getPropertyValue("--scene-paper").trim() || "#f5f0e4"));
-    gl.uniform3fv(u("ink"), rgb(css.getPropertyValue("--scene-ink").trim() || "#8a6412"));
+    gl.uniform3fv(u("paper"), rgb(css.getPropertyValue("--scene-paper").trim() || "#fff"));
+    gl.uniform3fv(u("ink"), rgb(css.getPropertyValue("--scene-ink").trim() || "#1d1d1f"));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   draw();
