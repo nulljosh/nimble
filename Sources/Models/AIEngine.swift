@@ -50,7 +50,7 @@ struct AIConfig: Codable, Equatable, Sendable {
     var resolvedModel: String { model.isEmpty ? engine.defaultModel : model }
     var resolvedBaseURL: String { baseURL.isEmpty ? engine.defaultBaseURL : baseURL }
 
-    static let systemPrompt = "Answer in one short factual sentence. No preamble, no markdown. If you do not know, reply exactly UNKNOWN."
+    static let systemPrompt = "Answer in one short factual sentence. No preamble, no markdown. Answer in the language the question is written in, even when the reference text is in another. If you do not know, reply exactly UNKNOWN, in any language."
 
     /// Local engines get live Wikipedia intros plus today's date, like the free proxy, because
     /// model weights are frozen ("Justin Trudeau" in 2026). Mirrors `grounding()` in docs/engine.js.

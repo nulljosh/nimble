@@ -948,7 +948,7 @@ async function localTime(query){
 // --- AI engine (settings) ---
 // Nimble is the free house proxy. The others call the vendor straight from the browser with
 // the visitor's own key, stored in localStorage and sent nowhere else.
-const SYSTEM = "Answer in one short factual sentence. No preamble, no markdown. If you do not know, reply exactly UNKNOWN.";
+const SYSTEM = "Answer in one short factual sentence. No preamble, no markdown. Answer in the language the question is written in, even when the reference text is in another. If you do not know, reply exactly UNKNOWN, in any language.";
 const ENGINES = {
   nimble:{name:"Nimble (free)", model:"", base:ANSWER_PROXY},
   claude:{name:"Claude", key:true, model:"claude-opus-5-5", base:"https://api.anthropic.com"},

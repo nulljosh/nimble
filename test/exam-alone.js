@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path");
 const E = require("../docs/engine.js");
 const BASE = process.env.BASE || "http://localhost:8000", MODEL = process.env.MODEL || "Qwen3.5-9B-OptiQ-4bit";
-const SYSTEM = "Answer in one short factual sentence. No preamble, no markdown. If you do not know, reply exactly UNKNOWN."; // as in docs/engine.js
+const SYSTEM = "Answer in one short factual sentence. No preamble, no markdown. Answer in the language the question is written in, even when the reference text is in another. If you do not know, reply exactly UNKNOWN, in any language."; // as in docs/engine.js
 const src = fs.readFileSync(path.join(__dirname, "exam.js"), "utf8");
 const Q = eval(src.slice(src.indexOf("const Q=[") + 8, src.indexOf("];\n(async") + 1));
 const needsModel = async (q, re) => re.source !== "\\w+" && !/^weather in /.test(q) && !E.currencyExpr(q) && !E.siteHost(q)
