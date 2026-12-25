@@ -1112,16 +1112,16 @@ function packHits(query, pack){
     // the lead sentence says the title "is the largest". "The Don is the fifth-longest river" does not.
     const ok = extra === 0 || (extra === 1 && !!sup && new RegExp("\\bis the " + sup + "\\b", "i").test(String(e.e||"").split(/(?<=\.)\s/)[0]));
     const title = new Set(packTokens(e.t).concat((e.a||[]).flatMap(packTokens)));
+    // Only an entry whose title is about the query can be a hit, so the longer texts of the others are never split.
+    if(!ok || !wanted.some(w => title.has(w))) return;
     const desc = new Set(packTokens(e.d)), text = new Set(packTokens(e.e));
-    let score = 0, named = false;
+    let score = 0;
     for(const w of want){
-      if(title.has(w)){
-        if(ok){ score += 3; named = true; } else score += 1;
-      }
+      if(title.has(w)) score += 3;
       else if(desc.has(w)) score += 2;
       else if(text.has(w)) score += 1;
     }
-    if(named && score >= PACK_MIN) hits.push({entry:e, score, index:i, len:titleWords.length});
+    if(score >= PACK_MIN) hits.push({entry:e, score, index:i, len:titleWords.length});
   });
   // Ties go to the shorter title (the plainer article), then to the more-viewed entry (earlier in the pack).
   return hits.sort((a, b) => b.score - a.score || a.len - b.len || a.index - b.index);
@@ -4740,6 +4740,57 @@ function constant(query){
   return hit ? {title:hit[1], body:hit[2], src:"NIST", url:"https://physics.nist.gov/cuu/Constants/"} : null;
 }
 
+// World capitals with no network, asked after the offline pack; online the answer has a photo and a source. The same text
+// is in Capitals.kt (Kotlin), and Swift calls capitalAnswer(). The answer adds the last full stop: "Washington, D.C" + ".".
+const CAPITALS = new Map(`
+  afghanistan=Kabul; albania=Tirana; algeria=Algiers; andorra=Andorra la Vella; angola=Luanda; antigua and barbuda=St. John's
+  argentina=Buenos Aires; armenia=Yerevan; australia=Canberra; austria=Vienna; azerbaijan=Baku; bahamas=Nassau; bahrain=Manama
+  bangladesh=Dhaka; barbados=Bridgetown; belarus=Minsk; belgium=Brussels; belize=Belmopan; benin=Porto-Novo, with the government in Cotonou
+  bhutan=Thimphu; bolivia=Sucre, with the government in La Paz; bosnia and herzegovina=Sarajevo; bosnia=Sarajevo; botswana=Gaborone
+  brazil=Brasília; brunei=Bandar Seri Begawan; bulgaria=Sofia; burkina faso=Ouagadougou; burundi=Gitega; cambodia=Phnom Penh
+  cameroon=Yaoundé; cape verde=Praia; central african republic=Bangui; chad=N'Djamena; chile=Santiago; china=Beijing; colombia=Bogotá
+  comoros=Moroni; costa rica=San José; croatia=Zagreb; cuba=Havana; cyprus=Nicosia; czechia=Prague; czech republic=Prague
+  democratic republic of the congo=Kinshasa; dr congo=Kinshasa; drc=Kinshasa; republic of the congo=Brazzaville; denmark=Copenhagen
+  djibouti=Djibouti City; dominica=Roseau; dominican republic=Santo Domingo; east timor=Dili; timor-leste=Dili; ecuador=Quito
+  egypt=Cairo; el salvador=San Salvador; england=London; eritrea=Asmara; estonia=Tallinn; eswatini=Mbabane, with parliament in Lobamba
+  ethiopia=Addis Ababa; fiji=Suva; finland=Helsinki; france=Paris; gabon=Libreville; gambia=Banjul
+  georgia=Tbilisi for the country, Atlanta for the US state; germany=Berlin; ghana=Accra; greece=Athens; greenland=Nuuk
+  grenada=St. George's; guatemala=Guatemala City; guinea=Conakry; guinea-bissau=Bissau; guyana=Georgetown; haiti=Port-au-Prince
+  honduras=Tegucigalpa; hungary=Budapest; iceland=Reykjavik; india=New Delhi; indonesia=Jakarta, with a new capital, Nusantara, being built
+  iran=Tehran; iraq=Baghdad; ireland=Dublin; israel=Jerusalem is its declared capital, though most countries keep their embassies in Tel Aviv
+  italy=Rome; ivory coast=Yamoussoukro, with the government in Abidjan; jamaica=Kingston; japan=Tokyo; jordan=Amman; kazakhstan=Astana
+  kenya=Nairobi; kiribati=South Tarawa; kosovo=Pristina; kuwait=Kuwait City; kyrgyzstan=Bishkek; laos=Vientiane; latvia=Riga
+  lebanon=Beirut; lesotho=Maseru; liberia=Monrovia; libya=Tripoli; liechtenstein=Vaduz; lithuania=Vilnius; luxembourg=Luxembourg City
+  madagascar=Antananarivo; malawi=Lilongwe; malaysia=Kuala Lumpur, with the government in Putrajaya; maldives=Malé; mali=Bamako
+  malta=Valletta; marshall islands=Majuro; mauritania=Nouakchott; mauritius=Port Louis; mexico=Mexico City; micronesia=Palikir
+  moldova=Chișinău; monaco=Monaco is a city-state, so it is its own capital; mongolia=Ulaanbaatar; montenegro=Podgorica; morocco=Rabat
+  mozambique=Maputo; myanmar=Naypyidaw; burma=Naypyidaw; namibia=Windhoek; nauru=Nauru has no official capital. Its government is in Yaren
+  nepal=Kathmandu; netherlands=Amsterdam, with the government in The Hague; new zealand=Wellington; nicaragua=Managua; niger=Niamey
+  nigeria=Abuja; north korea=Pyongyang; north macedonia=Skopje; northern ireland=Belfast; norway=Oslo; oman=Muscat; pakistan=Islamabad
+  palau=Ngerulmud; palestine=East Jerusalem is its declared capital, with the government in Ramallah; panama=Panama City
+  papua new guinea=Port Moresby; paraguay=Asunción; peru=Lima; philippines=Manila; poland=Warsaw; portugal=Lisbon; puerto rico=San Juan
+  qatar=Doha; romania=Bucharest; russia=Moscow; rwanda=Kigali; saint kitts and nevis=Basseterre; st kitts and nevis=Basseterre
+  saint lucia=Castries; st lucia=Castries; saint vincent and the grenadines=Kingstown; st vincent and the grenadines=Kingstown
+  samoa=Apia; san marino=San Marino; sao tome and principe=São Tomé; saudi arabia=Riyadh; scotland=Edinburgh; senegal=Dakar
+  serbia=Belgrade; seychelles=Victoria; sierra leone=Freetown; singapore=Singapore is a city-state, so it is its own capital
+  slovakia=Bratislava; slovenia=Ljubljana; solomon islands=Honiara; somalia=Mogadishu
+  south africa=South Africa has three: Pretoria (government), Cape Town (parliament) and Bloemfontein (courts); south korea=Seoul
+  south sudan=Juba; spain=Madrid; sri lanka=Sri Jayawardenepura Kotte, next to Colombo, the largest city; sudan=Khartoum
+  suriname=Paramaribo; sweden=Stockholm; switzerland=Bern; syria=Damascus; taiwan=Taipei; tajikistan=Dushanbe; tanzania=Dodoma
+  thailand=Bangkok; togo=Lomé; tonga=Nuku'alofa; trinidad and tobago=Port of Spain; tunisia=Tunis; turkey=Ankara; turkiye=Ankara
+  turkmenistan=Ashgabat; tuvalu=Funafuti; uganda=Kampala; ukraine=Kyiv; united arab emirates=Abu Dhabi; uae=Abu Dhabi
+  united kingdom=London; uk=London; u.k=London; great britain=London; britain=London; united states=Washington, D.C
+  united states of america=Washington, D.C; usa=Washington, D.C; us=Washington, D.C; u.s=Washington, D.C; u.s.a=Washington, D.C
+  america=Washington, D.C; uruguay=Montevideo; uzbekistan=Tashkent; vanuatu=Port Vila; vatican city=Vatican City; venezuela=Caracas
+  vietnam=Hanoi; wales=Cardiff; yemen=Sanaa, with the recognized government in Aden; zambia=Lusaka; zimbabwe=Harare
+`.split(/[;\n]/).map(x => x.trim()).filter(Boolean).map(x => x.split("=")));
+function capitalAnswer(query){
+  const q = String(query).trim().toLowerCase().replace(/\s+/g, " ").replace(/’/g, "'").replace(/[\s?.!]+$/, "");
+  const m = /^(?:what(?:'s|s| is) )?(?:the )?(?:capital(?: city)? of (?:the )?(.+)|(.+)'s capital(?: city)?)$/.exec(q);
+  const capital = m && CAPITALS.get(m[1] || m[2]);
+  return capital ? {kind:"text", title:query, body:capital + ".", src:"Nimble"} : null;
+}
+
 // First non-null wins, in order. Sources are functions so a throw in one never kills the chain.
 async function firstOf(query, fns){
   for(const fn of fns){ const r = await fn(query).catch(()=>null); if(r) return r; }
@@ -4765,10 +4816,10 @@ async function answer(query, opts={}){
   if(dt) return dt;
   // opts.pack: the downloaded offline pack, when the page has one. Offline it is the only answer source left.
   // Private mode: nothing leaves the device. Same path as offline, with its own message when there is no pack.
-  if(opts.privateMode) return opts.pack ? (packAnswer(query, opts.pack) || {kind:"pack-miss"}) : {kind:"private-nopack"};
+  if(opts.privateMode) return (opts.pack && packAnswer(query, opts.pack)) || capitalAnswer(query) || {kind:opts.pack ? "pack-miss" : "private-nopack"};
   // Offline, a conversion still answers from the last rate this device saved for the pair (the fetch fails fast).
   if(typeof navigator!=="undefined" && navigator.onLine===false){ const fx=await currency(query).catch(()=>null); if(fx) return fx; }
-  if(typeof navigator!=="undefined" && navigator.onLine===false) return opts.pack ? (packAnswer(query, opts.pack) || {kind:"pack-miss"}) : {kind:"offline"};
+  if(typeof navigator!=="undefined" && navigator.onLine===false) return (opts.pack && packAnswer(query, opts.pack)) || capitalAnswer(query) || {kind:opts.pack ? "pack-miss" : "offline"};
   // Pattern-gated live sources: each returns null fast unless the query is shaped for it.
   const cur = await currency(query).catch(()=>null);
   if(cur) return cur;

@@ -288,6 +288,11 @@ final class AppState {
                     return
                 }
             }
+            if let capital = QueryEngine.capitalAnswer(text) {
+                result = capital
+                remember(text)
+                return
+            }
             guard OnDeviceAnswers.isAvailable, !queryEngine.isCardQuery(text) else {
                 result = .error(packMiss, searchURL: nil)
                 return

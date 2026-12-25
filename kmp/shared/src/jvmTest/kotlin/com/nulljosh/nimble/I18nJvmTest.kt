@@ -34,4 +34,11 @@ class I18nJvmTest {
         inLocale(Locale("hi")) { assertEquals("रद्द करें", tr("Cancel")) }
         inLocale(Locale.JAPANESE) { assertEquals("キャンセル", tr("Cancel")) }
     }
+
+    @Test
+    fun arabicAndHebrewAreTranslatedAndMirrored() {
+        inLocale(Locale("ar")) { assertEquals("إلغاء", tr("Cancel")); assertEquals(true, isRightToLeft()) }
+        for (code in listOf("he", "iw")) inLocale(Locale(code)) { assertEquals("ביטול", tr("Cancel")); assertEquals(true, isRightToLeft()) }
+        inLocale(Locale.ENGLISH) { assertEquals(false, isRightToLeft()) }
+    }
 }

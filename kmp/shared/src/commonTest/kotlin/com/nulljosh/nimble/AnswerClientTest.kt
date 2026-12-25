@@ -40,6 +40,15 @@ class AnswerClientTest {
     }
 
     @Test
+    fun privateModeKnowsEveryCapitalWithNoPack() = runBlockingTest {
+        val client = AnswerClient(privateMode = { true })
+        assertEquals("Ulaanbaatar.", (client.query("What is the capital of Mongolia?") as? Answer.Text)?.body)
+        assertEquals("Washington, D.C.", (client.query("capital of the U.S.") as? Answer.Text)?.body)
+        assertEquals("Lima.", (client.query("what is Peru's capital") as? Answer.Text)?.body)
+        assertTrue(client.query("capital of atlantis") is Answer.Miss)
+    }
+
+    @Test
     fun networkQueryReturnsAnAnswerOrACleanMiss() = runBlockingTest {
         val a = AnswerClient().query("Population of Canada")
         assertTrue(
