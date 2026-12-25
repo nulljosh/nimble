@@ -26,7 +26,7 @@ const translated = (lng) => keys.filter((k) => lng === sourceLanguage || (src[k]
 console.log(`i18n-gen: ${keys.length} keys -> docs/locales/*.json`);
 for (const lng of locales) console.log(`  ${lng}: ${translated(lng)}/${keys.length} translated`);
 
-// Right-to-left locales are on the web only so far: i18n/rtl.json is {key: {ar, he}}.
+// Right-to-left locales (web and Apple apps): i18n/rtl.json is {key: {ar, he}}.
 const rtl = JSON.parse(readFileSync(resolve(root, "i18n/rtl.json"), "utf8"));
 for (const lng of ["ar", "he"]) {
   const out = Object.fromEntries(keys.filter((k) => rtl[k]?.[lng]).map((k) => [k, rtl[k][lng]]));
@@ -41,8 +41,8 @@ const strings = {};
 // App Review 2.3.10: the iOS binary must not mention other platforms, so their download labels stay web-only.
 for (const k of keys.filter((k) => !/^Download for (Windows|Android)$/.test(k))) {
   const localizations = {};
-  for (const lng of locales) {
-    const v = lng === sourceLanguage ? src[k][sourceLanguage] : src[k][lng];
+  for (const lng of ["ar", "he", ...locales]) {
+    const v = src[k][lng] ?? rtl[k]?.[lng];
     if (!v) continue;
     localizations[lng] = { stringUnit: { state: "translated", value: swiftKey(v) } };
   }
