@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat: the offline pack can grow to about 50,000 articles over its next monthly rebuilds, up from 28,000, and looking something up in it takes less memory in the apps and less work on the web
 - feat(web, worker): optional accounts at nimble.jaybulb.com/account: register, sign in, sign out and delete. No email asked, and questions are never linked to one. The privacy policy says what an account keeps
 - feat(watch): algebra, science and other course questions get the iPhone's own answer on Apple Watch when the iPhone is in range, even with no internet
 - fix(ios, macos, android, desktop): a very long number followed by "hundred", "thousand" or "million" in a sum no longer crashes the app

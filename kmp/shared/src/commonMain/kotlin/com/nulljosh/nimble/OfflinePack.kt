@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * The offline Wikipedia pack: the opening sentences of 14,000 English articles.
+ * The offline Wikipedia pack: the opening sentences of at least 14,000 English articles.
  * A port of the pack lookup in docs/engine.js (packTokens, packHits, packText, packAnswer) and of
  * Sources/Models/OfflinePack.swift. Same scores, thresholds and sentence breaks, so every platform
  * gives the same answer from the same pack. Format and license: docs/pack/README.md.
@@ -39,7 +39,6 @@ class OfflinePack internal constructor(file: PackFile) {
             titleWords = packTokens(coreTitle(e.t)).filter { it !in STOP && it !in TITLE_FILLER },
             titleSet = (titleTokens + (e.a.orEmpty()).flatMap(::packTokens)).toSet(),
             descSet = packTokens(e.d.orEmpty()).toSet(),
-            textSet = packTokens(e.e).toSet(),
         )
     }
 
@@ -58,7 +57,6 @@ class OfflinePack internal constructor(file: PackFile) {
         val titleWords: List<String>,   // stop words removed, duplicates kept
         val titleSet: Set<String>,      // title and aliases, every word
         val descSet: Set<String>,
-        val textSet: Set<String>,
     )
 
     private class Hit(val index: Int, val score: Int, val len: Int)
@@ -81,11 +79,14 @@ class OfflinePack internal constructor(file: PackFile) {
                     if (fits) { score += 3; named = true } else score += 1
                 } else if (w in ix.descSet) {
                     score += 2
-                } else if (w in ix.textSet) {
-                    score += 1
                 }
             }
-            if (named && score >= MIN_SCORE) out.add(Hit(i, score, ix.titleWords.size))
+            if (named) {
+                // The intro's words count only for a named entry, so they are read here, not kept in memory for every article.
+                val textSet = packTokens(entries[i].e).toSet()
+                score += want.count { it !in ix.titleSet && it !in ix.descSet && it in textSet }
+                if (score >= MIN_SCORE) out.add(Hit(i, score, ix.titleWords.size))
+            }
         }
         // Ties go to the shorter title, then to the more-viewed entry (earlier in the pack).
         return out.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.len }.thenBy { it.index })
