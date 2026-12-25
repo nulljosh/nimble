@@ -34,12 +34,37 @@ const earthTerm = (q) => (/\b(tallest|highest|biggest|largest|longest|deepest) (
 export const searchTerm = (q) => earthTerm(whoTerm(q));
 const ASK_WORDS = /\b(who|what|when|where|why|how|which|is|was|are|were|the|a|an|of|did|does|do|created|invented|made|founded|wrote|built|designed|discovered)\b/gi;
 export const tinySubject = (q) => q.replace(/[?!.]/g, "").replace(ASK_WORDS, "").replace(/\s+/g, "").length <= 2;
+// The search is about 420 ms but sometimes takes seconds. Past WIKI_HEDGE_MS a second copy of it goes out and the first
+// good reply wins, so one slow request no longer holds the answer.
+const WIKI_HEDGE_MS = 700;
+function hedgedSearch(url) {
+  return new Promise((done, fail) => {
+    let open = 0;
+    const send = () => {
+      open++;
+      fetch(url, { headers: { "user-agent": "NimbleAnswers/1.0 (https://nimble.jaybulb.com)" }, signal: AbortSignal.timeout(4000) }).then(
+        (r) => {
+          // A refused copy waits for the other one; the last reply goes through whatever it says.
+          if (--open > 0 && !r.ok) return;
+          clearTimeout(timer);
+          done(r);
+        },
+        (e) => {
+          if (--open > 0) return;
+          clearTimeout(timer);
+          fail(e);
+        },
+      );
+    };
+    const timer = setTimeout(send, WIKI_HEDGE_MS);
+    send();
+  });
+}
 export async function freshContext(q, attempt = 0) {
   try {
-    const r = await fetch(
+    const r = await hedgedSearch(
       "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=extracts|pageimages&exintro=1&explaintext=1&piprop=thumbnail&pithumbsize=320&format=json&formatversion=2&gsrsearch=" +
         encodeURIComponent(searchTerm(q)),
-      { headers: { "user-agent": "NimbleAnswers/1.0 (https://nimble.jaybulb.com)" }, signal: AbortSignal.timeout(4000) },
     );
     // A throttled or broken Wikipedia reply leaves the models on their stale memory ("Joe Biden"),
     // so one retry after a beat is worth more than a fast wrong answer. A search that finished and matched nothing
