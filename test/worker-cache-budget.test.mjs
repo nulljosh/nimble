@@ -495,6 +495,17 @@ test("wikipedia: a finished search with no match is asked once, a throttled one 
   assert.deepEqual(await searches(new Response(JSON.stringify({ error: { code: "ratelimited" } }), { status: 200 })), [2, 1]);
 });
 
+test("wikipedia: a slow search gets a second copy, and the first good reply wins", async () => {
+  const { freshContext } = await import("../worker/worker.js");
+  let n = 0;
+  // The first copy hangs, the second answers at once.
+  globalThis.fetch = async () => (n++ === 0 ? new Promise(() => {}) : new Response(JSON.stringify({ batchcomplete: true, query: { pages: [{ index: 1, title: "France", extract: "France is a country." }] } }), { status: 200 }));
+  const t = Date.now();
+  const { pages } = await freshContext("capital of france");
+  assert.deepEqual([n, pages.length], [2, 1]);
+  assert.ok(Date.now() - t < 2000);
+});
+
 // Wikipedia answers after `ms`; Groq's reply depends on whether its prompt carried the reference. `prompts` records that.
 function stubSlowWiki(ms, groq) {
   const prompts = [];

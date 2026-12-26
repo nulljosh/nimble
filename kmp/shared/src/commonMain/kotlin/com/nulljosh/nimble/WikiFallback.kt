@@ -10,7 +10,7 @@ import kotlinx.serialization.json.Json
  *
  * A relation question ("capital of X", "who wrote X", "when was X") answers only from an intro sentence that carries
  * the relation word. The subject's own page goes first, then the top five search hits. A list article never answers,
- * and a loose hit never answers a relation question. Same rule as `wiki()` in docs/engine.js and the Swift QueryEngine.
+ * and a loose hit never answers a relation question. Same rule as `wiki()` in docs/engine.js.
  */
 internal object WikiFallback {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -30,7 +30,7 @@ internal object WikiFallback {
             null,
         ),
         Triple(
-            Regex("""^when\s+(?:was|did|were|is)\s+(.+?)(?:\s+(?:born|founded|built|invented|released|published|created|written|made|died|die))?\s*\??$""", RegexOption.IGNORE_CASE),
+            Regex("""^when\s+(?:was|did|were|is)\s+(.+?)(?:\s+(born|founded|built|invented|released|published|created|written|made|died|die))?\s*\??$""", RegexOption.IGNORE_CASE),
             Regex("""\b(?:1[0-9]{3}|20[0-9]{2})\b"""),
             null,
         ),
@@ -39,8 +39,12 @@ internal object WikiFallback {
     fun relationOf(query: String): Relation? {
         val q = query.trim()
         for ((pattern, word, excluded) in shapes) {
-            val subject = pattern.find(q)?.groupValues?.get(1) ?: continue
-            return Relation(subject.removePrefix("the ").removePrefix("The "), word, excluded)
+            val m = pattern.find(q) ?: continue
+            // "when was X invented": the year sentence must also carry the verb, as on the web and in OfflinePack.
+            val verb = m.groupValues.getOrNull(2).orEmpty()
+            val needed = if (verb.isEmpty()) word
+                else Regex("""^(?=[\s\S]*\b$verb\b)[\s\S]*?(?:${word.pattern})""", RegexOption.IGNORE_CASE)
+            return Relation(m.groupValues[1].removePrefix("the ").removePrefix("The "), needed, excluded)
         }
         return null
     }
@@ -84,7 +88,7 @@ internal object WikiFallback {
     /** The first sentence with the relation word. A search hit (not [ownPage]) must also name the subject's words. */
     internal fun relationSentence(extract: String, rel: Relation, ownPage: Boolean): String? {
         val subjectWords = keyWordsOf(rel.subject)
-        for (raw in extract.split(Regex("""(?<=[.!?])\s+"""))) {
+        for (raw in OfflinePack.sentences(extract)) {
             val s = raw.replace(Regex("""\s*\(\s*\)"""), "").replace(Regex("""\s+,"""), ",").trim()
             if (!rel.word.containsMatchIn(s)) continue
             if (rel.excluded?.containsMatchIn(s) == true) continue

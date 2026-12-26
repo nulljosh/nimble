@@ -37,6 +37,11 @@ struct HistoryView: View {
             }
         }
         .background(Color.bg.ignoresSafeArea())
+        // Done goes away with the last row, and the tab bar is hidden while editing. The last row can
+        // also go because History was cleared on the Mac, so this watches the list, not the Delete button.
+        .onChange(of: entries.isEmpty) { _, empty in
+            if empty { editing = false; selection.removeAll() }
+        }
         .navigationTitle("History")
         .navigationBarTitleDisplayMode(.inline)
         // Editing owns the bottom edge for Select All, Share and Delete, so the tab bar steps away.
@@ -132,8 +137,6 @@ struct HistoryView: View {
     private func deleteSelected() {
         state.history.remove(selection)
         selection.removeAll()
-        // Done goes away with the last row, and the tab bar is hidden while editing.
-        if entries.isEmpty { editing = false }
     }
 
     private func toggleEditing() {

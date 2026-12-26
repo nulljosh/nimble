@@ -50,6 +50,9 @@ internal object Expr {
         "round" to { x -> floor(x + 0.5) },
     )
 
+    /** How many brackets, signs or powers deep an expression may go, about the same as the Swift parser. */
+    private const val MAX_DEPTH = 100
+
     private fun snap(v: Double) = if (abs(v) < 1e-12) 0.0 else v
 
     /** Returns null on any malformed input rather than throwing. */
@@ -68,6 +71,7 @@ internal object Expr {
 
     private class Parser(private val s: String) {
         private var i = 0
+        private var depth = 0
         val atEnd get() = i >= s.length
 
         fun skipSpace() {
@@ -110,10 +114,18 @@ internal object Expr {
             }
         }
 
-        private fun unary(): Double = when (peek()) {
-            '-' -> { i++; -unary() }
-            '+' -> { i++; unary() }
-            else -> power()
+        private fun unary(): Double {
+            // Every bracket, sign and power comes through here. Without a limit, a pasted run of
+            // brackets overflows the stack and crashes.
+            if (depth >= MAX_DEPTH) fail()
+            depth++
+            val v = when (peek()) {
+                '-' -> { i++; -unary() }
+                '+' -> { i++; unary() }
+                else -> power()
+            }
+            depth--
+            return v
         }
 
         private fun power(): Double {

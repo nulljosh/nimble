@@ -167,6 +167,7 @@ struct ResultView: View {
         case .graph(let expr, let points):
             AnswerCard(shareText: state.result.copyText) {
                 GraphResultView(expr: expr, points: points)
+                    .id(expr) // a new graph starts at -10 to 10, not where the last one was dragged or zoomed
             } footer: {
                 Text("computed offline")
             }

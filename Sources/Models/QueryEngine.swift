@@ -418,6 +418,10 @@ final class QueryEngine: Sendable {
         var pos = 0
         /// One line per operation, in evaluation order: "3+4 = 7".
         private(set) var steps: [String] = []
+        /// How deep the parser has called itself. Without a limit, a pasted run of brackets overflows the stack and crashes.
+        private var depth = 0
+        /// A bracket costs two, so about 100 brackets deep.
+        private static let maxDepth = 200
 
         init(tokens: [MathToken]) { self.tokens = tokens }
 
@@ -464,6 +468,9 @@ final class QueryEngine: Sendable {
         }
 
         private mutating func parsePower() -> MathNode? {
+            guard depth < Self.maxDepth else { return nil }
+            depth += 1
+            defer { depth -= 1 }
             guard let base = parseUnary() else { return nil }
             if match(["^"]) != nil {
                 guard let exponent = parsePower() else { return nil }
@@ -473,6 +480,9 @@ final class QueryEngine: Sendable {
         }
 
         private mutating func parseUnary() -> MathNode? {
+            guard depth < Self.maxDepth else { return nil }
+            depth += 1
+            defer { depth -= 1 }
             if let op = match(["+", "-"]) {
                 guard let node = parseUnary() else { return nil }
                 guard op == "-" else { return node }

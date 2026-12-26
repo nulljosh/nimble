@@ -12,7 +12,7 @@ holds 99%. Free, with Nimble Pro for unlimited AI answers. No em dashes, no emoj
 ## Now: what people asked for (before any step below)
 
 - [ ] Simplify Settings, fewer questions for the user. The accent picker is first in Settings on iPhone and Mac (#124), and the mascot picker is gone (2026-12-18). iPhone Preferences keeps only Private mode; Offline Math and Default Suggestions are off the iPhone screen and always on there. #94
-- [ ] Thorough QA of the Mac and iOS apps. Two code reads fixed ten bugs (2026-12-22, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
+- [ ] Thorough QA of the Mac and iOS apps. Three code reads fixed twelve bugs (2026-12-25, see the changelog). Left: the walk on a real iPhone and Mac, which Joshua does. #99
 - [ ] Look over the new screenshots and upload them to App Store Connect, which Joshua does. #90
 
 ## The road to v100
@@ -38,7 +38,7 @@ Closed.
 ### v51-v60 Everywhere: Nimble wherever a question starts
 
 - [ ] Windows, Android and Linux reach exam parity with iPhone and Mac. They can now take the live exam (docs/BENCHMARK.md). Left: run it and fix any miss. #30
-- [ ] Apple Watch answers by voice with the same exam score as the phone. The offline pack is on the watch, and course questions are solved by the paired iPhone. Left: solving them with no iPhone in range. #66
+- [ ] Apple Watch answers by voice with the same exam score as the phone. The offline pack is on the watch, course questions are solved by the paired iPhone, and the text courses (docs/courses.js) are answered by the watch alone. Left: the math and science courses with no iPhone in range. #66
 
 ### v61-v70 Voice: ask and hear it, hands free
 
