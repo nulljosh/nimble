@@ -22,7 +22,7 @@ class I18nJvmTest {
     fun englishAndUnknownStringsComeBackAsWritten() {
         inLocale(Locale.ENGLISH) { assertEquals("Cancel", tr("Cancel")) }
         inLocale(Locale.FRENCH) { assertEquals("Not in the catalog", tr("Not in the catalog")) }
-        inLocale(Locale("sv")) { assertEquals("Cancel", tr("Cancel")) } // a language we do not ship
+        inLocale(Locale("is")) { assertEquals("Cancel", tr("Cancel")) } // a language we do not ship
     }
 
     @Test
