@@ -44,6 +44,13 @@ Fed the top Wikipedia hit as a reference, it fell to 75%: a loose intro sends it
 
 Apple's bigger Private Cloud Compute model needs a managed entitlement, so it is not graded yet.
 
+For devices without Apple Intelligence, the small model to grade is Qwen3 4B, squeezed to 4 bits. It is the small version of the Qwen family Nimble already uses, and its Apache 2.0 licence allows shipping it. It has no score yet, and it ships only if it clears 90%. On a Mac with Apple silicon, start it in one window and grade it in another:
+
+```
+mlx_lm.server --model mlx-community/Qwen3-4B-4bit --port 8080
+BAR=90 BASE=http://localhost:8080 MODEL=mlx-community/Qwen3-4B-4bit npm run exam:alone
+```
+
 ## Offline, 2026-10-19
 
 The same 154 questions with no network at all: math, units, constants, the device's time zones and the offline pack. 49 pass (45, then factorials and base conversion moved offline). The pack used to answer 75 of them and get 49 wrong, mostly by matching one word of a title ("how many bones in the human body" gave the article on the penis). It now answers only when its sentence shares the question's own words: 33 answers, 12 wrong, and the rest say "not in the offline pack". Honest misses beat confident wrong answers. On 2026-10-19 the pack grew to 14,000 articles (3.2 MB), the 10,000 vital articles first: 73 of 154 passed offline, with 14 wrong. A title that holds a word the question never asked for ("Alexander the Great" for "who wrote the great gatsby") stopped counting the same day: 72 pass and only 3 are wrong. Kotlin takes the same exam (`NIMBLE_EXAM=1 ./gradlew :shared:jvmTest --tests "*OfflineExamJvmTest"` in kmp/) and scores the same 72 with the same 3 wrong, after it gained offline units, offline time and four math phrasings it was missing. The Apple apps take it too (`TEST_RUNNER_NIMBLE_EXAM=1 xcodebuild test -scheme Nimble -destination platform=macOS -only-testing:NimbleTests/OfflineExamTests`), through the same offline chain the app runs, and score the same 72 with the same 3 wrong, on 2026-10-20 after `log10` and `log2` joined the Swift calculator. Rerun with `npm run exam:offline`. The next step is the on-device model reading the pack (roadmap v31-40).

@@ -26,8 +26,8 @@ Closed.
 
 ### v31-v40 Offline: most questions need no network
 
-- [ ] The offline pack grows from 14,000 to 50,000 articles under 15 MB. One CI run fits about 14,000 in its two hours, so this needs a split build. #57
-- [ ] An on-device model clears 90% of the exam, then answers from the pack with no network. Apple's scored 87% alone on 2026-10-18 and 75% with a raw Wikipedia reference, so it stays the offline fallback. #26 #58
+- [ ] The offline pack grows to 50,000 articles under 15 MB. It held 27,112 (6.1 MB) on 2026-12-25, and the builder now aims for 50,000, adding about 14,000 a run. Left: two more runs of the Offline pack workflow, and monthly updates for people who already have the pack (the apps download it once). #57
+- [ ] An on-device model clears 90% of the exam, then answers from the pack with no network. Apple's scored 87% alone on 2026-10-18 and 75% with a raw Wikipedia reference, so it stays the offline fallback. Left: grade Qwen3 4B, the pick for devices without Apple's model (command in docs/BENCHMARK.md). #26 #58
 - [ ] Raise the offline score past 72 of 154, and take the exam in real airplane mode on an iPhone rather than with the network stubbed out.
 - [ ] Packs by topic (science, history, geography), so a phone carries what it needs. #60
 
@@ -53,8 +53,8 @@ Closed.
 ### v81-v90 Every language, every person
 
 - [ ] The exam translated into all 15 UI languages, each at 95%. 147 of the 154 questions are in all 15 (`npm run exam:languages`). Left: deploy the Worker, score each language. #34 #74
-- [ ] Right-to-left: Arabic and Hebrew UI, then answers. #75
-- [ ] 30 UI languages. The web has 32, Arabic and Hebrew included. Left: the 17 new ones on iPhone, Mac, Android and desktop. #76
+- [ ] Right-to-left: Arabic and Hebrew UI, then answers. The interface is in both on the web, iPhone, Mac, Android and desktop. Left: score the answers in both with the translated exam. #75
+- [ ] 30 UI languages. The web has 32, Arabic and Hebrew included. Left: the other 15 new ones on iPhone, Mac, Android and desktop. #76
 - [ ] WCAG AAA on the web; VoiceOver and TalkBack walkthroughs recorded each release. #77
 
 ### v91-v99 Craft: fast, small, never crashes
@@ -65,7 +65,7 @@ Closed.
 
 ### v100 The century
 
-- [ ] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen. The short history (docs/VERSIONS.md) runs to 10.3 and What's New is seven lines. Left: the exam in 15 languages (#74), the offline score (#59), and the launch posts (#39). #81
+- [ ] Exam at 99% on 1,000 questions in 15 languages, online and offline, on every platform. Release notes that read like a short history, a launch, and a What's New that fits on one screen. The short history (docs/VERSIONS.md) runs to 10.3 and What's New is seven lines. World capitals answer with no network; the offline exam has not been run again since. Left: the exam in 15 languages (#74), the offline score (#59), and the launch posts (#39). #81
 
 ## Open for contribution
 

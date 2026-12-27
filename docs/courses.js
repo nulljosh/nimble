@@ -946,7 +946,7 @@ const CIT_CAPITALS = {"canada":"Ottawa", "alberta":"Edmonton", "british columbia
 function citizen(q){
   const out = body => ({kind:"text", title:null, body, src:"Nimble citizenship", source:"Nimble citizenship"});
   const cap = /^(?:what is )?(?:the )?capital (?:city )?of (?:the province of |the territory of )?([a-z. ]+?)(?: province| territory)?$/.exec(q);
-  if(cap && CIT_CAPITALS[cap[1]]) return out(CIT_CAPITALS[cap[1]] + ".");
+  if(cap && Object.hasOwn(CIT_CAPITALS, cap[1])) return out(CIT_CAPITALS[cap[1]] + ".");
   for(const [s, body] of CIT_FACTS) if(new RegExp(s).test(q)) return out(body);
   const tb = termAsk(q.replace(/^(?:who|what) (?:was|were|is|are) /, "").replace(/ in canada$/, ""), CIT_TERMS_RE, []); return tb ? out(tb) : null;
 }

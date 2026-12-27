@@ -15,8 +15,8 @@ const OUT_DIR = resolve(root, "docs/pack");
 const OUT = join(OUT_DIR, "wikipedia-top-v1.json.gz");
 const CACHE = process.env.PACK_CACHE || "/private/tmp/claude-501/-Users-joshua/ccd069ce-bc60-4205-be42-ac96d855a019/scratchpad/packcache";
 const UA = "NimbleOfflinePack/1.0 (https://nimble.jaybulb.com; info@jaybulb.com)";
-const CAP = 28000;           // most entries in the pack, vital articles first; about two CI runs' worth of fetching
-const DAYS = 120;            // daily top lists merged into the ranking
+const CAP = 52000;           // most titles tried, vital articles first; about 3% have no usable intro, so about 50,000 stay
+const DAYS = 730;            // daily top lists merged into the ranking; 120 days may not name enough different articles
 const EXTRACT_MAX = 1000;    // characters of whole sentences kept per entry (France's intro puts "Paris" past 600)
 const CONCURRENCY = 3;
 const SPACING_MS = 150;
@@ -213,6 +213,8 @@ function previousEntries() {
 // The split build: one run cannot fetch every summary, so it takes new titles first, then the oldest entries, and
 // keeps the committed pack's entry for whatever it did not reach (or could not fetch).
 async function build() {
+  // A batch stops itself after PACK_BUDGET_MS (default 9 minutes, the top lists included) so a foreground run always returns.
+  const deadline = Date.now() + Number(process.env.PACK_BUDGET_MS || 9 * 60 * 1000);
   const { ym, ranked } = await candidates();
   console.log(`candidates after article filter: ${ranked.length} (pageviews ${ym})`);
   const previous = previousEntries();
@@ -223,9 +225,7 @@ async function build() {
   const fresh = new Map(); // title -> entry, or null when the article should leave the pack
   const today = new Date().toISOString().slice(0, 10);
   let misses = 0, disambig = 0, failed = 0, processed = 0;
-  // A batch stops itself after PACK_BUDGET_MS (default 9 minutes) so a foreground run always returns.
   const topics = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, new Set()])); // canonical titles per topic
-  const deadline = Date.now() + Number(process.env.PACK_BUDGET_MS || 9 * 60 * 1000);
   for (const title of queue) {
     if (Date.now() > deadline) { console.log("batch time budget reached"); break; }
     processed++;

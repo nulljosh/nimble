@@ -240,6 +240,7 @@ class AnswerClient(
                 sourceUrl = hit.url,
             )
         }
+        Capitals.answer(input)?.let { return it }
         val message = if (pack != null) {
             "Not in the offline pack. Math still works offline."
         } else if (private) {

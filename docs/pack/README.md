@@ -2,7 +2,7 @@
 
 `wikipedia-top-v1.json.gz` is a short list of Wikipedia article intros. Nimble downloads it once, on your tap, and answers from it when there is no network.
 
-It holds the opening sentences of up to 28,000 English Wikipedia articles (the vital articles first, then the most viewed over the last 120 days), plus a link to each article. It is rebuilt monthly by `scripts/build-offline-pack.mjs`. One run cannot fetch them all, so it takes new articles first, then the oldest, and keeps the rest from the last pack. `index.json` next to it says when it was built and how big it is.
+It holds the opening sentences of up to about 50,000 English Wikipedia articles (the vital articles first, then the most viewed over the last two years), plus a link to each article. It is rebuilt monthly by `scripts/build-offline-pack.mjs`. One run cannot fetch them all, so it takes new articles first, then the oldest, and keeps the rest from the last pack. `index.json` next to it says when it was built and how big it is.
 
 ## Topic packs
 
@@ -17,8 +17,8 @@ Gzipped plain JSON. Any client can read it: decompress, then parse.
   "version": 1,
   "builtAt": "2026-10-12",
   "source": "Wikipedia, CC BY-SA 4.0",
-  "pageviews": "2026-09 plus 120 daily lists",
-  "count": 14000,
+  "pageviews": "2026-09 plus 730 daily lists",
+  "count": 50000,
   "entries": [
     { "t": "title", "d": "short description", "e": "first sentences", "u": "article link", "a": ["aliases"], "f": "day fetched", "i": "thumbnail URL, optional" }
   ]

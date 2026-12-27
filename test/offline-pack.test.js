@@ -172,6 +172,26 @@ test("private mode: online, still answers only from the pack and never touches t
   assert.equal(calls, 0);
 });
 
+test("a capital answers offline and in private mode when the pack has none, and an unknown place is a miss", async () => {
+  down();
+  setOnline(false);
+  for (const [q, body] of [["What is the capital of Mongolia?", "Ulaanbaatar."], ["capital of the U.S.", "Washington, D.C."], ["what is Peru's capital", "Lima."]]) {
+    assert.equal((await E.answer(q)).body, body);
+    assert.equal((await E.answer(q, { pack: PACK, privateMode: true })).body, body);
+  }
+  assert.match((await E.renderAnswer("capital of peru", { pack: PACK })).h, /Lima\./);
+  assert.equal((await E.answer("capital of france", { pack: PACK })).kind, "pack", "the pack still answers first");
+  assert.equal((await E.answer("capital of atlantis", { pack: PACK })).kind, "pack-miss");
+  assert.equal((await E.answer("capital of constructor")).kind, "offline");
+});
+
+test("the Kotlin apps have the same capitals", () => {
+  const table = (file, re) => fs.readFileSync(path.join(__dirname, "..", file), "utf8").match(re)[1].trim().split(/\s*[;\n]\s*/);
+  const web = table("docs/engine.js", /const CAPITALS = new Map\(`([^`]*)`/);
+  assert.ok(web.length > 190 && web.every((x) => /^[a-z. -]+=[^=]+$/.test(x)), "every row is place=capital");
+  assert.deepEqual(table("kmp/shared/src/commonMain/kotlin/com/nulljosh/nimble/Capitals.kt", /private val table = """([^"]*)"""/), web);
+});
+
 // Title rule: a stray title word no longer passes ("Alexander the Great" for "the great gatsby"), except a word the
 // question cannot name when the lead sentence says "is the largest". "(film)" does not count as a stray word.
 const TITLES = {"builtAt": "2026-10-19", "entries": [{"t": "Alexander the Great", "d": "King of Macedon", "e": "Alexander III of Macedon, most commonly known as Alexander the Great, was a king of ancient Macedon. He was a great general.", "u": "https://en.wikipedia.org/wiki/Alexander_the_Great", "a": []}, {"t": "Pacific Ocean", "d": "Largest ocean", "e": "The Pacific Ocean is the largest and deepest of Earth's five oceanic divisions.", "u": "https://en.wikipedia.org/wiki/Pacific_Ocean", "a": []}, {"t": "Don (river)", "d": "River in Russia", "e": "The Don is the fifth-longest river in Europe. It flows into the Sea of Azov.", "u": "https://en.wikipedia.org/wiki/Don_(river)", "a": []}, {"t": "Jaws (film)", "d": "1975 film", "e": "Jaws is a 1975 American thriller film directed by Steven Spielberg.", "u": "https://en.wikipedia.org/wiki/Jaws_(film)", "a": []}]};

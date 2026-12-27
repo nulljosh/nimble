@@ -21,6 +21,13 @@ final class OfflinePackTests: XCTestCase {
         XCTAssertEqual(answer.url, "https://en.wikipedia.org/wiki/France")
     }
 
+    /// The table in docs/engine.js that answers when the pack does not.
+    func testCapitalsAnswerWithNoPack() {
+        XCTAssertEqual(QueryEngine.capitalAnswer("What is the capital of Mongolia?")?.copyText?.contains("Ulaanbaatar"), true)
+        XCTAssertNil(QueryEngine.capitalAnswer("capital of atlantis"))
+        XCTAssertNil(QueryEngine.capitalAnswer("who wrote hamlet"))
+    }
+
     func testWhoWroteHamletMapsToHamletOrShakespeare() throws {
         let pack = try fixture()
         let hit = try XCTUnwrap(pack.hits("who wrote hamlet").first)

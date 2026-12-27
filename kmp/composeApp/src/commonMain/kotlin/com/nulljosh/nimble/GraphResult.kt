@@ -26,6 +26,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
@@ -102,7 +103,7 @@ internal fun GraphResult(answer: Answer.Graph, theme: NimbleTheme) {
             val ty = Graph.value(answer.expr, tx)?.takeIf { it.isFinite() } ?: return@Canvas
             val at = Offset(px(tx), py(ty).coerceIn(0f, size.height))
             drawCircle(theme.accent, 5.dp.toPx(), at)
-            val label = measurer.measure("(${short(tx)}, ${short(ty)})", TextStyle(color = theme.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold))
+            val label = measurer.measure("(${short(tx)}, ${short(ty)})", TextStyle(color = theme.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textDirection = TextDirection.Ltr))
             drawText(label, topLeft = Offset(
                 (at.x + 10.dp.toPx()).coerceAtMost(size.width - label.size.width),
                 (at.y - 10.dp.toPx() - label.size.height).coerceAtLeast(0f),
