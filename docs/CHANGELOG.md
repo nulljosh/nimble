@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- fix(ios): clearing History, or deleting the question the widget shows, takes it off the home and lock screen widget too
+- fix(ios, macos): a question with "&" or "+" in it, like "AT&T" or "C++", is looked up whole instead of being cut short
+- fix(macos): the last answer no longer stays on screen under the question about AI, as if it answered the new question
 - fix(ios, macos): coming back to the app offline or in Private mode keeps the live answer on screen instead of replacing it with an error
 - fix(ios, macos): a new graph starts at the normal view instead of where the last one was dragged or zoomed
 - fix(ios): History no longer gets stuck in Edit, with no tabs, when it is cleared on the Mac while you are editing

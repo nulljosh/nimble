@@ -21,4 +21,9 @@ enum SharedAnswer {
               let a = defaults.string(forKey: answerKey) else { return nil }
         return (q, a)
     }
+
+    static func clear(from defaults: UserDefaults? = SharedAnswer.defaults) {
+        defaults?.removeObject(forKey: questionKey)
+        defaults?.removeObject(forKey: answerKey)
+    }
 }

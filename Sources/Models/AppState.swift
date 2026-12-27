@@ -260,7 +260,7 @@ final class AppState {
         voice.cancel() // Ask pressed while the mic is on: closing it later would ask the same question twice
         #endif
 
-        let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
+        let encoded = text.addingPercentEncoding(withAllowedCharacters: .queryValue) ?? text
         searchURL = "https://duckduckgo.com/?q=\(encoded)"
 
         // Units, math, graphs, the device's time zones and constants: no network, even in Private mode.
@@ -339,6 +339,7 @@ final class AppState {
         // A website question is answered from the site itself, no AI involved, so it never needs
         // consent (the web app already behaves this way).
         if aiConsent == nil && queryEngine.siteHost(text) == nil {
+            result = .none // the Mac shows both, so the last answer would sit under the new question
             askingAIConsent = true
             return
         }
@@ -434,7 +435,26 @@ final class AppState {
     func clearHistory() {
         history.clear()
         turns.clear()
+        #if os(iOS)
+        clearWidget()
+        #endif
     }
+
+    #if os(iOS)
+    /// Deletes these questions from history, and from the widget when it shows one of them.
+    func removeFromHistory(_ questions: Set<String>) {
+        history.remove(questions)
+        if let shown = SharedAnswer.load()?.question.lowercased(), questions.contains(where: { $0.lowercased() == shown }) {
+            clearWidget()
+        }
+    }
+
+    /// The widget keeps its own copy of the last question, on the home and lock screens.
+    private func clearWidget() {
+        SharedAnswer.clear()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+    #endif
 
     func answerAIConsent(_ allowed: Bool) {
         aiConsent = allowed

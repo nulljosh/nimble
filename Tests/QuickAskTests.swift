@@ -17,6 +17,10 @@ final class QuickAskTests: XCTestCase {
         let back = try XCTUnwrap(SharedAnswer.load(from: defaults))
         XCTAssertEqual(back.question, "15% of 240")
         XCTAssertEqual(back.answer, "36")
+
+        // Clearing history takes the question off the widget too.
+        SharedAnswer.clear(from: defaults)
+        XCTAssertNil(SharedAnswer.load(from: defaults))
     }
 
     func testNoDefaultsMeansNothingLoaded() {
