@@ -21,6 +21,18 @@ final class PrivateModeTests: XCTestCase {
         XCTAssertNotEqual(state.result, .loading)
     }
 
+    func testPrivateModeKeepsAStaleLiveAnswer() {
+        let state = AppState()
+        state.queryText = "2+2"
+        state.performQuery()
+        let old = QueryResult.card(big: "12", unit: "°C", sub: "Vancouver", source: "Open-Meteo", url: nil,
+                                   asOf: Freshness(date: Date(timeIntervalSinceNow: -3600), isDay: false))
+        state.result = old
+        state.privateMode = true
+        state.refreshIfStale()
+        XCTAssertEqual(state.result, old)
+    }
+
     func testPrivateModeFactQuestionNeverGoesOnline() throws {
         try XCTSkipIf(OnDeviceAnswers.isAvailable, "the on-device model answers asynchronously here")
         let state = AppState()

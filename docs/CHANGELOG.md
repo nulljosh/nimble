@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- fix(ios, macos): coming back to the app offline or in Private mode keeps the live answer on screen instead of replacing it with an error
 - fix(ios, macos): a new graph starts at the normal view instead of where the last one was dragged or zoomed
 - fix(ios): History no longer gets stuck in Edit, with no tabs, when it is cleared on the Mac while you are editing
 - feat: the capital of almost any country with no network or in Private mode, even without the offline pack, on web, iPhone, Mac, Android, Windows and Linux

@@ -13,9 +13,10 @@ extension AppState {
     }
 
     /// Back to the app after a while: a live answer older than ten minutes asks again, so "as of" never goes stale.
-    /// Same rule as the web page's visibilitychange.
+    /// Same rule as the web page's visibilitychange. Offline or in Private mode the old answer stays:
+    /// asking again would only swap it for an error.
     func refreshIfStale(now: Date = Date()) {
-        guard let asOf = resultAsOf, now.timeIntervalSince(asOf) > 600, !answeredQuery.isEmpty,
+        guard isOnline, !privateMode, let asOf = resultAsOf, now.timeIntervalSince(asOf) > 600, !answeredQuery.isEmpty,
               queryText.trimmingCharacters(in: .whitespacesAndNewlines) == answeredQuery else { return }
         performQuery()
     }
