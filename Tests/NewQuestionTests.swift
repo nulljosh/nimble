@@ -50,6 +50,28 @@ final class NewQuestionTests: XCTestCase {
         XCTAssertNil(state.aiConsent)
     }
 
+    /// The Mac shows the AI question above the answer, so the last answer used to look like the new question's.
+    func testTheAIQuestionTakesTheLastAnswerAway() {
+        let state = AppState()
+        state.aiConsent = nil
+        state.queryText = "2+2"
+        state.performQuery()
+        XCTAssertEqual(state.result, .math("4"))
+        state.queryText = "who founded the city of winnipeg"
+        state.performQuery()
+        XCTAssertNotEqual(state.result, .math("4"))
+        if state.askingAIConsent { XCTAssertEqual(state.result, .none) } // not asked when the test Mac is offline
+    }
+
+    /// "AT&T" used to search for "AT", and "C++" for "C".
+    func testSearchLinkKeepsAndAndPlus() {
+        let state = AppState()
+        state.privateMode = true // no request leaves the test
+        state.queryText = "AT&T or C++"
+        state.performQuery()
+        XCTAssertEqual(state.searchURL, "https://duckduckgo.com/?q=AT%26T%20or%20C%2B%2B")
+    }
+
     func testAnsweredQuestionIsSavedWithItsAnswer() {
         let state = AppState()
         state.queryText = "5 miles to km"

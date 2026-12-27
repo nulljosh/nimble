@@ -1,5 +1,10 @@
 import Foundation
 
+extension CharacterSet {
+    /// For one value in a link's query. `urlQueryAllowed` lets "&" and "+" through, which cut "AT&T" to "AT" and "C++" to "C".
+    static let queryValue = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&+"))
+}
+
 struct DDGResponse: Codable {
     let abstractText: String?
     let abstractSource: String?
@@ -666,7 +671,7 @@ final class QueryEngine: Sendable {
     /// Top-3 Wikipedia search intros for `query`, as one block of text, plus each page's lead photo.
     /// Empty on any failure.
     private func wikiGrounding(_ query: String, session: URLSession) async -> (context: String, pages: [GroundingPage]) {
-        guard let q = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let q = query.addingPercentEncoding(withAllowedCharacters: .queryValue),
               let url = URL(string: "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=extracts%7Cpageimages&exintro=1&explaintext=1&piprop=thumbnail&pithumbsize=800&format=json&formatversion=2&gsrsearch=\(q)"),
               let (data, _) = try? await session.data(from: url),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -834,7 +839,7 @@ final class QueryEngine: Sendable {
 
     /// The top Wikipedia search titles for the question. Empty on any failure.
     private static func topSearchTitles(_ query: String, session: URLSession) async -> [String] {
-        guard let q = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let q = query.addingPercentEncoding(withAllowedCharacters: .queryValue),
               let url = URL(string: "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=\(q)&format=json&srlimit=3"),
               let (data, response) = try? await session.data(from: url),
               (response as? HTTPURLResponse)?.statusCode == 200,
@@ -988,7 +993,7 @@ final class QueryEngine: Sendable {
         if let ddgResult = await ddg { return await Self.withTopic(withSources(Self.labeledIfGeneric(ddgResult, question: input), others: [await wiki]), query: input, session: session, enabled: topicOK, searching: searching) }
         if let wikiResult = await wiki { return await Self.withTopic(withSources(wikiResult, others: []), query: input, session: session, enabled: topicOK, searching: searching) }
 
-        let encoded = input.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? input
+        let encoded = input.addingPercentEncoding(withAllowedCharacters: .queryValue) ?? input
         return .error("No instant answer found.", searchURL: "https://duckduckgo.com/?q=\(encoded)")
     }
 
@@ -1027,7 +1032,7 @@ final class QueryEngine: Sendable {
     }
 
     private func queryDDG(_ input: String, session: URLSession = QueryEngine.quick) async -> QueryResult? {
-        guard let encoded = input.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let encoded = input.addingPercentEncoding(withAllowedCharacters: .queryValue),
               let url = URL(string: "https://api.duckduckgo.com/?q=\(encoded)&format=json&no_html=1&skip_disambig=1") else {
             return nil
         }
@@ -1162,7 +1167,7 @@ final class QueryEngine: Sendable {
 
     /// A relation question's intro: the page's lead text, its title and link. Nil for a missing page, a list or a disambiguation page.
     private static func introOf(_ title: String, session: URLSession) async -> (title: String, extract: String)? {
-        guard let enc = title.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let enc = title.addingPercentEncoding(withAllowedCharacters: .queryValue),
               let url = URL(string: "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&formatversion=2&origin=*&titles=\(enc)"),
               let (data, response) = try? await session.data(from: url),
               (response as? HTTPURLResponse)?.statusCode == 200,
@@ -1175,7 +1180,7 @@ final class QueryEngine: Sendable {
 
     /// The top search titles for a question, list articles removed. Empty on any failure.
     private static func searchHits(_ query: String, session: URLSession) async -> [String] {
-        guard let enc = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let enc = query.addingPercentEncoding(withAllowedCharacters: .queryValue),
               let url = URL(string: "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=\(enc)&format=json&srlimit=5&origin=*"),
               let (data, _) = try? await session.data(from: url),
               let titles = try? JSONDecoder().decode(SearchTitlesResponse.self, from: data).query?.search?.map(\.title) else { return [] }

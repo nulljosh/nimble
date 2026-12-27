@@ -28,7 +28,7 @@ struct HistoryView: View {
                             .deleteDisabled(editing)
                     }
                     .onDelete { offsets in
-                        state.history.remove(Set(offsets.map { entries[$0].q }))
+                        state.removeFromHistory(Set(offsets.map { entries[$0].q }))
                     }
                 }
                 .listStyle(.plain)
@@ -135,7 +135,7 @@ struct HistoryView: View {
     }
 
     private func deleteSelected() {
-        state.history.remove(selection)
+        state.removeFromHistory(selection)
         selection.removeAll()
     }
 
