@@ -240,7 +240,7 @@ final class AppState {
     }
 
     /// The network is up. A DEBUG QA launch can force offline with `-shotOffline YES`, for the offline screenshots.
-    private var isOnline: Bool {
+    var isOnline: Bool {
         #if DEBUG
         if QASandbox.launch, UserDefaults.standard.bool(forKey: "shotOffline") { return false }
         #endif
