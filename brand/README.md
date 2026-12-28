@@ -1,17 +1,17 @@
 # Nimble brand kit
 
-Nimble is a yellow bulb on black, a mascot called Nim, and one plain sentence of voice: ask a question, get one sentence back. Everything is flat. Yellow and black carry the look, cream holds the page, and Nimble Sans sets every word. The live version of this kit is at [nimble.jaybulb.com/brand](https://nimble.jaybulb.com/brand).
+Nimble is a yellow bulb on black, a mascot called Nim, and one plain sentence of voice: ask a question, get one sentence back. Everything is flat. Yellow and black carry the look, white holds the page, and Nimble Sans sets every word. The live version of this kit is at [nimble.jaybulb.com/brand](https://nimble.jaybulb.com/brand).
 
 | Token | Value | Use |
 |---|---|---|
 | `--yellow` | #ffca30 | Brand yellow. The icon bulb, the hero block, the social image |
-| `--yellow-deep` | #8a6412 | Gold for text and links on cream |
+| `--yellow-deep` | #8a6412 | Gold for text and links on white |
 | `--black` | #000 | Icon tile, ink on yellow |
 | `--white` | #fff | Ink on black |
-| `--bg` | #f5f0e4 | Cream page |
-| `--text` | #1f1b16 | Body ink |
-| `--text-mid` | rgba(31,27,22,0.72) | Secondary copy |
-| `--line` | #dcd2bd | Hairlines and dividers |
+| `--bg` | #ffffff | White page |
+| `--text` | #1d1d1f | Body ink |
+| `--text-mid` | #3c3c43 | Secondary copy |
+| `--line` | #e5e5ea | Hairlines and dividers |
 | `--flit-belly` | #ffe27a | Flit's belly highlight |
 | `--flit-cheek` | #e07a3f | Flit's cheek |
 | `--flit-wing` | #a67c1e | Flit's wing and beak |

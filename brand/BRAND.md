@@ -12,12 +12,12 @@ One bold flat glyph on a tile. No text, no outline, no emblem.
 | Role | Value |
 |---|---|
 | Bulb yellow | `#ffca30` |
-| Gold (text on cream) | `#8a6412` |
-| Page | `#f5f0e4` light, `#1c1a17` dark |
-| Text | `#1f1b16` light, near-white dark |
-| Line | `#dcd2bd` |
+| Gold (text on white) | `#8a6412` |
+| Page | `#ffffff` light, `#000000` dark |
+| Text | `#1d1d1f` light, near-white dark |
+| Line | `#e5e5ea` |
 
-Yellow and black carry the look, cream holds the page. Never purple or teal, no gradients. `docs/tokens.css` is the source.
+Yellow and black carry the look, white holds the page. Never purple or teal, no gradients. `docs/tokens.css` is the source.
 
 ## Type
 Nimble Sans for every word, system font fallback. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.
