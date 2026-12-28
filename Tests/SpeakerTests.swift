@@ -19,6 +19,13 @@ final class SpeakerTests: XCTestCase {
         s.stop()
         XCTAssertNil(s.speaking)
     }
+
+    func testSamanthaIsOnlyUsedForEnglish() {
+        XCTAssertNil(Speaker.samanthaVoice(language: "fr-CA"))
+        XCTAssertNil(Speaker.samanthaVoice(language: nil))
+        // A machine without the voice installed gets nil, and Listen keeps the default.
+        if let voice = Speaker.samanthaVoice(language: "en-CA") { XCTAssertTrue(voice.name.hasPrefix("Samantha")) }
+    }
 }
 
 @MainActor

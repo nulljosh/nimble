@@ -93,6 +93,12 @@ struct SettingsView: View {
                 Toggle("Default Suggestions", isOn: $state.defaultSuggestions)
                     .onChange(of: state.defaultSuggestions) { state.savePreferences() }
 
+                // Only where it would be heard: an English Mac with the Samantha voice installed.
+                if Speaker.samanthaVoice(language: Locale.preferredLanguages.first) != nil {
+                    Toggle(String(localized: "Listen") + ": Samantha", isOn: $state.samanthaVoice)
+                        .onChange(of: state.samanthaVoice) { state.savePreferences() }
+                }
+
                 Toggle("AI Answers", isOn: Binding(
                     get: { state.aiConsent == true },
                     set: { state.aiConsent = $0; state.savePreferences() }

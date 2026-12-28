@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(macos): a "Listen: Samantha" switch in Settings reads answers in the Mac's own Samantha voice, on the device with no network, for English
 - fix(ios): clearing History, or deleting the question the widget shows, takes it off the home and lock screen widget too
 - fix(ios, macos): a question with "&" or "+" in it, like "AT&T" or "C++", is looked up whole instead of being cut short
 - fix(macos): the last answer no longer stays on screen under the question about AI, as if it answered the new question
