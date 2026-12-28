@@ -469,6 +469,10 @@ footer {
   footer .foot-story p { grid-column: 1 / -1; margin: 0; max-width: 60ch; font-size: 14px; line-height: 20px; color: var(--mid); }
   @media (min-width: 700px) { footer .foot-story { grid-template-columns: 120px 1fr; column-gap: var(--space-6); row-gap: 0; padding: var(--space-5) var(--gutter); } footer .foot-story img { width: 120px; height: 120px; } footer .foot-story h2 { margin: 0 0 var(--space-3); font-size: var(--fs-28); line-height: var(--lh-xl); } footer .foot-story p { grid-column: 2; font-size: var(--fs-17); line-height: var(--lh-md); } }
   /* The engraved scene under the bar, the same band height as Temida's footer: paper and ink follow the page, light and dark. */
+  footer .foot-story { padding-block: var(--space-6) var(--space-5); }
+  footer .foot-story h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.045em; }
+  footer .foot-story p { font-size: 17px; line-height: 26px; margin-top: 12px; }
+  footer .foot-bar .foot-meta { text-align: center; }
   .foot-scene { display: block; width: 100%; height: clamp(150px, 10vw, 180px); margin-top: var(--space-3); --scene-paper: var(--bg); --scene-ink: var(--yellow-deep); }
   /* Footer rule: a short divider line with the wordmark and tagline. */
   footer .foot-rule { display: flex; align-items: center; gap: var(--space-4); max-width: var(--max-wide); margin: 0 auto; padding: var(--space-2) var(--gutter) var(--space-4); font-size: var(--fs-13); letter-spacing: .06em; font-weight: 500; color: var(--mid); }
@@ -687,7 +691,6 @@ footer .foot-story img { animation: flit-bob 2.4s ease-in-out infinite alternate
       <p>A search bar that skips the results page. Open source and free on the web, iPhone and Mac, with Android, Windows and Linux builds alongside.</p>
     </div>
   </section>
-  <div class="foot-rule" aria-hidden="true"><span>Nimble</span><span>Ask a question. Get one sentence back.</span></div>
   <nav class="foot-dir" aria-label="Footer">
     <div class="foot-col">
       <h3>Nimble</h3>
