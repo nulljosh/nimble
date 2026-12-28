@@ -75,6 +75,10 @@ final class AppState {
     var askingAIConsent = false
     /// Shape of the shared answer card: "wide" (default), "square" or "story".
     var cardShape: String = "wide"
+    /// Mac: read answers in the Samantha voice instead of the language's default.
+    var samanthaVoice = false {
+        didSet { Speaker.shared.samantha = samanthaVoice }
+    }
     #if os(macOS)
     #endif
 
@@ -170,6 +174,7 @@ final class AppState {
         askingAIConsent = p.aiConsent == nil && !QASandbox.launch
         cardShape = p.cardShape ?? "wide"
         privateMode = p.privateMode ?? false
+        samanthaVoice = p.samanthaVoice ?? false
         #if os(iOS)
         // Their switches are gone from iPhone Settings, so a saved "off" could never be turned back on.
         mathEnabled = true
@@ -190,7 +195,8 @@ final class AppState {
             ai: KeyStore.forFile(ai),
             aiConsent: aiConsent,
             privateMode: privateMode,
-            cardShape: cardShape
+            cardShape: cardShape,
+            samanthaVoice: samanthaVoice
         )
         prefs.save(p)
         applyLaunchOnStartup()
