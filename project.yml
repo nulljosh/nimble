@@ -85,6 +85,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.nimble.ios
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: Nimble
+        # The photo-style icon pushed the app past its 15 MB budget; compile the catalog for size.
+        ASSETCATALOG_COMPILER_OPTIMIZATION: space
         INFOPLIST_KEY_CFBundleDisplayName: Nimble
         # Mirrors the macOS target. Its absence is the real cause of ITMS-90242
         # on upload, which reads like a signing failure but is not.
