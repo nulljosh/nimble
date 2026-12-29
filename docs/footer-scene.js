@@ -9,7 +9,7 @@
 
   var FRAG = [
     "precision highp float;",
-    "uniform vec2 res; uniform float time; uniform vec3 paper; uniform vec3 ink; uniform float dpr;",
+    "uniform vec2 res; uniform float time; uniform vec3 paper; uniform vec3 ink; uniform float dpr; uniform float mx; uniform float lit; uniform float pulse;",
     "float hash(float n) { return fract(sin(n) * 43758.5453); }",
     "float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
     "float noise2(vec2 p) {",
@@ -48,8 +48,8 @@
     "  float x = uv.x * asp;",
     "  vec2 px = uv * res;",
     "  float up = uv.y - WATER;",
-    "  float near = towers(x + 0.9, 3.0, 1.0, 0.14, 0.26, 0.10, 0.17);",
-    "  float far = towers(x + 0.2, 2.2, 7.0, 0.24, 0.40, 0.13, 0.24);",
+    "  float near = towers(x + 0.9 + mx * 0.06, 3.0, 1.0, 0.14, 0.26, 0.10, 0.17);",
+    "  float far = towers(x + 0.2 + mx * 0.025, 2.2, 7.0, 0.24, 0.40, 0.13, 0.24);",
     "  kind = 0.0;",
     "  if (up < near) { kind = 1.0; return clamp(0.34 + (near - up) * 1.3, 0.22, 0.74); }",
     // The bulb stands in front of the far towers: a glass disc, a tapering neck and a threaded screw base, with a filament inside.
@@ -69,15 +69,15 @@
     "  bool filament = (arch < 1.3 * dpr && fp.y > -0.05 * R) || (post < 1.3 * dpr && fp.y < -0.05 * R && fp.y > -0.9 * R);",
     "  if (base < 0.0) { kind = 7.0; return 0.78; }",
     "  if (abs(base) < 1.3 * dpr) { kind = 6.0; return 1.0; }",
-    "  if (body < 0.0 && filament) { kind = 6.0; return 1.0; }",
+    "  if (body < 0.0 && filament && lit > 0.5) { kind = 6.0; return 1.0; }",
     "  if (abs(body) < 1.6 * dpr && body > -1.6 * dpr) { kind = 6.0; return 1.0; }",
     // Lit glass: bare paper by day, inked (so it glows) at night.
-    "  if (body < 0.0) { kind = dark > 0.5 ? 8.0 : 0.0; return dark > 0.5 ? 0.86 : 0.0; }",
+    "  if (body < 0.0 && lit > 0.5) { kind = dark > 0.5 ? 8.0 : 0.0; return dark > 0.5 ? 0.86 : 0.0; }",
     "  if (up < far) { kind = 3.0; return clamp(0.18 + (far - up) * 0.8, 0.08, 0.46); }",
     // Glow rings around the bulb, fading out.
     "  float d = length(px - c);",
     "  kind = 5.0;",
-    "  return (1.0 - smoothstep(R, R * (3.4 + 0.3 * sin(time * 1.3)), d)) * 0.74;",
+    "  return (1.0 - smoothstep(R, R * (3.4 + 0.3 * sin(time * 1.3) + 2.5 * pulse), d)) * 0.74 * lit;",
     "}",
     "void main() {",
     "  vec2 px = gl_FragCoord.xy;",
@@ -133,6 +133,7 @@
 
   // The glow rings drift out and the river flows. It runs only while the footer is on screen; reduced motion gets one still frame.
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), raf = 0;
+  var to = 0, mx = 0, lit = 1, pulse = 0;
   function draw() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -142,10 +143,18 @@
     gl.uniform2f(u("res"), w, h);
     gl.uniform1f(u("time"), still ? 0 : (performance.now() - t0) / 1000);
     gl.uniform1f(u("dpr"), dpr);
+    mx += (to - mx) * 0.06; pulse *= 0.94;
+    gl.uniform1f(u("mx"), mx);
+    gl.uniform1f(u("lit"), lit);
+    gl.uniform1f(u("pulse"), still ? 0 : pulse);
     gl.uniform3fv(u("paper"), rgb(css.getPropertyValue("--scene-paper").trim() || "#fff"));
     gl.uniform3fv(u("ink"), rgb(css.getPropertyValue("--scene-ink").trim() || "#1d1d1f"));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  // Play with it: the towers follow the pointer, a tap switches the bulb, an answer in the footer box makes it flare.
+  canvas.addEventListener("pointermove", function (e) { if (still) return; to = (e.clientX - canvas.getBoundingClientRect().left) / canvas.clientWidth * 2 - 1; });
+  canvas.addEventListener("click", function () { lit = 1 - lit; pulse = lit; if (still) draw(); });
+  window.addEventListener("nimble:answer", function () { lit = 1; pulse = 1; if (still) draw(); });
   draw();
   function loop() { draw(); raf = requestAnimationFrame(loop); }
   if (!still && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
