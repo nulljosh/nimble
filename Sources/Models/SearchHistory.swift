@@ -41,8 +41,13 @@ final class SearchHistory {
         self.cloud = cloud
         let base = directory ?? NimbleStorage.supportDirectory()
         file = base.appendingPathComponent("history.json")
-        if let data = try? Data(contentsOf: file), let rows = try? JSONDecoder().decode([Row].self, from: data) {
-            entries = rows.filter { !$0.q.isEmpty }.prefix(Self.maxEntries).map { Entry(q: $0.q, t: Date(timeIntervalSince1970: $0.t / 1000), a: $0.a) }
+        if let data = try? Data(contentsOf: file) {
+            if let rows = try? JSONDecoder().decode([Row].self, from: data) {
+                entries = rows.filter { !$0.q.isEmpty }.prefix(Self.maxEntries).map { Entry(q: $0.q, t: Date(timeIntervalSince1970: $0.t / 1000), a: $0.a) }
+            } else {
+                // Keep a copy of a file we cannot read, so the next save cannot destroy it.
+                try? FileManager.default.copyItem(at: file, to: file.appendingPathExtension("unreadable-\(Int(Date().timeIntervalSince1970))"))
+            }
         }
         guard let cloud else { return }
         NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud as AnyObject, queue: .main) { [weak self] _ in
