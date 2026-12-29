@@ -151,9 +151,9 @@ class AnswerClient(
 
     suspend fun query(input: String): Answer {
         identityAnswer(input)?.let { return it }
-        QueryEngine.evaluateMath(input)?.let { return Answer.Math(it) }
-        Units.convert(input)?.let { return Answer.Math(it) }
-        Precalc.answer(input)?.let { a ->
+        runCatchingNull { QueryEngine.evaluateMath(input) }?.let { return Answer.Math(it) }
+        runCatchingNull { Units.convert(input) }?.let { return Answer.Math(it) }
+        runCatchingNull { Precalc.answer(input) }?.let { a ->
             // An equation or derivative with working to show answers as math, so "Show steps" opens under it.
             val work = Calculus12.workSteps(input)
             return if (work != null && a is Answer.Text) Answer.Math(a.body, work) else a
