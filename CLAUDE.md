@@ -24,7 +24,7 @@ Instant-answer search: macOS HUD + menu bar app, iOS app, and a web app. Query c
 
 ## The loop
 
-See `docs/LOOP-HANDOFF.md`. iPhone 10.2.1 and Mac 10.2.0 are live. Next: the top open row in `roadmap.md`, and Joshua posts the launch drafts. Joshua owns the store submissions, the real-device walk and the native-speaker check.
+See `docs/LOOP-HANDOFF.md`. The loop is finished and none is live. iPhone 10.3.0 and Mac 10.2.0 are on sale. Next: the list in `docs/LOOP-HANDOFF.md`, and Joshua posts the launch drafts. Joshua owns the store submissions, the real-device walk and the native-speaker check.
 
 ## QA
 QA hooks always sandbox storage: any `-shot*` or `-qaSandbox` launch arg moves history, prefs, the shared answer suite and iCloud sync to a fresh temp root (`Sources/Models/QASandbox.swift`). Never launch the real app bundle for QA against real data.

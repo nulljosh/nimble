@@ -1,6 +1,6 @@
 # Nimble roadmap
 
-Refreshed 2026-12-23 from App Store Connect. iPhone: 10.2.1 is live, and 10.3.0 has not been sent to Apple yet. Mac: 10.2.0 is live.
+Refreshed 2026-12-31 from App Store Connect. iPhone: 10.3.0 is live. Mac: 10.2.0 is live.
 
 **Steps are not versions.** v11 to v100 below are steps on this list. The app's own number follows semver: a fix is a
 patch, a feature is a minor, and a major is Joshua's call when the app works in a new way. Closing a step never bumps a
