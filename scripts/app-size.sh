@@ -5,8 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DD="${DERIVED_DATA:-$HOME/Library/Developer/Xcode/DerivedData/nimble-size}"
 xcodegen generate -q
+# DEPLOYMENT_POSTPROCESSING strips debug symbols, as the store archive does. A plain build keeps them and reads too big.
 build() { xcodebuild build -project Nimble.xcodeproj -scheme "$1" -configuration Release -destination "$2" \
-  -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO -quiet; }
+  -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO DEPLOYMENT_POSTPROCESSING=YES -quiet; }
 build Nimble 'generic/platform=macOS'
 build Nimble-iOS 'generic/platform=iOS'
 fail=0
