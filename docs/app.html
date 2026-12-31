@@ -105,7 +105,7 @@ form { position: relative; }
 .card h3 { font-size: var(--fs-15); font-weight: 700; letter-spacing: -0.02em; color: var(--text-mid); margin-bottom: var(--space-2); }
 .card svg { width: 100%; height: auto; color: var(--yellow-deep); }
 /* Light mode: a yellow graph on white is too faint, so it takes ink. */
-@media (prefers-color-scheme: light) { .card svg { color: var(--text); } }
+@media (prefers-color-scheme: light) { .card svg { color: var(--text); } .card .nim-graph path { stroke: var(--text) !important; } }
 .mockup-link { display: block; text-decoration: none; }
 .mockup-icon { display: block; width: 24px; height: 24px; border-radius: var(--radius-sm); margin-bottom: var(--space-2); }
 .mockup-link p { text-decoration: none; color: var(--text); }
@@ -114,8 +114,9 @@ form { position: relative; }
 .sources a { display: inline-block; padding-block: var(--tap-pad); margin-block: calc(var(--tap-pad) * -1); color: var(--text-mid); text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
 .mockup-card p { text-decoration: none; color: var(--text-mid); }
 .mockup-card:hover p { text-decoration: underline; }
-.credit { margin-top: var(--space-4); font-size: var(--fs-13); color: var(--text-mid); display: flex; align-items: baseline; gap: var(--space-4); }
-.credit button { min-width: var(--tap); border: 0; background: none; padding: var(--tap-pad) var(--space-2); margin-block: calc(var(--tap-pad) * -1); font: inherit; color: var(--text-mid); cursor: pointer; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
+.credit { margin-top: var(--space-4); font-size: var(--fs-13); color: var(--text-mid); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-2); }
+.credit span { margin-inline-end: var(--space-2); }
+.credit button { margin-inline-start: calc(-1 * var(--space-2)); white-space: nowrap; min-width: var(--tap); border: 0; background: none; padding: var(--tap-pad) var(--space-2); margin-block: calc(var(--tap-pad) * -1); font: inherit; color: var(--text-mid); cursor: pointer; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
 .credit button:hover { color: var(--text); }
 /* Why this answer: the source line is the toggle; the text it came from opens under it. */
 .news { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
@@ -237,9 +238,12 @@ form { position: relative; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .recent-list button:hover { color: var(--text); }
-.hint { text-align: start; font-size: var(--fs-13); color: var(--text-mid); margin-top: var(--space-6); }
+.hint { text-align: center; text-wrap: balance; font-size: var(--fs-13); color: var(--text-mid); margin-top: var(--space-6); }
 .flit { display: block; width: 96px; height: 96px; margin: var(--space-5) auto 0; opacity: 0.9; }
 .flit[hidden] { display: none; }
+/* In the landing page's window: just the field, the bulb and the answer. */
+.embed .top, .embed .hint, .embed .tools #hist-open { display: none; }
+.embed main { padding-block: var(--space-5); }
 /* While an answer is on its way, the lightbulb bobs in the card. Stops the moment
    the answer replaces her. Off under reduced motion. */
 .thinking { display: flex; align-items: center; gap: var(--space-4); }
@@ -249,6 +253,11 @@ form { position: relative; }
 </style>
 </head>
 <body>
+<script>
+// ?embed: the app inside the landing page's window. No header there, and it never takes the cursor from the page.
+var EMBED=/[?&]embed\b/.test(location.search);
+if(EMBED) document.documentElement.classList.add('embed');
+</script>
 <header class="top" id="top">
   <a class="brand" href="/"><img src="icon-64.png" alt="">Nimble</a>
   <button type="button" class="menu-btn" id="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
@@ -261,7 +270,7 @@ form { position: relative; }
   <form id="f" autocomplete="off">
     <label class="field">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="color:var(--yellow-deep)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="q" type="text" dir="auto" enterkeyhint="go" aria-label="Ask Nimble" data-i18n-aria-label="Ask Nimble" placeholder="define nimble" autofocus spellcheck="false">
+      <input id="q" type="text" dir="auto" enterkeyhint="go" aria-label="Ask Nimble" data-i18n-aria-label="Ask Nimble" placeholder="define nimble" spellcheck="false">
       <button class="go" type="submit" data-i18n="Ask">Ask</button>
     </label>
   </form>
@@ -306,6 +315,7 @@ document.querySelector('meta[name="theme-color"]').content=getComputedStyle(docu
 I18N.ready.then(function(){
 var T=I18N.t;
   var f=document.getElementById('f'), q=document.getElementById('q'), r=document.getElementById('r'), chips=document.getElementById('chips');
+  if(!EMBED) q.focus({preventScroll:true});
   var last=null, shot=location.search.indexOf('share=1')>-1; // last: the answer on screen, for Share. shot: screenshots only
   var hist=searchHistory, recent=document.getElementById('recent'), recentList=document.getElementById('recent-list'), flit=document.getElementById('flit');
   var newBtn=document.getElementById('new');
@@ -329,7 +339,7 @@ var T=I18N.t;
     newBtn.hidden=true;
     r.innerHTML='<div class="mockup-label">'+T('Answer')+'</div><div class="thinking"><img src="mascot/nim-think.svg" width="72" height="72" alt=""><p>'+T('Thinking…')+'</p></div>';
     // Shareable: /app?q=... opens straight onto the answer.
-    history.replaceState(null,'','?q='+encodeURIComponent(query));
+    if(!EMBED) history.replaceState(null,'','?q='+encodeURIComponent(query));
     await packReady;
     var res=await renderAnswer(query,{t:T, pack:OFFLINE_PACK, privateMode:privateOn()});
     if(q.value.trim()!==query) return;  // a newer question already went out
@@ -481,7 +491,7 @@ var T=I18N.t;
   // New question: clears the field and the answer, and puts the cursor back in the field.
   newBtn.addEventListener('click',function(){
     last=null; q.value=''; r.innerHTML=''; r.hidden=true; newBtn.hidden=true; paintFlit();
-    history.replaceState(null,'',location.pathname); q.focus();
+    if(!EMBED) history.replaceState(null,'',location.pathname); q.focus();
   });
   // Offline pack, kept in IndexedDB (never localStorage). A tap fetches it; the installed app also fetches it once itself.
   // Every step is wrapped: if storage or the download fails, the page simply answers as it did before.

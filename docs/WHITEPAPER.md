@@ -51,7 +51,7 @@ The contract is in `docs/API.md`. `brew install nulljosh/tap/nimble` gives the C
 ## Offline pack
 
 Any client can hold a small copy of Wikipedia: the opening sentences of
-14,000 English articles, about 3 MB. Installed apps fetch it once on Wi-Fi, and you can remove it. With no network,
+27,000 English articles, about 6 MB. Installed apps fetch it once on Wi-Fi, and you can remove it. With no network,
 or when every online source comes back empty, the same lookup runs against the pack. A weak
 match says "Not in the offline pack" and never guesses. It is rebuilt monthly and credited
 CC BY-SA 4.0.
