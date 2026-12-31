@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="tokens.css">
 <style>
-/* Same skeleton as Tocks and Airwell: a bar in the icon's colour, the real app in a window under the headline, the
+/* Same skeleton as Tocks and Airwell: a bar in the icon's colour, the real app beside the headline, the
    trailer, then white and grey. Colours, type steps and spacing come from tokens.css. */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -45,7 +45,7 @@ a { color: inherit; }
 .skip { position: absolute; inset-inline-start: var(--gutter); top: -100px; }
 .skip:focus { top: 6px; padding: 0 var(--space-4); background: var(--black); color: var(--white); border-radius: var(--radius-pill); }
 
-/* The yellow stops behind the lower part of the window, so the app sits across the edge. */
+/* The yellow stops behind the lower part of the demo, so the app sits across the edge. */
 .hero { padding: var(--space-8) var(--gutter) 0; text-align: center; color: var(--black);
   background: linear-gradient(var(--yellow) calc(100% - 200px), var(--bg) 0); }
 h1 { font-size: clamp(28px, 8.6vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
@@ -55,12 +55,9 @@ h1 { font-size: clamp(28px, 8.6vw, 80px); line-height: 1.05; font-weight: 700; l
   background: var(--text); color: var(--bg); font: 600 var(--fs-17)/1.2 var(--font); text-decoration: none; cursor: pointer; }
 .hero .pill { background: var(--black); color: var(--white); }
 .hero .pill.line { background: none; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); }
-.window { width: min(960px, 100%); margin: var(--space-7) auto 0; overflow: hidden; border-radius: var(--radius); background: var(--bg); color: var(--text);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 64px rgba(0,0,0,.22); }
-.window-bar { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; height: 44px; border-bottom: 1px solid var(--line); font-size: var(--fs-15); font-weight: 600; }
-.window-bar i { float: inline-start; width: 12px; height: 12px; margin-inline-start: var(--space-2); border-radius: 50%; background: color-mix(in srgb, var(--text) 18%, transparent); }
-.window-bar i:first-child { margin-inline-start: var(--space-4); }
-.window iframe { display: block; width: 100%; height: 520px; border: 0; }
+.demo { width: min(960px, 100%); margin: var(--space-7) auto 0; overflow: hidden; border-radius: var(--radius); background: var(--bg); color: var(--text);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.demo iframe { display: block; width: 100%; height: 520px; border: 0; }
 
 .sec { padding: 96px 0; }
 .sec.alt { background: var(--color-bg2); }
@@ -147,15 +144,24 @@ footer { padding-top: var(--space-8); color: var(--text-mid); font-size: var(--f
 .legal { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: center; font-size: var(--fs-13); line-height: var(--lh-md); text-wrap: balance; }
 .foot-scene { display: block; width: 100%; height: clamp(200px, 18vw, 300px); margin-top: var(--space-3); cursor: pointer; touch-action: pan-y; --scene-paper: var(--bg); --scene-ink: var(--yellow-deep); }
 
-/* Black on black: a hairline keeps the window and the trailer from melting into the page. */
-@media (prefers-color-scheme: dark) { .window, video { box-shadow: 0 0 0 1px var(--line); } }
+/* Wide screens: the headline and the app share one row, all of it on the yellow. */
+@media (min-width: 960px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-8); align-items: center; text-align: start; background: var(--yellow);
+    padding: var(--space-8) max(var(--gutter), calc((100% - 1200px) / 2)); }
+  .hero h1 { font-size: clamp(48px, 5.4vw, 76px); }
+  .hero p { margin-inline: 0; }
+  .hero .cta { justify-content: flex-start; }
+  .hero .demo { width: 100%; margin: 0; }
+}
+/* Black on black: a hairline keeps the demo and the trailer from melting into the page. */
+@media (prefers-color-scheme: dark) { .demo, video { box-shadow: 0 0 0 1px var(--line); } }
 @media (max-width: 720px) {
   .bar .link { display: none; }
   .hero { padding-top: var(--space-7); }
   .hero .cta { margin-top: var(--space-5); }
   .hero .pill { padding: 0 var(--space-5); font-size: var(--fs-15); }
-  .window { margin-top: var(--space-6); }
-  .window iframe { height: 560px; }
+  .demo { margin-top: var(--space-6); }
+  .demo iframe { height: 560px; }
   .sec { padding: var(--space-8) 0; }
   .cards, .codes, .faq, video { margin-top: var(--space-6); }
   .code { padding-inline-start: var(--space-4); }
@@ -178,15 +184,16 @@ footer { padding-top: var(--space-8); color: var(--text-mid); font-size: var(--f
 
 <main id="main">
 <header class="hero">
+  <div>
   <h1 data-i18n="Ask a question. Get one sentence back.">Ask a question.<br>Get one sentence back.</h1>
   <p data-i18n="Math and units answer on your device. Everything else, one sentence with a source.">Math and units answer on your device. Everything else, one sentence with a source.</p>
   <div class="cta">
     <a class="pill" href="/app" data-i18n="Open the web app">Open the web app</a>
     <a class="pill line" id="dl" href="https://apps.apple.com/app/nimble-answers/id6807858746">App Store</a>
   </div>
+  </div>
   <!-- The real app, not a picture of it. ?embed drops its header and never takes the cursor. -->
-  <div class="window">
-    <div class="window-bar" aria-hidden="true"><span><i></i><i></i><i></i></span><span>Nimble</span></div>
+  <div class="demo">
     <iframe src="app?embed" title="Nimble, running here. Ask it something."></iframe>
   </div>
 </header>
