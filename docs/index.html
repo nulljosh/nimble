@@ -30,6 +30,8 @@ a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 /* Right-to-left pages: copy that is still English keeps its own direction, so its full stops stay put. */
 [dir="rtl"] :is(p, h1, h2, h3, li, cite, summary) { unicode-bidi: plaintext; }
+/* Joined scripts break up when letters are pulled together. */
+:is(:lang(ar), :lang(hi), :lang(bn), :lang(pa), :lang(th)) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.25; }
 
 .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-5); min-height: 56px;
   padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
@@ -204,17 +206,17 @@ footer { padding-top: var(--space-8); color: var(--text-mid); font-size: var(--f
       <article class="card">
         <h3 data-i18n="Math and units, offline">Math and units, offline</h3>
         <p>Sums, trig, percentages and conversions, worked out on your device.</p>
-        <a class="qa" href="/app?q=12+km+in+miles"><span class="qa-q">12 km in miles</span><span class="qa-a" id="qa-unit"><b>7.456</b><span>miles</span></span></a>
+        <a class="qa" dir="ltr" href="/app?q=12+km+in+miles"><span class="qa-q">12 km in miles</span><span class="qa-a" id="qa-unit"><b>7.456</b><span>miles</span></span></a>
       </article>
       <article class="card">
         <h3 data-i18n="Two models, one sentence">Two models, one sentence</h3>
         <p>A second model checks dates, numbers and fresh facts. If they disagree, you see both.</p>
-        <a class="qa" href="/app?q=who+wrote+Hamlet"><span class="qa-q">who wrote Hamlet</span><span class="qa-a"><img src="hamlet-16x9.jpg" alt="An actor playing Hamlet, in an old photograph" width="361" height="203" loading="lazy"><span class="say">William Shakespeare wrote Hamlet.</span><span class="src">from Wikipedia</span></span></a>
+        <a class="qa" dir="ltr" href="/app?q=who+wrote+Hamlet"><span class="qa-q">who wrote Hamlet</span><span class="qa-a"><img src="hamlet-16x9.jpg" alt="An actor playing Hamlet, in an old photograph" width="361" height="203" loading="lazy"><span class="say">William Shakespeare wrote Hamlet.</span><span class="src">from Wikipedia</span></span></a>
       </article>
       <article class="card">
         <h3 data-i18n="Graphs">Graphs</h3>
         <p>Type an equation and get the curve. Drag it, zoom it, trace it.</p>
-        <a class="qa" href="/app?q=plot+sin(x)"><span class="qa-q">plot sin(x)</span><span class="qa-a" id="qa-graph"></span></a>
+        <a class="qa" dir="ltr" href="/app?q=plot+sin(x)"><span class="qa-q">plot sin(x)</span><span class="qa-a" id="qa-graph"></span></a>
       </article>
     </div>
   </div>
