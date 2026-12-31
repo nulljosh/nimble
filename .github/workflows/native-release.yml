@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     tags: ["native-v*"]
+  release:
+    types: [published]
 jobs:
   desktop:
     strategy:
@@ -60,3 +62,25 @@ jobs:
         with:
           name: apk
           path: kmp/composeApp/build/outputs/apk/debug/*.apk
+  # The site's Windows and Android buttons take the newest release that carries an .msi and an .apk. Nothing attached
+  # them after 5.2.0, so for months both buttons led to a page with no installer on it.
+  attach:
+    if: ${{ !cancelled() && github.event_name == 'release' }}
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: files }
+      - run: |
+          for ext in msi apk; do
+            f=$(find files -name "*.$ext" | head -1)
+            test -n "$f" || { echo "::error::no .$ext was built"; exit 1; }
+            mv "$f" "Nimble-${TAG#v}.$ext"
+            gh release upload "$TAG" "Nimble-${TAG#v}.$ext" --clobber
+          done
